@@ -95,15 +95,14 @@ def backgrounds(spec: dict) -> list[str]:
 # ------------------------------------------------------------------ logo
 
 def logo_svg(size: int, bg: str) -> str:
-    """Logo: frisbee in volo (disco con bordo, scanalature e linee di velocità)."""
+    """Logo: frisbee centrato (disco con bordo e scanalature), senza linee di velocità."""
     disc = W if bg == R else R
-    line = W if bg == R else (W if bg == K else K)
+    ring = R if disc == W else W
     return f'''<svg width="{size}" height="{size}" viewBox="0 0 200 200">
- <g stroke="{disc}" stroke-width="7" stroke-linecap="round"><line x1="8" y1="78" x2="36" y2="78"/><line x1="2" y1="100" x2="30" y2="100"/><line x1="8" y1="122" x2="36" y2="122"/></g>
- <circle cx="115" cy="100" r="72" fill="{disc}"/>
- <circle cx="115" cy="100" r="58" fill="none" stroke="{line if disc == R else R}" stroke-width="7"/>
- <circle cx="115" cy="100" r="40" fill="none" stroke="{line if disc == R else R}" stroke-width="2.5" opacity=".7"/>
- <circle cx="115" cy="100" r="30" fill="none" stroke="{line if disc == R else R}" stroke-width="2.5" opacity=".7"/>
+ <circle cx="100" cy="100" r="92" fill="{disc}"/>
+ <circle cx="100" cy="100" r="74" fill="none" stroke="{ring}" stroke-width="9"/>
+ <circle cx="100" cy="100" r="51" fill="none" stroke="{ring}" stroke-width="3.2" opacity=".7"/>
+ <circle cx="100" cy="100" r="38" fill="none" stroke="{ring}" stroke-width="3.2" opacity=".7"/>
 </svg>'''
 
 

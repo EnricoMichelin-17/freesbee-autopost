@@ -94,26 +94,21 @@ def backgrounds(spec: dict) -> list[str]:
 
 # ------------------------------------------------------------------ logo
 
-def logo_svg(size: int, bg: str, text: bool = True) -> str:
-    """Logo: frisbee centrale con FREES (in alto) e BEE (in basso) che seguono la curva del disco."""
-    disc = W if bg == R else R
-    ink = R if disc == W else W
-    uid = f"l{size}{bg[1:]}"
-    words = ""
-    if text:
-        words = f'''
- <path id="{uid}t" d="M 36,100 A 64,64 0 0 1 164,100" fill="none"/>
- <path id="{uid}b" d="M 36,100 A 64,64 0 0 0 164,100" fill="none"/>
- <text font-family="W" font-weight="900" font-stretch="125%" font-size="22" letter-spacing="1" fill="{ink}">
-  <textPath href="#{uid}t" startOffset="50%" text-anchor="middle">FREES</textPath></text>
- <text font-family="W" font-weight="900" font-stretch="125%" font-size="22" letter-spacing="2" fill="{ink}" dominant-baseline="hanging">
-  <textPath href="#{uid}b" startOffset="50%" text-anchor="middle">BEE</textPath></text>'''
+def logo_svg(size: int, bg: str = "") -> str:
+    """Logo: frisbee rosso inclinato in volo su disco nero, FREES in alto e BEE in basso sulla curva."""
+    uid = f"l{size}{bg[1:] if bg else 'x'}"
     return f'''<svg width="{size}" height="{size}" viewBox="0 0 200 200">
- <circle cx="100" cy="100" r="96" fill="{disc}"/>
- <circle cx="100" cy="100" r="88" fill="none" stroke="{ink}" stroke-width="4"/>{words}
- <circle cx="100" cy="100" r="36" fill="none" stroke="{ink}" stroke-width="5"/>
- <circle cx="100" cy="100" r="24" fill="none" stroke="{ink}" stroke-width="2.5" opacity=".75"/>
- <circle cx="100" cy="100" r="13" fill="none" stroke="{ink}" stroke-width="2.5" opacity=".75"/>
+ <circle cx="100" cy="100" r="96" fill="{K}"/>
+ <ellipse cx="100" cy="110" rx="70" ry="26" fill="#9e0f06"/>
+ <ellipse cx="100" cy="100" rx="70" ry="26" fill="{R}"/>
+ <ellipse cx="100" cy="100" rx="54" ry="19" fill="none" stroke="{W}" stroke-width="4"/>
+ <ellipse cx="100" cy="100" rx="30" ry="10" fill="none" stroke="{W}" stroke-width="2.5"/>
+ <path id="{uid}t" d="M 38,100 A 62,62 0 0 1 162,100" fill="none"/>
+ <path id="{uid}b" d="M 38,100 A 62,62 0 0 0 162,100" fill="none"/>
+ <text font-family="W" font-weight="900" font-stretch="125%" font-size="24" letter-spacing="1" fill="{W}">
+  <textPath href="#{uid}t" startOffset="50%" text-anchor="middle">FREES</textPath></text>
+ <text font-family="W" font-weight="900" font-stretch="125%" font-size="24" letter-spacing="2" fill="{W}" dominant-baseline="hanging">
+  <textPath href="#{uid}b" startOffset="50%" text-anchor="middle">BEE</textPath></text>
 </svg>'''
 
 
@@ -218,12 +213,12 @@ body{{margin:0;background:#000}}
 .tr.diag{{animation:diag .7s cubic-bezier(.7,0,.3,1) 0s both}}
 .tr.fris{{animation:fris .8s cubic-bezier(.6,0,.4,1) 0s both}}
 .tr.frisl{{width:520px;line-height:0;animation:frisl .8s cubic-bezier(.6,0,.4,1) 0s both}}
-.tr.frisl svg{{animation:spinf .8s linear 0s both}}
+.tr.frisl svg{{animation:tilt .8s ease-in-out 0s both}}
 @keyframes in{{from{{opacity:0;transform:translateY(60px)}}to{{opacity:1;transform:none}}}}
-@keyframes fly{{from{{opacity:0;transform:translateX(-700px) rotate(-200deg)}}to{{opacity:1;transform:none}}}}
+@keyframes fly{{from{{opacity:0;transform:translate(-700px,120px) rotate(-12deg)}}to{{opacity:1;transform:none}}}}
 @keyframes fris{{from{{clip-path:inset(0 0 0 0)}}to{{clip-path:inset(0 0 0 100%)}}}}
 @keyframes frisl{{from{{transform:translateX(-560px)}}to{{transform:translateX(1180px)}}}}
-@keyframes spinf{{to{{transform:rotate(540deg)}}}}
+@keyframes tilt{{from{{transform:rotate(-10deg)}}50%{{transform:rotate(6deg) translateY(-30px)}}to{{transform:rotate(-4deg)}}}}
 @keyframes pop{{from{{opacity:0;transform:scale(.3) rotate(-90deg)}}to{{opacity:1;transform:none}}}}
 @keyframes ul{{to{{background-size:100% 8px}}}}
 @keyframes wup{{from{{transform:translateY(0)}}to{{transform:translateY(-105%)}}}}

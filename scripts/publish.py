@@ -297,7 +297,6 @@ def facebook_pending() -> int:
             print(f"[avviso] Facebook {folder.name}: {exc}")
         record(folder, "published.json", info)
         changed += 1
-        break  # uno per giro
     return 0
 
 
@@ -364,7 +363,6 @@ def tiktok_pending() -> int:
             info["tiktok_error"] = str(exc)
             print(f"[avviso] TikTok {folder.name}: {exc}")
         record(folder, "published.json", info)
-        break  # uno per giro
     return 0
 
 

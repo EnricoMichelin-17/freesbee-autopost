@@ -32,7 +32,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           AI_LABEL: ${{ vars.AI_LABEL || 'true' }}
-        run: python scripts/publish.py
+        run: |
+          # Pubblica tutti i post già in orario (al massimo 3 per giro)
+          for i in 1 2 3; do python scripts/publish.py || true; done
 
       - name: Salva lo stato della coda
         if: always()

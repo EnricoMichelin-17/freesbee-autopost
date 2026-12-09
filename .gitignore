@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+generator/voices/
+generator/*.html

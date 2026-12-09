@@ -43,3 +43,16 @@ jobs:
           git diff --cached --quiet || git commit -m "Coda aggiornata $(date -u +%FT%TZ)"
           git pull --rebase --autostash
           git push
+
+      - name: Pubblica anche su Facebook
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          FACEBOOK: ${{ vars.FACEBOOK || 'false' }}
+        run: |
+          python scripts/publish.py --facebook
+          git add -A published
+          git diff --cached --quiet || git commit -m "Facebook aggiornato $(date -u +%FT%TZ)"
+          git pull --rebase --autostash
+          git push

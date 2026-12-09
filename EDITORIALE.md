@@ -41,8 +41,19 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag
   (sempre `#freesbee`). Massimo 2200 caratteri.
 
+## Reel: voce e musica
+
+- Ogni scena ha un campo `"voice"`: il testo che legge la voce (Riccardo). Frasi naturali,
+  da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano.
+  Numeri e anni **scritti in lettere** ("millenovecentotrentuno", "diciannove per cento").
+- Campo `"music"` nello spec: parole per cercare il brano nella libreria musicale di
+  Instagram (es. `"epic cinematic"`, `"epic trailer"`, `"dramatic orchestral"`). Il brano viene
+  aggiunto da Instagram alla pubblicazione, a volume basso sotto la voce.
+- Le transizioni (frisbee, onda, cerchio, diagonale) e le animazioni sono automatiche.
+
 ## Grafica
 
 Piatta, solo **rosso #E3170A, bianco e nero**, nessuna sfumatura. Font Archivo largo
-in maiuscolo per i titoli. Tutto è gestito da `generator/render.py`: non serve
+in maiuscolo per i titoli. Logo: il frisbee in volo. L'ordine dei colori delle slide
+cambia da post a post (la copertina può essere rossa, bianca o nera). Tutto è gestito da `generator/render.py`: non serve
 scrivere HTML, basta lo `spec.json`.

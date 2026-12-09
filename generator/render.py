@@ -7,49 +7,68 @@ spec.json:
 {
   "id": "2026-12-10_0800_perche-il-ghiaccio-galleggia",   # cartella in queue/
   "rubrica": "Lo sapevi?",          # "Lo sapevi?" | "Spiegato facile" | "Soldi in tasca"
-  "type": "carousel",               # "carousel" (1080x1350, JPEG) | "reel" (1080x1920, MP4)
+  "type": "carousel",               # "carousel" (1080x1350, JPEG) | "reel" (1080x1920, MP4 con voce)
   "publish_after": "2026-12-10T08:00:00+01:00",
   "caption": "Testo della didascalia… Fonte: …",
+  "music": "epic cinematic",        # solo reel, facoltativo: ricerca nella libreria musicale di Instagram
   "slides": [
-    {"kind": "cover",  "title": "Il ghiaccio infrange una regola", "highlight": "regola", "subtitle": "…"},
-    {"kind": "text",   "title": "Titolo breve", "body": "Due o tre frasi semplici."},
-    {"kind": "number", "number": "+9%", "label": "il volume dell'acqua quando gela"},
-    {"kind": "list",   "title": "In pratica", "items": ["…", "…", "…"]},
-    {"kind": "end",    "title": "Ti è servito?", "body": "Salvalo e mandalo a chi deve saperlo"}
+    {"kind": "cover",  "title": "Il ghiaccio infrange una regola", "highlight": "regola", "subtitle": "…",
+     "voice": "Testo letto dalla voce in questa scena (solo reel). Numeri scritti in lettere."},
+    {"kind": "text",   "title": "Titolo breve", "body": "Due o tre frasi semplici.", "voice": "…"},
+    {"kind": "number", "number": "+9%", "label": "il volume dell'acqua quando gela", "voice": "…"},
+    {"kind": "list",   "title": "In pratica", "items": ["…", "…", "…"], "voice": "…"},
+    {"kind": "end",    "title": "Ti è servito?", "body": "Salvalo e mandalo a chi deve saperlo", "voice": "…"}
   ]
 }
 Stile: piatto, solo rosso #E3170A, bianco e nero, font Archivo largo in maiuscolo.
+I colori delle slide cambiano da post a post (scelti in base all'id), senza due slide
+uguali di fila. Nei reel: voce italiana (Piper, voce "riccardo"), transizioni a onda /
+cerchio / diagonale tra le scene, numeri che contano, elementi che entrano in sequenza.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import random
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
+import wave
 from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTS = Path(__file__).resolve().parent / "fonts"
+GEN = Path(__file__).resolve().parent
+FONTS = GEN / "fonts"
+VOICES = GEN / "voices"
+VOICE = "it_IT-riccardo-x_low"
+VOICE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/riccardo/x_low/"
 R, K, W = "#E3170A", "#0B0B0B", "#FFFFFF"
-# Schema colori delle slide a rotazione: (sfondo, testo, accento)
-THEMES = [(K, W, R), (R, W, K), (W, K, R)]
+# Colori del testo e dell'accento per ogni sfondo
+PAL = {K: (W, R), R: (W, K), W: (K, R)}
+TRANSITIONS = ["frisbee", "wave", "circle", "frisbee", "wave-down", "diag"]
 
+
+# ------------------------------------------------------------------ testo
 
 def esc(s: str) -> str:
-    # Spazio non separabile prima di € e % così non vanno a capo da soli
-    return html.escape(s or "").replace(" €", "\u00a0€").replace(" %", "\u00a0%").replace("-", "-\u2060")
+    # Niente a capo tra numero e €/%, né dopo i trattini (Coca-Cola)
+    return (html.escape(s or "").replace(" €", " €").replace(" %", " %")
+            .replace("-", "-⁠"))
 
 
-def title_html(title: str, highlight: str | None, accent: str) -> str:
+def title_html(title: str, highlight: str | None, accent: str, anim: bool) -> str:
     t = esc(title)
     if highlight and highlight in title:
         h = esc(highlight)
-        t = t.replace(h, f'<span style="color:{accent}">{h}</span>', 1)
+        cls = ' class="hl"' if anim else ""
+        t = t.replace(h, f'<span{cls} style="color:{accent}">{h}</span>', 1)
     return t
 
 
@@ -58,51 +77,110 @@ def fit(text: str, base: int, per_char: float, lo: int) -> int:
     return max(lo, int(base - per_char * max(0, len(text) - 18)))
 
 
-def slide_html(s: dict, i: int, total: int, rubrica: str, w: int, h: int, anim: bool) -> str:
-    bg, fg, ac = THEMES[0] if s["kind"] in ("cover",) else THEMES[i % 3]
-    if s["kind"] == "end":
-        bg, fg, ac = THEMES[2]
+# ------------------------------------------------------------------ colori
+
+def backgrounds(spec: dict) -> list[str]:
+    """Sequenza di sfondi diversa per ogni post, mai due uguali di fila."""
+    rnd = random.Random(int(hashlib.md5(spec["id"].encode()).hexdigest(), 16))
+    n = len(spec["slides"])
+    out = [rnd.choice([R, R, W, K])]          # la copertina è più spesso rossa
+    for i in range(1, n):
+        choices = [c for c in (R, W, K) if c != out[-1]]
+        if i == n - 1 and len(out) >= 1:      # finale: diverso dalla copertina se possibile
+            choices = [c for c in choices if c != out[0]] or choices
+        out.append(rnd.choice(choices))
+    return out
+
+
+# ------------------------------------------------------------------ logo
+
+def logo_svg(size: int, bg: str) -> str:
+    """Logo: frisbee in volo (disco con bordo, scanalature e linee di velocità)."""
+    disc = W if bg == R else R
+    line = W if bg == R else (W if bg == K else K)
+    return f'''<svg width="{size}" height="{size}" viewBox="0 0 200 200">
+ <g stroke="{disc}" stroke-width="7" stroke-linecap="round"><line x1="8" y1="78" x2="36" y2="78"/><line x1="2" y1="100" x2="30" y2="100"/><line x1="8" y1="122" x2="36" y2="122"/></g>
+ <circle cx="115" cy="100" r="72" fill="{disc}"/>
+ <circle cx="115" cy="100" r="58" fill="none" stroke="{line if disc == R else R}" stroke-width="7"/>
+ <circle cx="115" cy="100" r="40" fill="none" stroke="{line if disc == R else R}" stroke-width="2.5" opacity=".7"/>
+ <circle cx="115" cy="100" r="30" fill="none" stroke="{line if disc == R else R}" stroke-width="2.5" opacity=".7"/>
+</svg>'''
+
+
+# ------------------------------------------------------------------ slide
+
+def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str | None,
+               w: int, h: int, anim: bool, transition: str) -> str:
+    fg, ac = PAL[bg]
     tall = h > 1500
     top = 420 if tall else 220
-    a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {d}s both;") if anim else (lambda d: "")
-    disc = ""
-    body = ""
+    D = 0.3 if anim else 0  # i contenuti entrano mentre la transizione finisce
+    a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d}s both;") if anim else (lambda d: "")
+    deco = ""
     k = s["kind"]
     if k == "cover":
         size = fit(s["title"], 150 if tall else 132, 2.2, 78)
-        disc = f'<div class="disc" style="width:520px;height:520px;right:-140px;top:-120px;background:{R};{a(0)}"></div>'
-        body = (f'<div class="t" style="top:{h*0.38:.0f}px;font-size:{size}px;{a(.15)}">{title_html(s["title"], s.get("highlight"), ac)}</div>'
+        fly = f"animation:fly .9s cubic-bezier(.2,.8,.2,1) {D}s both;" if anim else ""
+        lsz = 400 if tall else 330
+        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly}">{logo_svg(lsz, bg)}</div>'
+        body = (f'<div class="t" style="top:{h*0.38:.0f}px;font-size:{size}px;{a(.15)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
                 f'<div class="bar" style="bottom:{h*0.24:.0f}px;background:{ac};{a(.35)}"></div>'
-                f'<div class="p" style="bottom:{h*0.12:.0f}px;{a(.45)}">{esc(s.get("subtitle", ""))}</div>')
+                f'<div class="p" style="bottom:{h*0.12:.0f}px;{"font-size:58px;" if tall else ""}{a(.5)}">{esc(s.get("subtitle", ""))}</div>')
     elif k == "text":
-        size = fit(s["title"], 96, 1.6, 60)
-        body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac)}</div>'
+        size = fit(s["title"], 104 if tall else 96, 1.6, 60)
+        body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
                 f'<div class="p big" style="top:{top + 380 + (120 if tall else 0)}px;{"font-size:62px;" if tall else ""}{a(.3)}">{esc(s.get("body", ""))}</div>')
     elif k == "number":
-        body = (f'<div class="t" style="top:{h*0.25:.0f}px;font-size:{max(140, min(300, int(1350 / max(1, len(s["number"])))))}px;line-height:.8;color:{ac if bg != R else W};{a(.05)}">{esc(s["number"])}</div>'
-                f'<div class="t" style="top:{h*0.52:.0f}px;font-size:{fit(s.get("label", ""), 84, 1.1, 54)}px;{a(.3)}">{esc(s.get("label", ""))}</div>')
+        num = s["number"]
+        size = max(140, min(300, int(1350 / max(1, len(num)))))
+        m = re.fullmatch(r"([^\d]*)(\d{1,7})([^\d]*)", num)
+        count = ""
+        if anim and m and not re.fullmatch(r"(1[0-9]|20)\d\d", m.group(2)):  # niente conteggio sugli anni
+            count = f' data-count="{m.group(2)}" data-pre="{esc(m.group(1))}" data-post="{esc(m.group(3))}"'
+        body = (f'<div class="t num" {count} style="top:{h*0.25:.0f}px;font-size:{size}px;line-height:.8;color:{ac if bg != R else W};{a(.05)}">{esc(num)}</div>'
+                f'<div class="t" style="top:{h*0.52:.0f}px;font-size:{fit(s.get("label", ""), 88 if tall else 84, 1.1, 54)}px;{a(.35)}">{esc(s.get("label", ""))}</div>')
     elif k == "list":
-        items = "".join(f'<div style="{a(.25 + n * .2)}">→ {esc(x)}</div>' for n, x in enumerate(s.get("items", [])))
-        body = (f'<div class="t" style="top:{top}px;font-size:{fit(s["title"], 110, 2, 70)}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac)}</div>'
-                f'<div class="box" style="top:{top + 300 + (100 if tall else 0)}px;border-color:{fg if bg == W else K}">{items}</div>')
+        items = "".join(f'<div style="{a(.35 + n * .45)}">→ {esc(x)}</div>' for n, x in enumerate(s.get("items", [])))
+        body = (f'<div class="t" style="top:{top}px;font-size:{fit(s["title"], 110, 2, 70)}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
+                f'<div class="box" style="top:{top + 300 + (100 if tall else 0)}px;{"font-size:52px;" if tall else ""}border-color:{K};background:{W if bg != W else K};color:{K if bg != W else W}">{items}</div>')
     elif k == "end":
-        disc = f'<div class="disc" style="width:360px;height:360px;left:{(w-360)//2}px;top:{h*0.13:.0f}px;background:{R};{a(0)}"></div>'
-        body = (f'<div class="t c" style="top:{h*0.45:.0f}px;font-size:{fit(s.get("title", ""), 104, 2, 64)}px;{a(.15)}">{title_html(s.get("title", ""), s.get("highlight"), ac)}</div>'
+        spin = f"animation:pop .7s cubic-bezier(.2,1.4,.4,1) {D}s both;" if anim else ""
+        deco = f'<div class="deco" style="left:{(w - 380) // 2}px;top:{h*0.12:.0f}px;{spin}">{logo_svg(380, bg)}</div>'
+        pill_bg, pill_fg = (K, W) if bg != K else (R, W)
+        body = (f'<div class="t c" style="top:{h*0.45:.0f}px;font-size:{fit(s.get("title", ""), 104, 2, 64)}px;{a(.15)}">{title_html(s.get("title", ""), s.get("highlight"), ac, anim)}</div>'
                 f'<div class="p c" style="top:{h*0.66:.0f}px;{a(.3)}">{esc(s.get("body", ""))}</div>'
-                f'<div class="c" style="position:absolute;left:0;right:0;top:{h*0.78:.0f}px;{a(.45)}"><span class="pill">SEGUI @FREESBEEIT</span></div>')
+                f'<div class="c" style="position:absolute;left:0;right:0;top:{h*0.78:.0f}px;{a(.45)}"><span class="pill" style="background:{pill_bg};color:{pill_fg}">SEGUI @FREESBEEIT</span></div>')
     else:
         raise ValueError(f"slide sconosciuta: {k}")
+
+    # Transizione d'ingresso nei reel: il colore della scena precedente se ne va
+    trans = ""
+    if anim and prev_bg:
+        if transition.startswith("wave"):
+            down = transition == "wave-down"
+            path = ("M0,0 H1080 V1960 Q810,2040 540,1960 T0,1960 Z" if not down
+                    else "M0,160 Q270,80 540,160 T1080,160 V2120 H0 Z")
+            trans = (f'<svg class="tr {"down" if down else "up"}" viewBox="0 0 1080 2120" preserveAspectRatio="none">'
+                     f'<path d="{path}" fill="{prev_bg}"/></svg>')
+        elif transition == "frisbee":
+            trans = (f'<div class="tr fris" style="background:{prev_bg}"></div>'
+                     f'<div class="tr frisl" style="top:{h/2 - 260:.0f}px;height:520px">{logo_svg(520, prev_bg)}</div>')
+        elif transition == "circle":
+            trans = f'<div class="tr circ" style="background:{prev_bg}"></div>'
+        else:
+            trans = f'<div class="tr diag" style="background:{prev_bg}"></div>'
 
     page = f"{i + 1}/{total}" if not anim else ""
     logo_bee = W if bg == R else R
     logo_free = K if bg == R else fg
     return f"""
 <div class="s" style="width:{w}px;height:{h}px;background:{bg};color:{fg}">
- {disc}
+ {deco}
  <div class="logo" style="color:{logo_free}">FREES<span style="color:{logo_bee}">BEE</span></div>
  <div class="rub" style="color:{logo_free}">{esc(rubrica.upper())}</div>
  {body}
  <div class="n" style="color:{fg};opacity:.6">{page}</div>
+ {trans}
 </div>"""
 
 
@@ -118,22 +196,54 @@ body{{margin:0;background:#000}}
 .p{{position:absolute;left:76px;right:76px;font-weight:600;font-stretch:100%;font-size:44px;line-height:1.3}}
 .p.big{{font-size:52px;line-height:1.32}}
 .n{{position:absolute;bottom:60px;right:76px;font-size:26px;letter-spacing:3px}}
-.disc{{position:absolute;border-radius:50%}}
-.disc:after{{content:"";position:absolute;inset:18%;border-radius:50%;border:14px solid #fff}}
+.deco{{position:absolute;line-height:0}}
 .bar{{position:absolute;left:76px;width:160px;height:14px}}
-.box{{position:absolute;left:76px;right:76px;border-radius:40px;border:6px solid;background:#fff;color:{K};padding:44px 54px;font-weight:700;font-stretch:100%;font-size:44px;line-height:1.55}}
-.pill{{display:inline-block;padding:16px 40px;border-radius:999px;background:{K};color:#fff;font-size:32px;letter-spacing:2px}}
+.box{{position:absolute;left:76px;right:76px;border-radius:40px;border:6px solid;padding:44px 54px;font-weight:700;font-stretch:100%;font-size:44px;line-height:1.55}}
+.pill{{display:inline-block;padding:16px 40px;border-radius:999px;font-size:32px;letter-spacing:2px}}
+.hl{{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 96%;background-size:0 8px;animation:ul .5s ease-out 1.1s forwards}}
+.tr{{position:absolute;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none}}
+.tr.up{{height:110%;animation:wup .75s cubic-bezier(.7,0,.3,1) 0s both}}
+.tr.down{{top:-10%;height:110%;animation:wdown .75s cubic-bezier(.7,0,.3,1) 0s both}}
+.tr.circ{{animation:circ .7s cubic-bezier(.7,0,.3,1) 0s both}}
+.tr.diag{{animation:diag .7s cubic-bezier(.7,0,.3,1) 0s both}}
+.tr.fris{{animation:fris .8s cubic-bezier(.6,0,.4,1) 0s both}}
+.tr.frisl{{width:520px;line-height:0;animation:frisl .8s cubic-bezier(.6,0,.4,1) 0s both}}
+.tr.frisl svg{{animation:spinf .8s linear 0s both}}
 @keyframes in{{from{{opacity:0;transform:translateY(60px)}}to{{opacity:1;transform:none}}}}
+@keyframes fly{{from{{opacity:0;transform:translateX(-700px) rotate(-200deg)}}to{{opacity:1;transform:none}}}}
+@keyframes fris{{from{{clip-path:inset(0 0 0 0)}}to{{clip-path:inset(0 0 0 100%)}}}}
+@keyframes frisl{{from{{transform:translateX(-560px)}}to{{transform:translateX(1180px)}}}}
+@keyframes spinf{{to{{transform:rotate(540deg)}}}}
+@keyframes pop{{from{{opacity:0;transform:scale(.3) rotate(-90deg)}}to{{opacity:1;transform:none}}}}
+@keyframes ul{{to{{background-size:100% 8px}}}}
+@keyframes wup{{from{{transform:translateY(0)}}to{{transform:translateY(-105%)}}}}
+@keyframes wdown{{from{{transform:translateY(0)}}to{{transform:translateY(105%)}}}}
+@keyframes circ{{from{{clip-path:circle(150% at 50% 50%)}}to{{clip-path:circle(0% at 50% 50%)}}}}
+@keyframes diag{{from{{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}to{{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}}}}
+"""
+
+COUNT_JS = """
+document.getAnimations().forEach(a=>a.pause());
+window.setT = (ms) => {
+  document.getAnimations().forEach(a=>{a.currentTime = ms;});
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const end=+el.dataset.count, pre=el.dataset.pre||'', post=el.dataset.post||'';
+    const p=Math.min(1,Math.max(0,(ms-600)/1200)), e=1-Math.pow(1-p,3);
+    el.textContent=pre+Math.round(end*e).toLocaleString('it-IT')+post;
+  });
+};
+window.setT(0);
 """
 
 
-def doc(inner: str) -> str:
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}</body></html>'
+def doc(inner: str, anim: bool = False) -> str:
+    js = f"<script>{COUNT_JS}</script>" if anim else ""
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}{js}</body></html>'
 
 
 def load(page, html_text: str) -> None:
     """Carica l'HTML da file:// così i font locali vengono caricati davvero."""
-    f = Path(tempfile.mkstemp(suffix=".html", dir=str(FONTS.parent))[1])
+    f = Path(tempfile.mkstemp(suffix=".html", dir=str(GEN))[1])
     f.write_text(html_text, "utf-8")
     try:
         page.goto(f.as_uri())
@@ -142,20 +252,52 @@ def load(page, html_text: str) -> None:
         f.unlink()
 
 
-def scene_seconds(s: dict) -> float:
+# ------------------------------------------------------------------ voce
+
+def ensure_voice() -> Path:
+    VOICES.mkdir(exist_ok=True)
+    model = VOICES / f"{VOICE}.onnx"
+    for suffix in (".onnx", ".onnx.json"):
+        p = VOICES / f"{VOICE}{suffix}"
+        if not p.exists():
+            urllib.request.urlretrieve(VOICE_URL + VOICE + suffix, p)
+    return model
+
+
+def speak(text: str, out: Path) -> float:
+    """Genera la voce con Piper e restituisce la durata in secondi."""
+    model = ensure_voice()
+    subprocess.run([sys.executable, "-m", "piper", "-m", str(model), "-f", str(out),
+                    "--length-scale", "0.95", "--sentence-silence", "0.25"],
+                   input=text.encode(), check=True, capture_output=True)
+    with wave.open(str(out)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def voice_text(s: dict) -> str:
+    if s.get("voice"):
+        return s["voice"]
+    parts = [s.get("title", ""), s.get("subtitle", ""), s.get("body", ""),
+             (s.get("number", "") + " " + s.get("label", "")).strip()] + s.get("items", [])
+    return ". ".join(p for p in parts if p)
+
+
+def read_seconds(s: dict) -> float:
     words = sum(len(str(s.get(f, "")).split()) for f in ("title", "subtitle", "body", "label", "number"))
     words += sum(len(x.split()) for x in s.get("items", []))
-    return min(7.0, max(2.8, 1.2 + words * 0.32))  # tempo per leggere con calma
+    return min(7.0, max(2.8, 1.2 + words * 0.32))
 
+
+# ------------------------------------------------------------------ render
 
 def render_carousel(spec: dict, out: Path, pw) -> list[str]:
-    slides = spec["slides"]
+    slides, bgs = spec["slides"], backgrounds(spec)
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={"width": 1080, "height": 1350})
     names = []
     for i, s in enumerate(slides):
-        load(page, doc(slide_html(s, i, len(slides), spec["rubrica"], 1080, 1350, False)))
-        page.wait_for_timeout(300)
+        load(page, doc(slide_html(s, i, len(slides), spec["rubrica"], bgs[i], None, 1080, 1350, False, "")))
+        page.wait_for_timeout(250)
         png = out / f"_{i}.png"
         page.screenshot(path=str(png))
         name = f"{i + 1:02d}.jpg"
@@ -166,42 +308,51 @@ def render_carousel(spec: dict, out: Path, pw) -> list[str]:
     return names
 
 
+def ff(*args: str) -> None:
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
+
+
 def render_reel(spec: dict, out: Path, pw) -> list[str]:
-    slides = spec["slides"]
+    """Disegna il reel fotogramma per fotogramma (30 fps): niente scatti né fotogrammi neri."""
+    slides, bgs = spec["slides"], backgrounds(spec)
     tmp = Path(tempfile.mkdtemp())
+    fps, lead = 30, 0.45  # la voce parte quando la transizione è quasi finita
     clips = []
     browser = pw.chromium.launch()
+    page = browser.new_page(viewport={"width": 1080, "height": 1920})
     for i, s in enumerate(slides):
-        secs = scene_seconds(s)
-        ctx = browser.new_context(viewport={"width": 1080, "height": 1920},
-                                  record_video_dir=str(tmp / f"v{i}"),
-                                  record_video_size={"width": 1080, "height": 1920})
-        page = ctx.new_page()
-        load(page, doc(slide_html(s, i, len(slides), spec["rubrica"], 1080, 1920, True)))
-        page.wait_for_timeout(int(secs * 1000) + 400)
-        ctx.close()
-        raw = next((tmp / f"v{i}").glob("*.webm"))
+        wav = tmp / f"a{i}.wav"
+        vdur = speak(voice_text(s), wav)
+        secs = max(read_seconds(s) * 0.8, lead + vdur + 0.7)
+        html_scene = slide_html(s, i, len(slides), spec["rubrica"], bgs[i], bgs[i - 1] if i else None,
+                                1080, 1920, True, TRANSITIONS[i % len(TRANSITIONS)])
+        load(page, doc(html_scene, anim=True))
+        page.wait_for_timeout(150)
         clip = tmp / f"c{i}.mp4"
-        # Taglia il primo istante bianco di caricamento e normalizza a 30 fps
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.35", "-i", str(raw),
-                        "-t", f"{secs:.2f}", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264",
-                        "-preset", "veryfast", "-crf", "20", "-an", str(clip)], check=True)
+        enc = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
+             "-i", str(wav), "-filter_complex",
+             f"[0:v]format=yuv420p[v];[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},aresample=44100,"
+             f"apad,atrim=0:{secs:.3f}[a]", "-map", "[v]", "-map", "[a]", "-t", f"{secs:.3f}",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps),
+             "-c:a", "aac", "-b:a", "128k", "-ac", "2", str(clip)], stdin=subprocess.PIPE)
+        for f in range(int(secs * fps) + 1):
+            page.evaluate(f"setT({f * 1000 / fps:.1f})")
+            enc.stdin.write(page.screenshot(type="jpeg", quality=88))
+        enc.stdin.close()
+        if enc.wait() != 0:
+            raise RuntimeError(f"ffmpeg ha fallito sulla scena {i}")
         clips.append(clip)
         if i == 0:
-            page_shot = browser.new_page(viewport={"width": 1080, "height": 1920})
-            load(page_shot, doc(slide_html(s, 0, len(slides), spec["rubrica"], 1080, 1920, False)))
-            page_shot.wait_for_timeout(300)
-            page_shot.screenshot(path=str(tmp / "cover.png"))
-            page_shot.close()
+            load(page, doc(slide_html(s, 0, len(slides), spec["rubrica"], bgs[0], None, 1080, 1920, False, "")))
+            page.wait_for_timeout(200)
+            page.screenshot(path=str(tmp / "cover.png"))
     browser.close()
 
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{c}'\n" for c in clips))
-    # Concatena e aggiunge una traccia audio silenziosa (alcuni player la richiedono)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out / "video.mp4")], check=True)
+    ff("-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out / "video.mp4"))
     Image.open(tmp / "cover.png").convert("RGB").save(out / "cover.jpg", quality=92)
     shutil.rmtree(tmp)
     return ["video.mp4"]
@@ -210,20 +361,27 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
 def main(argv: list[str]) -> int:
     spec = json.loads(Path(argv[0]).read_text("utf-8"))
     out = ROOT / "queue" / spec["id"]
-    out.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
     with sync_playwright() as pw:
         media = render_reel(spec, out, pw) if spec["type"] == "reel" else render_carousel(spec, out, pw)
     post = {"type": spec["type"], "caption": spec["caption"], "media": media,
             "publish_after": spec["publish_after"]}
     if spec["type"] == "reel":
         post["cover"] = "cover.jpg"
+        if spec.get("music"):
+            post["music"] = spec["music"]
     (out / "post.json").write_text(json.dumps(post, indent=2, ensure_ascii=False), "utf-8")
     (out / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False), "utf-8")
 
     if "--preview" in argv:
         target = Path(argv[argv.index("--preview") + 1])
         imgs = [out / m for m in media if m.endswith(".jpg")] or [out / "cover.jpg"]
-        thumbs = [Image.open(p).resize((360, int(360 * Image.open(p).height / Image.open(p).width))) for p in imgs]
+        thumbs = []
+        for p in imgs:
+            im = Image.open(p)
+            thumbs.append(im.resize((360, int(360 * im.height / im.width))))
         sheet = Image.new("RGB", (370 * len(thumbs), max(t.height for t in thumbs)), "#777")
         for n, t in enumerate(thumbs):
             sheet.paste(t, (n * 370, 0))

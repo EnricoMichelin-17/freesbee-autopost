@@ -120,6 +120,20 @@ def wait_ready(container_id: str, token: str, timeout_s: int = 600) -> None:
         time.sleep(10)
 
 
+def find_music(ig_id: str, token: str, query: str) -> str | None:
+    """Cerca un brano nella libreria musicale di Instagram (Audio API). None se non disponibile."""
+    for audio_type in ("MUSIC", "music"):
+        try:
+            data = api("GET", "ig_audio", token, audio_type=audio_type, user_id=ig_id,
+                       search_query=query).get("data", [])
+        except PublishError as exc:
+            print(f"[avviso] ricerca musica ({audio_type}): {exc}")
+            continue
+        if data:
+            return str(data[0].get("id") or data[0].get("audio_id"))
+    return None
+
+
 def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
             ai_label: bool) -> dict:
     url = lambda name: f"{base_url}/queue/{folder.name}/{name}"  # noqa: E731
@@ -130,9 +144,23 @@ def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
         cid = create_container(ig_id, token, ai_label, image_url=url(media[0]), caption=caption)
     elif kind == "reel":
         extra = {"cover_url": url(post["cover"])} if post.get("cover") else {}
-        cid = create_container(ig_id, token, ai_label, media_type="REELS",
-                               video_url=url(media[0]), caption=caption,
-                               share_to_feed="true", **extra)
+        music = find_music(ig_id, token, post["music"]) if post.get("music") else None
+        if music:
+            extra["audio_configuration"] = json.dumps(
+                {"audio_id": music, "audio_volume": 22, "video_volume": 100})
+            print(f"Musica Instagram: {music}")
+        try:
+            cid = create_container(ig_id, token, ai_label, media_type="REELS",
+                                   video_url=url(media[0]), caption=caption,
+                                   share_to_feed="true", **extra)
+        except PublishError as exc:
+            if "audio_configuration" not in extra:
+                raise
+            print(f"[avviso] musica rifiutata, pubblico senza: {exc}")
+            extra.pop("audio_configuration")
+            cid = create_container(ig_id, token, ai_label, media_type="REELS",
+                                   video_url=url(media[0]), caption=caption,
+                                   share_to_feed="true", **extra)
     else:
         children = []
         for name in media:
@@ -151,6 +179,30 @@ def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
     except PublishError:
         permalink = None
     return {"media_id": media_id, "permalink": permalink}
+
+
+# ---------------------------------------------------------------- Facebook
+
+def publish_facebook(folder_name: str, post: dict, base_url: str, token: str) -> dict:
+    """Pubblica lo stesso post sulla pagina Facebook collegata (serve pages_manage_posts)."""
+    url = lambda name: f"{base_url}/published/{folder_name}/{name}"  # noqa: E731
+    page_id = api("GET", "me", token, fields="id")["id"]
+    caption = post.get("caption", "")
+    if post["type"] == "reel":
+        start = api("POST", f"{page_id}/video_reels", token, upload_phase="start")
+        r = requests.post(f"https://rupload.facebook.com/video-upload/{API_VERSION}/{start['video_id']}",
+                          headers={"Authorization": f"OAuth {token}", "file_url": url(post["media"][0])},
+                          timeout=300)
+        if r.status_code >= 400:
+            raise PublishError(f"upload reel Facebook: {r.status_code} {r.text[:200]}")
+        api("POST", f"{page_id}/video_reels", token, upload_phase="finish", video_id=start["video_id"],
+            video_state="PUBLISHED", description=caption)
+        return {"facebook_id": start["video_id"]}
+    photos = [api("POST", f"{page_id}/photos", token, url=url(m), published="false")["id"]
+              for m in post["media"]]
+    params = {f"attached_media[{n}]": json.dumps({"media_fbid": pid}) for n, pid in enumerate(photos)}
+    res = api("POST", f"{page_id}/feed", token, message=caption, **params)
+    return {"facebook_id": res["id"]}
 
 
 # ---------------------------------------------------------------- main
@@ -213,8 +265,42 @@ def main(argv: list[str]) -> int:
     record(folder, "published.json", result)
     move(folder, PUBLISHED)
     print(f"Pubblicato: {result.get('permalink') or result['media_id']}")
+    print("::notice::PUBLISHED_TO_PUSH")
+    return 0
+
+
+def facebook_pending() -> int:
+    """Ripubblica su Facebook i post già usciti su Instagram e non ancora su Facebook.
+    Gira dopo il push, così i file sono già raggiungibili in published/."""
+    if os.environ.get("FACEBOOK", "false").lower() != "true":
+        return 0
+    token = os.environ["IG_ACCESS_TOKEN"]
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    base_url = (os.environ.get("MEDIA_BASE_URL") or f"https://raw.githubusercontent.com/{repo}/{branch}").rstrip("/")
+    changed = 0
+    for folder in sorted(PUBLISHED.iterdir()) if PUBLISHED.is_dir() else []:
+        info_file = folder / "published.json"
+        if not info_file.exists():
+            continue
+        info = json.loads(info_file.read_text("utf-8"))
+        if "facebook_id" in info or info.get("facebook_attempts", 0) >= 3 or info.get("facebook") == "skip":
+            continue
+        post = json.loads((folder / "post.json").read_text("utf-8"))
+        try:
+            info.update(publish_facebook(folder.name, post, base_url, token))
+            print(f"Facebook: pubblicato {folder.name}")
+        except (PublishError, requests.RequestException) as exc:
+            info["facebook_attempts"] = info.get("facebook_attempts", 0) + 1
+            info["facebook_error"] = str(exc)
+            print(f"[avviso] Facebook {folder.name}: {exc}")
+        record(folder, "published.json", info)
+        changed += 1
+        break  # uno per giro
     return 0
 
 
 if __name__ == "__main__":
+    if "--facebook" in sys.argv:
+        sys.exit(facebook_pending())
     sys.exit(main(sys.argv[1:]))

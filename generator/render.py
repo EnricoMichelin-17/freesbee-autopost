@@ -22,8 +22,8 @@ spec.json:
 }
 Stile: piatto, solo rosso #E3170A, bianco e nero, font Archivo largo in maiuscolo.
 I colori delle slide cambiano da post a post (scelti in base all'id), senza due slide
-uguali di fila. Nei reel: voce italiana (Piper, voce "riccardo"), transizioni a onda /
-cerchio / diagonale tra le scene, numeri che contano, elementi che entrano in sequenza.
+uguali di fila. Nei reel: voce italiana (Chatterbox con voce di riferimento fissa), transizioni a onda /
+cerchio / diagonale / frisbee tra le scene, numeri che contano, elementi che entrano in sequenza.
 """
 from __future__ import annotations
 
@@ -36,8 +36,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import urllib.request
-import wave
 from pathlib import Path
 
 from PIL import Image
@@ -46,9 +44,6 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 GEN = Path(__file__).resolve().parent
 FONTS = GEN / "fonts"
-VOICES = GEN / "voices"
-VOICE = "it_IT-riccardo-x_low"
-VOICE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/riccardo/x_low/"
 R, K, W = "#E3170A", "#0B0B0B", "#FFFFFF"
 # Colori del testo e dell'accento per ogni sfondo
 PAL = {K: (W, R), R: (W, K), W: (K, R)}
@@ -271,24 +266,40 @@ def load(page, html_text: str) -> None:
 
 # ------------------------------------------------------------------ voce
 
-def ensure_voice() -> Path:
-    VOICES.mkdir(exist_ok=True)
-    model = VOICES / f"{VOICE}.onnx"
-    for suffix in (".onnx", ".onnx.json"):
-        p = VOICES / f"{VOICE}{suffix}"
-        if not p.exists():
-            urllib.request.urlretrieve(VOICE_URL + VOICE + suffix, p)
-    return model
+REF_VOICE = GEN / "voce_riferimento.wav"   # 10–20 s di voce italiana: tutti i reel useranno questa voce
+_TTS = None
+
+
+def _chatterbox():
+    global _TTS
+    if _TTS is None:
+        import torch  # noqa: F401
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        _TTS = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    return _TTS
 
 
 def speak(text: str, out: Path) -> float:
-    """Genera la voce con Piper e restituisce la durata in secondi."""
-    model = ensure_voice()
-    subprocess.run([sys.executable, "-m", "piper", "-m", str(model), "-f", str(out),
-                    "--length-scale", "0.95", "--sentence-silence", "0.25"],
-                   input=text.encode(), check=True, capture_output=True)
-    with wave.open(str(out)) as w:
-        return w.getnframes() / w.getframerate()
+    """Voce dei reel: Chatterbox (open source, licenza MIT) con voce di riferimento fissa
+    e seme fisso, così ogni post ha la stessa voce. Se Chatterbox non è disponibile
+    usa Kokoro (voce "im_nicola")."""
+    try:
+        import torch
+        import torchaudio
+        tts = _chatterbox()
+        torch.manual_seed(1234)
+        kw = {"audio_prompt_path": str(REF_VOICE)} if REF_VOICE.exists() else {}
+        wav = tts.generate(text, language_id="it", exaggeration=0.55, cfg_weight=0.45, **kw)
+        torchaudio.save(str(out), wav, tts.sr)
+        return wav.shape[-1] / tts.sr
+    except ImportError:
+        import soundfile as sf
+        from kokoro_onnx import Kokoro
+        models = GEN / "voices"
+        k = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+        samples, sr = k.create(text, voice="im_nicola", speed=1.05, lang="it")
+        sf.write(str(out), samples, sr)
+        return len(samples) / sr
 
 
 def voice_text(s: dict) -> str:

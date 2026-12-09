@@ -43,7 +43,7 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 
 ## Reel: voce e musica
 
-- Ogni scena ha un campo `"voice"`: il testo che legge la voce (Riccardo). Frasi naturali,
+- Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,
   da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano.
   Numeri e anni **scritti in lettere** ("millenovecentotrentuno", "diciannove per cento").
 - Campo `"music"` nello spec: parole per cercare il brano nella libreria musicale di

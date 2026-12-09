@@ -94,11 +94,23 @@ def backgrounds(spec: dict) -> list[str]:
 
 # ------------------------------------------------------------------ logo
 
-def logo_svg(size: int, bg: str = "") -> str:
-    """Logo: frisbee rosso inclinato in volo su disco nero, FREES in alto e BEE in basso sulla curva."""
-    uid = f"l{size}{bg[1:] if bg else 'x'}"
+def logo_svg(size: int, bg: str, variant: str = "badge") -> str:
+    """Logo Freesbee.
+    badge: frisbee inclinato in volo dentro un disco nero, con FREES (sopra) e BEE (sotto) sulla curva.
+    top:   lo stesso frisbee visto dall'alto (per transizioni e decorazioni)."""
+    uid = f"l{size}{bg[1:]}{variant[0]}"
+    if variant == "top":
+        disc, ink = (W, R) if bg == R else (R, W)
+        return f'''<svg width="{size}" height="{size}" viewBox="0 0 200 200">
+ <circle cx="100" cy="104" r="94" fill="{K if bg != K else '#2a2a2a'}" opacity=".35"/>
+ <circle cx="100" cy="100" r="94" fill="{disc}"/>
+ <circle cx="100" cy="100" r="78" fill="none" stroke="{ink}" stroke-width="7"/>
+ <circle cx="100" cy="100" r="44" fill="none" stroke="{ink}" stroke-width="4"/>
+ <path d="M38 70 A70 70 0 0 1 84 32" fill="none" stroke="{ink}" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+</svg>'''
+    ring = f'<circle cx="100" cy="100" r="95" fill="none" stroke="{W}" stroke-width="3"/>' if bg == K else ""
     return f'''<svg width="{size}" height="{size}" viewBox="0 0 200 200">
- <circle cx="100" cy="100" r="96" fill="{K}"/>
+ <circle cx="100" cy="100" r="96" fill="{K}"/>{ring}
  <ellipse cx="100" cy="110" rx="70" ry="26" fill="#9e0f06"/>
  <ellipse cx="100" cy="100" rx="70" ry="26" fill="{R}"/>
  <ellipse cx="100" cy="100" rx="54" ry="19" fill="none" stroke="{W}" stroke-width="4"/>
@@ -127,7 +139,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
         size = fit(s["title"], 150 if tall else 132, 2.2, 78)
         fly = f"animation:fly .9s cubic-bezier(.2,.8,.2,1) {D}s both;" if anim else ""
         lsz = 400 if tall else 330
-        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly}">{logo_svg(lsz, bg)}</div>'
+        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly}">{logo_svg(lsz, bg, "top")}</div>'
         body = (f'<div class="t" style="top:{h*0.38:.0f}px;font-size:{size}px;{a(.15)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
                 f'<div class="bar" style="bottom:{h*0.24:.0f}px;background:{ac};{a(.35)}"></div>'
                 f'<div class="p" style="bottom:{h*0.12:.0f}px;{"font-size:58px;" if tall else ""}{a(.5)}">{esc(s.get("subtitle", ""))}</div>')
@@ -169,7 +181,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
                      f'<path d="{path}" fill="{prev_bg}"/></svg>')
         elif transition == "frisbee":
             trans = (f'<div class="tr fris" style="background:{prev_bg}"></div>'
-                     f'<div class="tr frisl" style="top:{h/2 - 260:.0f}px;height:520px">{logo_svg(520, prev_bg)}</div>')
+                     f'<div class="tr frisl" style="top:{h/2 - 260:.0f}px;height:520px">{logo_svg(520, prev_bg, "top")}</div>')
         elif transition == "circle":
             trans = f'<div class="tr circ" style="background:{prev_bg}"></div>'
         else:

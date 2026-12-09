@@ -2,9 +2,9 @@ name: Pubblica su Instagram
 
 on:
   schedule:
-    # Ogni ora al minuto 17 (orari UTC). Pubblica al massimo un post per giro,
+    # Ogni 10 minuti (orari UTC). Pubblica al massimo un post per giro,
     # solo se il suo "publish_after" è già passato: gli orari veri li decide post.json.
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:

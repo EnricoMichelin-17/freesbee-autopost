@@ -42,7 +42,7 @@ THEMES = [(K, W, R), (R, W, K), (W, K, R)]
 
 def esc(s: str) -> str:
     # Spazio non separabile prima di € e % così non vanno a capo da soli
-    return html.escape(s or "").replace(" €", "\u00a0€").replace(" %", "\u00a0%")
+    return html.escape(s or "").replace(" €", "\u00a0€").replace(" %", "\u00a0%").replace("-", "-\u2060")
 
 
 def title_html(title: str, highlight: str | None, accent: str) -> str:
@@ -63,7 +63,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, w: int, h: int, anim: 
     if s["kind"] == "end":
         bg, fg, ac = THEMES[2]
     tall = h > 1500
-    top = 300 if tall else 220
+    top = 420 if tall else 220
     a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {d}s both;") if anim else (lambda d: "")
     disc = ""
     body = ""
@@ -77,9 +77,9 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, w: int, h: int, anim: 
     elif k == "text":
         size = fit(s["title"], 96, 1.6, 60)
         body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac)}</div>'
-                f'<div class="p big" style="top:{top + 380 + (120 if tall else 0)}px;{a(.3)}">{esc(s.get("body", ""))}</div>')
+                f'<div class="p big" style="top:{top + 380 + (120 if tall else 0)}px;{"font-size:62px;" if tall else ""}{a(.3)}">{esc(s.get("body", ""))}</div>')
     elif k == "number":
-        body = (f'<div class="t" style="top:{h*0.25:.0f}px;font-size:{fit(s["number"], 300, 12, 150)}px;line-height:.8;color:{ac if bg != R else W};{a(.05)}">{esc(s["number"])}</div>'
+        body = (f'<div class="t" style="top:{h*0.25:.0f}px;font-size:{max(140, min(300, int(1350 / max(1, len(s["number"])))))}px;line-height:.8;color:{ac if bg != R else W};{a(.05)}">{esc(s["number"])}</div>'
                 f'<div class="t" style="top:{h*0.52:.0f}px;font-size:{fit(s.get("label", ""), 84, 1.1, 54)}px;{a(.3)}">{esc(s.get("label", ""))}</div>')
     elif k == "list":
         items = "".join(f'<div style="{a(.25 + n * .2)}">→ {esc(x)}</div>' for n, x in enumerate(s.get("items", [])))

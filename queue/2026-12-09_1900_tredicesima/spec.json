@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-09_1900_tredicesima",
+  "rubrica": "Soldi in tasca",
+  "type": "carousel",
+  "publish_after": "2026-12-09T19:00:00+01:00",
+  "caption": "La tredicesima sembra sempre più bassa dello stipendio. Non è un'impressione 💸\nÈ una mensilità in più per chi ha un contratto da dipendente, ma pesa di più perché non ha le detrazioni mensili. Si calcola sui mesi lavorati nell'anno e per il 2026 non c'è nessuna detassazione: si applicano le normali aliquote IRPEF.\nFonte: INPS; contratti collettivi nazionali (CCNL).\n\n#freesbee #soldiintasca #tredicesima #bustapaga #lavoro #tasse #natale",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Perché la tredicesima è più bassa?",
+      "highlight": "più bassa?",
+      "subtitle": "Non è una tua impressione."
+    },
+    {
+      "kind": "text",
+      "title": "Chi la prende",
+      "highlight": "Chi",
+      "body": "Dipendenti e pensionati. Non spetta ad autonomi e partite IVA, salvo accordi diversi."
+    },
+    {
+      "kind": "list",
+      "title": "Come si calcola",
+      "highlight": "calcola",
+      "items": [
+        "Stipendio lordo mensile",
+        "× mesi lavorati nell'anno",
+        "÷ 12"
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "Perché pesa di più",
+      "highlight": "pesa",
+      "body": "Ha le stesse tasse dello stipendio, ma senza le detrazioni mensili. Per il 2026 non c'è detassazione."
+    },
+    {
+      "kind": "list",
+      "title": "Quando arriva",
+      "highlight": "Quando",
+      "items": [
+        "Pensionati INPS: 1° dicembre",
+        "Dipendenti: di solito con lo stipendio di dicembre",
+        "Se non arriva, controlla il tuo CCNL"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Ti è servito?",
+      "highlight": "servito?",
+      "body": "Mandalo a chi aspetta la tredicesima"
+    }
+  ]
+}

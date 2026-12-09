@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-09_0800_babbo-natale-rosso",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "publish_after": "2026-12-09T08:00:00+01:00",
+  "caption": "Babbo Natale è rosso per colpa della Coca-Cola? Falso 🎅\nIl vestito rosso esisteva già decenni prima: lo disegnava Thomas Nast su Harper's Weekly (1881) e nel 1902 la rivista Puck lo metteva in copertina vestito di rosso. Le pubblicità di Haddon Sundblom per la Coca-Cola arrivano solo dal 1931: lo hanno reso famoso, non rosso. Lo dice perfino la Coca-Cola.\nFonte: The Coca-Cola Company; Ohio State University Libraries; Public Domain Review.\n\n#freesbee #losapevi #babbonatale #natale #curiosità #storia #falsimiti",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Babbo Natale è rosso per la Coca-Cola?",
+      "highlight": "Coca-Cola?",
+      "subtitle": "Spoiler: no."
+    },
+    {
+      "kind": "number",
+      "number": "1881",
+      "label": "Thomas Nast lo disegna così per Harper's Weekly"
+    },
+    {
+      "kind": "text",
+      "title": "Già rosso nel 1902",
+      "highlight": "rosso",
+      "body": "La rivista americana Puck lo mette in copertina con il vestito rosso e bianco che conosciamo."
+    },
+    {
+      "kind": "number",
+      "number": "1931",
+      "label": "solo ora arrivano le pubblicità Coca-Cola"
+    },
+    {
+      "kind": "text",
+      "title": "Famoso, non rosso",
+      "highlight": "Famoso,",
+      "body": "I disegni di Haddon Sundblom lo hanno reso popolare nel mondo. Lo ammette anche la Coca-Cola."
+    },
+    {
+      "kind": "end",
+      "title": "Lo sapevi?",
+      "highlight": "sapevi?",
+      "body": "Mandalo a chi giura che è colpa della Coca-Cola"
+    }
+  ]
+}

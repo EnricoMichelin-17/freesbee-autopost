@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-09_1300_come-nasce-la-manovra",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-09T13:00:00+01:00",
+  "caption": "A dicembre in Parlamento si corre: c'è da approvare la manovra 🏛️\nLa legge di bilancio decide come lo Stato spende e incassa l'anno dopo. Il Governo la presenta in autunno, Camera e Senato la discutono e la votano, e va approvata entro il 31 dicembre. Altrimenti scatta l'esercizio provvisorio, che la Costituzione limita a 4 mesi.\nFonte: Costituzione art. 81; Legge 196/2009; Camera dei deputati.\n\n#freesbee #spiegatofacile #manovra #leggedibilancio #parlamento #politica #educazionecivica",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Perché a dicembre il Parlamento corre?",
+      "highlight": "corre?",
+      "subtitle": "Colpa (o merito) della manovra."
+    },
+    {
+      "kind": "text",
+      "title": "Cos'è la manovra",
+      "highlight": "manovra",
+      "body": "È la legge di bilancio: decide quanto lo Stato incassa e spende l'anno dopo. Tasse, bonus, pensioni, sanità."
+    },
+    {
+      "kind": "list",
+      "title": "Come nasce",
+      "highlight": "nasce",
+      "items": [
+        "Il Governo la presenta entro il 20 ottobre",
+        "Camera e Senato la discutono e la modificano",
+        "Tutte e due la devono approvare"
+      ]
+    },
+    {
+      "kind": "number",
+      "number": "31/12",
+      "label": "la scadenza per approvarla"
+    },
+    {
+      "kind": "text",
+      "title": "E se non ce la fanno?",
+      "highlight": "non",
+      "body": "Scatta l'esercizio provvisorio: lo Stato spende il minimo indispensabile. La Costituzione (art. 81) lo limita a 4 mesi."
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi pensa che la manovra sia solo politica"
+    }
+  ]
+}

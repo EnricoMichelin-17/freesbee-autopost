@@ -1,0 +1,45 @@
+name: Pubblica su Instagram
+
+on:
+  schedule:
+    # Ogni ora al minuto 17 (orari UTC). Pubblica al massimo un post per giro,
+    # solo se il suo "publish_after" è già passato: gli orari veri li decide post.json.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Pubblica il prossimo post pronto
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          AI_LABEL: ${{ vars.AI_LABEL || 'true' }}
+        run: python scripts/publish.py
+
+      - name: Salva lo stato della coda
+        if: always()
+        run: |
+          git config user.name "freesbee-bot"
+          git config user.email "freesbee-bot@users.noreply.github.com"
+          git add -A queue published failed
+          git diff --cached --quiet || git commit -m "Coda aggiornata $(date -u +%FT%TZ)"
+          git pull --rebase --autostash
+          git push

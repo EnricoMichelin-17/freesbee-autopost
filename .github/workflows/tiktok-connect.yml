@@ -1,0 +1,33 @@
+name: Collega TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Codice mostrato dalla pagina di collegamento TikTok"
+        required: true
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scambia il codice con il token e salvalo
+        env:
+          CODE: ${{ inputs.code }}
+          CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY }}
+          CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          echo "::add-mask::$CODE"
+          RESP=$(curl -s -X POST https://open.tiktokapis.com/v2/oauth/token/ \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_key=$CLIENT_KEY" \
+            --data-urlencode "client_secret=$CLIENT_SECRET" \
+            --data-urlencode "code=$CODE" \
+            --data-urlencode "grant_type=authorization_code" \
+            --data-urlencode "redirect_uri=https://enricomichelin-17.github.io/freesbee-autopost/callback.html")
+          RT=$(echo "$RESP" | jq -r '.refresh_token // empty')
+          if [ -z "$RT" ]; then echo "Errore: $(echo "$RESP" | jq -c 'del(.access_token)')"; exit 1; fi
+          echo "::add-mask::$RT"
+          printf '%s' "$RT" | gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY"
+          echo "TikTok collegato. Scopes: $(echo "$RESP" | jq -r .scope)"

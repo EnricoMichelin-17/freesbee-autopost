@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import os
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -300,7 +301,76 @@ def facebook_pending() -> int:
     return 0
 
 
+# ---------------------------------------------------------------- TikTok
+
+TT = "https://open.tiktokapis.com/v2"
+
+
+def tiktok_access_token() -> str:
+    """Rinnova l'access token TikTok (24 h) e salva il nuovo refresh token nel secret."""
+    r = requests.post(f"{TT}/oauth/token/", timeout=60, data={
+        "client_key": os.environ["TIKTOK_CLIENT_KEY"], "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+        "grant_type": "refresh_token", "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"]})
+    data = r.json()
+    if "access_token" not in data:
+        raise PublishError(f"token TikTok: {data.get('error_description') or data}")
+    new_rt = data.get("refresh_token")
+    if new_rt and new_rt != os.environ["TIKTOK_REFRESH_TOKEN"] and os.environ.get("GH_TOKEN"):
+        print(f"::add-mask::{new_rt}")
+        subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--repo",
+                        os.environ.get("GITHUB_REPOSITORY", "")], input=new_rt.encode(), check=False)
+    print(f"::add-mask::{data['access_token']}")
+    return data["access_token"]
+
+
+def tiktok_upload_draft(video: Path, token: str) -> str:
+    """Invia il video nelle bozze (inbox) dell'account TikTok collegato."""
+    size = video.stat().st_size
+    r = requests.post(f"{TT}/post/publish/inbox/video/init/", timeout=60,
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"},
+                      json={"source_info": {"source": "FILE_UPLOAD", "video_size": size,
+                                            "chunk_size": size, "total_chunk_count": 1}})
+    data = r.json()
+    if data.get("error", {}).get("code") not in (None, "ok"):
+        raise PublishError(f"init TikTok: {data['error']}")
+    up = requests.put(data["data"]["upload_url"], data=video.read_bytes(), timeout=600,
+                      headers={"Content-Type": "video/mp4", "Content-Length": str(size),
+                               "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    if up.status_code >= 400:
+        raise PublishError(f"upload TikTok: {up.status_code} {up.text[:200]}")
+    return data["data"]["publish_id"]
+
+
+def tiktok_pending() -> int:
+    """Manda nelle bozze TikTok i reel già usciti su Instagram e non ancora inviati."""
+    if not os.environ.get("TIKTOK_REFRESH_TOKEN"):
+        return 0
+    token = None
+    for folder in sorted(PUBLISHED.iterdir()) if PUBLISHED.is_dir() else []:
+        info_file, post_file = folder / "published.json", folder / "post.json"
+        if not info_file.exists() or not post_file.exists():
+            continue
+        info, post = json.loads(info_file.read_text("utf-8")), json.loads(post_file.read_text("utf-8"))
+        if post["type"] != "reel" or "tiktok_id" in info or info.get("tiktok_attempts", 0) >= 3:
+            continue
+        if info.get("published_at", "") < os.environ.get("TIKTOK_SINCE", "2026-12-09T17:00"):
+            continue  # niente reel vecchi di prima del collegamento
+        try:
+            token = token or tiktok_access_token()
+            info["tiktok_id"] = tiktok_upload_draft(folder / post["media"][0], token)
+            print(f"TikTok: bozza inviata per {folder.name}")
+        except (PublishError, requests.RequestException, KeyError) as exc:
+            info["tiktok_attempts"] = info.get("tiktok_attempts", 0) + 1
+            info["tiktok_error"] = str(exc)
+            print(f"[avviso] TikTok {folder.name}: {exc}")
+        record(folder, "published.json", info)
+        break  # uno per giro
+    return 0
+
+
 if __name__ == "__main__":
+    if "--tiktok" in sys.argv:
+        sys.exit(tiktok_pending())
     if "--facebook" in sys.argv:
         sys.exit(facebook_pending())
     sys.exit(main(sys.argv[1:]))

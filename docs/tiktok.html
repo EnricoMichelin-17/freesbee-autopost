@@ -1,0 +1,19 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freesbee Autopost – Collega TikTok</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#0B0B0B;text-align:center}
+img{width:140px;border-radius:24px}h1{color:#E3170A}a.btn{display:inline-block;margin-top:20px;padding:16px 32px;border-radius:999px;background:#0B0B0B;color:#fff;text-decoration:none;font-weight:700}
+p.small{font-size:14px;color:#555}</style></head><body>
+<img src="icon.png" alt="Freesbee">
+<h1>Freesbee Autopost</h1>
+<p>Collega l'account TikTok di Freesbee. Ogni nuovo video della pagina verrà inviato <b>nelle bozze di TikTok</b>: riceverai una notifica nell'app TikTok, potrai modificarlo, aggiungere un suono e pubblicarlo tu.</p>
+<p>Connect the Freesbee TikTok account. Each new video is sent to your <b>TikTok drafts (inbox)</b>; you finish and post it yourself in the TikTok app.</p>
+<a class="btn" id="go" href="#">Continua con TikTok</a>
+<p class="small">Permessi richiesti: user.info.basic (nome e immagine del profilo), video.upload (invio dei video nelle bozze).<br>
+<a href="privacy.html">Privacy</a> · <a href="terms.html">Termini</a></p>
+<script>
+const KEY="sbawz9vbnlsceh8zcd";
+const REDIRECT="https://enricomichelin-17.github.io/freesbee-autopost/callback.html";
+const state=Math.random().toString(36).slice(2);
+sessionStorage.setItem("tt_state",state);
+document.getElementById("go").href="https://www.tiktok.com/v2/auth/authorize/?client_key="+KEY+
+ "&scope=user.info.basic,video.upload&response_type=code&redirect_uri="+encodeURIComponent(REDIRECT)+"&state="+state;
+</script></body></html>

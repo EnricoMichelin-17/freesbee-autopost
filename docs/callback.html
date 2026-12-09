@@ -1,0 +1,13 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freesbee Autopost – Account collegato</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#0B0B0B;text-align:center}
+h1{color:#E3170A}code{display:block;word-break:break-all;background:#f3f3f3;padding:14px;border-radius:12px;margin:14px 0}
+button{padding:12px 26px;border-radius:999px;border:0;background:#0B0B0B;color:#fff;font-weight:700}</style></head><body>
+<h1 id="t">Autorizzazione ricevuta</h1>
+<p id="m">Copia il codice qui sotto e incollalo nel passaggio "Collega TikTok" su GitHub (valido pochi minuti).</p>
+<code id="c">…</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('c').textContent);this.textContent='Copiato!'">Copia codice</button>
+<script>
+const p=new URLSearchParams(location.search);
+if(p.get("error")){document.getElementById("t").textContent="Autorizzazione annullata";document.getElementById("m").textContent=p.get("error_description")||p.get("error");document.getElementById("c").textContent="";}
+else document.getElementById("c").textContent=p.get("code")||"(nessun codice)";
+</script></body></html>

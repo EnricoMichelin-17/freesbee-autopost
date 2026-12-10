@@ -10,11 +10,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from publish import PUBLISHED, TT, tiktok_access_token  # noqa: E402
 
 token = tiktok_access_token()
-info = requests.post(f"{TT}/user/info/?fields=open_id,display_name,username", timeout=60,
-                     headers={"Authorization": f"Bearer {token}"}).json()
-if not info.get("data"):
-    info = requests.get(f"{TT}/user/info/?fields=open_id,display_name", timeout=60,
-                        headers={"Authorization": f"Bearer {token}"}).json()
+r = requests.get(f"{TT}/user/info/?fields=open_id,display_name", timeout=60,
+                 headers={"Authorization": f"Bearer {token}"})
+info = r.json() if r.text.strip().startswith("{") else {"raw": r.text[:200]}
 print("Account collegato:", json.dumps(info.get("data", info), ensure_ascii=False))
 for f in sorted(PUBLISHED.glob("*/published.json")):
     pid = json.loads(f.read_text()).get("tiktok_id")

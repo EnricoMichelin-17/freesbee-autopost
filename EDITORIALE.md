@@ -35,7 +35,7 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 
 ## Struttura dei post
 
-- **Carosello**: 5–7 slide. `cover` (gancio) → 2–4 slide `text`/`number`/`list` → `end`.
+- **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. `cover` (gancio) → slide `text`/`number`/`list` → `end`.
 - **Reel**: 5–7 scene con gli stessi tipi; testi brevi (si leggono in pochi secondi).
 - Ultima slide (`end`): invito a salvare/condividere ("Mandalo a chi…").
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag

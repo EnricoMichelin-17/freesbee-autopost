@@ -187,7 +187,11 @@ def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
 def publish_facebook(folder_name: str, post: dict, base_url: str, token: str) -> dict:
     """Pubblica lo stesso post sulla pagina Facebook collegata (serve pages_manage_posts)."""
     url = lambda name: f"{base_url}/published/{folder_name}/{name}"  # noqa: E731
-    page_id = api("GET", "me", token, fields="id")["id"]
+    me = api("GET", "me", token, fields="id,name")
+    expected = os.environ.get("FB_PAGE_NAME", "Freesbee")
+    if me.get("name") != expected:
+        raise PublishError(f"il token è della pagina '{me.get('name')}', non di '{expected}': nessun post Facebook")
+    page_id = me["id"]
     caption = post.get("caption", "")
     if post["type"] == "reel":
         start = api("POST", f"{page_id}/video_reels", token, upload_phase="start")

@@ -1,13 +1,21 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freesbee Autopost – Account collegato</title>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#0B0B0B;text-align:center}
-h1{color:#E3170A}code{display:block;word-break:break-all;background:#f3f3f3;padding:14px;border-radius:12px;margin:14px 0}
-button{padding:12px 26px;border-radius:999px;border:0;background:#0B0B0B;color:#fff;font-weight:700}</style></head><body>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#0B0B0B;text-align:center}
+h1{color:#E3170A}textarea{width:100%;height:150px;font:13px monospace;border-radius:12px;padding:12px;box-sizing:border-box}
+button,a.btn{display:inline-block;margin:8px;padding:12px 26px;border-radius:999px;border:0;background:#0B0B0B;color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+#s{font-weight:700;color:#0a7d2c}</style></head><body>
 <h1 id="t">Autorizzazione ricevuta</h1>
-<p id="m">Copia il codice qui sotto e incollalo nel passaggio "Collega TikTok" su GitHub (valido pochi minuti).</p>
-<code id="c">…</code>
-<button onclick="navigator.clipboard.writeText(document.getElementById('c').textContent);this.textContent='Copiato!'">Copia codice</button>
+<p id="m">1) Premi <b>Copia codice</b> · 2) premi <b>Apri GitHub</b> · 3) incolla nel campo e premi <b>Run workflow</b>. Il codice scade in pochi minuti.</p>
+<textarea id="c" readonly></textarea>
+<div><button id="b">Copia codice</button><a class="btn" href="https://github.com/EnricoMichelin-17/freesbee-autopost/actions/workflows/tiktok-connect.yml">Apri GitHub</a></div>
+<p id="s"></p>
 <script>
-const p=new URLSearchParams(location.search);
-if(p.get("error")){document.getElementById("t").textContent="Autorizzazione annullata";document.getElementById("m").textContent=p.get("error_description")||p.get("error");document.getElementById("c").textContent="";}
-else document.getElementById("c").textContent=p.get("code")||"(nessun codice)";
+const p=new URLSearchParams(location.search), c=document.getElementById("c");
+if(p.get("error")){document.getElementById("t").textContent="Autorizzazione annullata";document.getElementById("m").textContent=p.get("error_description")||p.get("error");}
+else c.value=p.get("code")||"";
+document.getElementById("b").onclick=async()=>{
+  c.focus();c.select();c.setSelectionRange(0,c.value.length);
+  let ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  if(!ok){try{await navigator.clipboard.writeText(c.value);ok=true;}catch(e){}}
+  document.getElementById("s").textContent= ok ? "Copiato! ("+c.value.length+" caratteri)" : "Copia non riuscita: seleziona tutto il testo e premi Ctrl+C";
+};
 </script></body></html>

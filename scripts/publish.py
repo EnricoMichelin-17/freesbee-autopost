@@ -296,6 +296,9 @@ def facebook_pending() -> int:
             info.update(publish_facebook(folder.name, post, base_url, token))
             print(f"Facebook: pubblicato {folder.name}")
         except (PublishError, requests.RequestException) as exc:
+            if "il token è della pagina" in str(exc):
+                print(f"[avviso] {exc}")
+                return 0  # token sbagliato: non consuma tentativi, si riprova quando è corretto
             info["facebook_attempts"] = info.get("facebook_attempts", 0) + 1
             info["facebook_error"] = str(exc)
             print(f"[avviso] Facebook {folder.name}: {exc}")

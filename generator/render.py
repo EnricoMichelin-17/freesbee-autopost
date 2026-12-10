@@ -406,6 +406,13 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
             page.screenshot(path=str(tmp / "cover.png"))
     browser.close()
 
+    # Primo fotogramma = copertina: così anche Facebook e TikTok mostrano la copertina come anteprima
+    still = tmp / "c_cover.mp4"
+    ff("-loop", "1", "-framerate", str(fps), "-t", "0.2", "-i", str(tmp / "cover.png"),
+       "-f", "lavfi", "-t", "0.2", "-i", "anullsrc=r=44100:cl=stereo", "-vf", "format=yuv420p",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps),
+       "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-shortest", str(still))
+    clips.insert(0, still)
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{c}'\n" for c in clips))
     joined = tmp / "joined.mp4"

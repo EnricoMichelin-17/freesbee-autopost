@@ -203,6 +203,17 @@ def publish_facebook(folder_name: str, post: dict, base_url: str, token: str) ->
             raise PublishError(f"upload reel Facebook: {r.status_code} {r.text[:200]}")
         api("POST", f"{page_id}/video_reels", token, upload_phase="finish", video_id=start["video_id"],
             video_state="PUBLISHED", description=caption)
+        cover = PUBLISHED / folder_name / post.get("cover", "")
+        if post.get("cover") and cover.is_file():  # copertina del reel anche su Facebook
+            try:
+                with cover.open("rb") as fh:
+                    t = requests.post(f"{GRAPH}/{start['video_id']}/thumbnails",
+                                      data={"access_token": token, "is_preferred": "true"},
+                                      files={"source": ("cover.jpg", fh, "image/jpeg")}, timeout=120)
+                if t.status_code >= 400:
+                    print(f"[avviso] copertina reel Facebook: {t.status_code} {t.text[:200]}")
+            except requests.RequestException as exc:
+                print(f"[avviso] copertina reel Facebook: {exc}")
         return {"facebook_id": start["video_id"]}
     photos = [api("POST", f"{page_id}/photos", token, url=url(m), published="false")["id"]
               for m in post["media"]]

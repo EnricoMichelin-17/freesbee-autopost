@@ -7,5 +7,5 @@ Una riga per post: `AAAA-MM-GG | Rubrica | Argomento`
 2026-12-09 | Spiegato facile | Come nasce la legge di bilancio (manovra), scadenza 31/12, esercizio provvisorio
 2026-12-09 | Soldi in tasca | Tredicesima: chi la prende, calcolo, perché è più bassa, quando arriva
 2026-12-10 | Lo sapevi? | Perché i Nobel si consegnano il 10 dicembre: testamento di Alfred Nobel (1895), morte a Sanremo (1896), primi premi 1901
-2026-12-10 | Spiegato facile | Comunicazioni della premier alle Camere prima del Consiglio europeo (legge 234/2012, risoluzioni)
+2026-12-10 | Spiegato facile | Come funziona il GPS: satelliti a 20.200 km, almeno 4 visibili, tempo del segnale, relatività 38 µs/giorno (≈11 km)
 2026-12-10 | Soldi in tasca | Diritto di recesso 14 giorni per acquisti online, rimborso, pulsante di recesso, niente recesso in negozio

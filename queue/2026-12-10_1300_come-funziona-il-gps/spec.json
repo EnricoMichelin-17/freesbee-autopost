@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-10_1300_come-funziona-il-gps",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-10T13:00:00+01:00",
+  "caption": "Il tuo telefono sa dove sei… senza dire niente a nessuno 🛰️\nIl GPS funziona ascoltando: circa 30 satelliti a 20.200 km di quota trasmettono ora esatta e posizione, e il telefono calcola quanto ci mette ogni segnale ad arrivare. Con almeno 4 satelliti trova il punto in cui ti trovi. E senza la relatività di Einstein sbaglierebbe di chilometri ogni giorno.\nFonte: GPS.gov (governo USA); Penn State University, corso GEOG 862; Ohio State University.\n\n#freesbee #spiegatofacile #gps #scienza #einstein #tecnologia #losapevi",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Come fa il GPS a sapere dove sei?",
+      "highlight": "dove sei?",
+      "subtitle": "Spoiler: c'entra Einstein."
+    },
+    {
+      "kind": "text",
+      "title": "Il telefono non parla",
+      "highlight": "non parla",
+      "body": "Non manda niente ai satelliti: ascolta e basta. Per questo il GPS funziona anche senza internet."
+    },
+    {
+      "kind": "number",
+      "number": "20.200 km",
+      "label": "l'altezza dei satelliti GPS, che fanno due giri della Terra al giorno"
+    },
+    {
+      "kind": "text",
+      "title": "Sempre almeno 4",
+      "highlight": "4",
+      "body": "Sono circa 30, disposti in modo che da quasi ogni punto della Terra se ne vedano almeno quattro."
+    },
+    {
+      "kind": "text",
+      "title": "Cosa mandano",
+      "highlight": "mandano",
+      "body": "Ogni satellite manda di continuo due informazioni: l'ora esatta, segnata da un orologio atomico, e la sua posizione."
+    },
+    {
+      "kind": "list",
+      "title": "Come ti trova",
+      "highlight": "trova",
+      "items": [
+        "Misura quanto ci mette ogni segnale",
+        "Tempo × velocità della luce = distanza",
+        "Con 4 distanze trova il punto esatto"
+      ]
+    },
+    {
+      "kind": "number",
+      "number": "38",
+      "label": "milionesimi di secondo: l'anticipo giornaliero degli orologi in orbita"
+    },
+    {
+      "kind": "text",
+      "title": "Senza Einstein, persi",
+      "highlight": "Einstein",
+      "body": "Se nessuno correggesse quell'anticipo, la posizione sbaglierebbe di circa 11 km in un solo giorno."
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi si perde anche col navigatore"
+    }
+  ]
+}

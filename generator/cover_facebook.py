@@ -31,7 +31,7 @@ def html() -> str:
  <div class="f" style="left:-110px;bottom:-120px">{top_mid}</div>
  <div class="f" style="left:60px;top:60px">{top_sm}</div>
  <div class="brand">FREESBEE</div>
- <div class="tag">CURIOSITÀ · NOTIZIE · SOLDI <b>—</b> SPIEGATI FACILE</div>
+ <div class="tag">UNO SPAZIO LIBERO <b>·</b> PER SCOPRIRE COSE</div>
  <div class="rub"><span><i>08:00</i> LO SAPEVI?</span><span><i>13:00</i> SPIEGATO FACILE</span><span><i>19:00</i> SOLDI IN TASCA</span></div>
 </div></body></html>"""
 

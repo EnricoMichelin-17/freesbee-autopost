@@ -8,6 +8,15 @@
     {"kind": "steps",    "title": "…", "steps": [{"icon": "…", "text": "…"}, …]}                     (2–4 passi)
     {"kind": "timeline", "title": "…", "events": [{"year": "1881", "text": "…"}, …]}                  (2–5 date)
     {"kind": "ratio",    "title": "…", "value": 3, "of": 10, "label": "italiani su 10 …", "icon": "people"}
+- FIGURA SU MISURA (tipo di slide):
+    {"kind": "figure", "title": "…", "highlight": "…", "caption": "una riga sotto la figura",
+     "viewBox": "0 0 1000 1000", "still": 1500, "svg": "<style>…</style><g>…</g>"}
+  "svg" è il contenuto di un <svg> (senza il tag <svg> esterno) disegnato apposta per il post.
+  Colori SOLO con i segnaposto {I} tratto, {A} accento, {B} sfondo, {L} ombra chiara, {M} ombra media
+  (cambiano con il colore della slide). Movimento con @keyframes CSS dentro <style> (o <animate> SMIL):
+  nei reel il tempo parte da 0 all'inizio della scena; nei caroselli la figura è fotografata a "still" ms.
+  Ogni elemento ha già transform-box:fill-box, quindi transform-origin:center ruota un pezzo sul suo centro.
+  Vietati <script>, <foreignObject>, immagini esterne. Area: reel ~960×950 px, carosello ~960×770 px (viewBox con le stesse proporzioni).
 Nei reel gli schemi si costruiscono davanti agli occhi (barre che crescono, frecce che si disegnano,
 puntini che si accendono); nei caroselli appaiono già completi.
 """
@@ -258,12 +267,69 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
         big = f'<div class="rt-n" style="{"font-size:170px;" if tall else ""}color:{ac if bg != R else W};{a(.2)}">{val} <span>su</span> {of}</div>'
         return (f'<div class="rt" style="top:{y0 - 20}px">{big}<div class="rg" style="grid-template-columns:repeat({cols},{size}px)">{"".join(cells)}</div>'
                 f'<div class="rt-l" style="{a(1.6)}{"font-size:52px;" if tall else ""}">{esc(s.get("label", ""))}</div></div>')
+    if k == "figure":
+        return figure(s, bg, w, h, y0 - (30 if tall else 40), anim, D)
     raise ValueError(f"schema sconosciuto: {k}")
 
 
-DIAGRAMS = {"compare", "bars", "steps", "timeline", "ratio"}
+# ------------------------------------------------------------------ figure
+
+def _mix(a: str, b: str, t: float) -> str:
+    """Colore a metà strada (t=0 → a, t=1 → b)."""
+    pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]
+    pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(pa, pb))
+
+
+def figure_colors(bg: str) -> dict[str, str]:
+    """Segnaposto colore per le figure: {I} tratto, {A} accento, {B} sfondo, {L}/{M} ombre (25%/50%)."""
+    ink, acc = {R: (W, K), K: (W, R), W: (K, R)}[bg]
+    return {"I": ink, "A": acc, "B": bg, "L": _mix(bg, ink, .25), "M": _mix(bg, ink, .5)}
+
+
+def figure_svg(s: dict, bg: str) -> tuple[str, str]:
+    """Restituisce (viewBox, contenuto SVG con i colori al posto dei segnaposto) e controlla che sia valido."""
+    import xml.etree.ElementTree as ET
+    vb = s.get("viewBox", "0 0 1000 1000")
+    body = s.get("svg", "")
+    for key, col in figure_colors(bg).items():
+        body = body.replace("{" + key + "}", col)
+    if "<script" in body.lower() or "<foreignobject" in body.lower():
+        raise ValueError(f"figura «{s.get('title', '')}»: niente <script> né <foreignObject>, solo SVG e CSS")
+    try:
+        ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{body}</svg>')
+    except ET.ParseError as e:
+        raise ValueError(f"figura «{s.get('title', '')}»: SVG non valido ({e})") from e
+    return vb, body
+
+
+def figure(s: dict, bg: str, w: int, h: int, y0: int, anim: bool, D: float) -> str:
+    """Figura disegnata su misura (oggetto vero che si muove), sotto il titolo, con didascalia in basso."""
+    tall = h > 1500
+    vb, body = figure_svg(s, bg)
+    a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d:.2f}s both;") if anim else (lambda d: "")
+    cap = s.get("caption", "")
+    bottom = (300 if tall else 190) if cap else (190 if tall else 110)
+    hh = h - y0 - bottom
+    freeze = ""
+    if not anim:  # carosello: fotografa la figura nel momento indicato da "still" (ms)
+        ms = float(s.get("still", 1500))
+        freeze = (f"<script>document.getAnimations().forEach(a=>{{a.pause();a.currentTime={ms:.0f};}});"
+                  f"document.querySelectorAll('svg.fig').forEach(v=>{{v.pauseAnimations();v.setCurrentTime({ms / 1000:.3f});}});</script>")
+    capd = (f'<div class="fig-c" style="top:{y0 + hh + 24}px;{"font-size:50px;" if tall else ""}{a(.5)}">{esc(cap)}</div>'
+            if cap else "")
+    return (f'<div class="fig-w" style="top:{y0}px;height:{hh}px;{a(.25)}">'
+            f'<svg class="fig" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" overflow="visible">{body}</svg></div>'
+            f'{capd}{freeze}')
+
+
+DIAGRAMS = {"compare", "bars", "steps", "timeline", "ratio", "figure"}
 
 CSS = """
+.fig-w{position:absolute;left:60px;right:60px;line-height:0}
+.fig-w svg.fig{width:100%;height:100%;display:block;overflow:visible}
+.fig-w svg.fig *{transform-box:fill-box}
+.fig-c{position:absolute;left:76px;right:76px;text-align:center;font-weight:700;font-stretch:100%;font-size:40px;line-height:1.25}
 .ico{display:block;overflow:visible}
 .ico .mv,.ico .dr{transform-box:fill-box;transform-origin:center}
 .m-orbit .mv{animation:orbit 3s linear infinite}

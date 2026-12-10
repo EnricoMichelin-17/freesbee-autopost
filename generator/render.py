@@ -22,6 +22,8 @@ spec.json:
 }
 Ogni slide (tranne end) può avere "icon": "<nome>" (oggetto illustrato, animato nei reel).
 Schemi animati come tipi di slide: compare, bars, steps, timeline, ratio (vedi generator/visuals.py).
+Figura su misura: {"kind": "figure", ...} = un oggetto vero disegnato in SVG che si muove e spiega la cosa
+(regole e formato in EDITORIALE.md e in cima a generator/visuals.py).
 Icone: atom, bank, battery, bill, bolt, book, brain, bulb, calendar, car, cart, chart-down, chart-up, chat, check, chip, clock, coin, cross, dna, doc, drop, eye, fire, gift, globe, heart, house, italy, lock, moneybag, moon, mountain, people, phone, pin, pizza, plane, question, satellite, search, snow, star, sun, thermo, train, tree, trophy, wifi
 
 Stile: piatto, solo rosso #E3170A, bianco e nero, font Archivo largo in maiuscolo.
@@ -258,8 +260,10 @@ CSS += visuals.CSS
 
 COUNT_JS = """
 document.getAnimations().forEach(a=>a.pause());
+document.querySelectorAll('svg.fig').forEach(v=>v.pauseAnimations());
 window.setT = (ms) => {
   document.getAnimations().forEach(a=>{a.currentTime = ms;});
+  document.querySelectorAll('svg.fig').forEach(v=>v.setCurrentTime(ms/1000));
   document.querySelectorAll('[data-count]').forEach(el=>{
     const end=+el.dataset.count, pre=el.dataset.pre||'', post=el.dataset.post||'';
     const p=Math.min(1,Math.max(0,(ms-600)/1200)), e=1-Math.pow(1-p,3);

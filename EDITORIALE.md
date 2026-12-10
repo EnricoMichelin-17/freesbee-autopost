@@ -78,6 +78,31 @@ Ogni post deve **mostrare**, non solo scrivere. In ogni carosello e in ogni reel
 Nei reel icone e schemi sono animati (il cuore batte, il satellite orbita, le barre crescono);
 nei caroselli appaiono completi.
 
+## Figura animata su misura (in ogni post)
+
+Ogni post (reel e carosello) ha **almeno una slide `figure`** nel punto in cui si spiega
+come funziona la cosa: un disegno fatto apposta per quel post, non un'icona generica.
+
+- **L'oggetto è la spiegazione.** Disegna una cosa vera e riconoscibile il cui movimento *è* il
+  concetto: il motore con il pistone che sale e scende, la diga con l'acqua che fa girare la
+  turbina, il cuore con le valvole che si aprono, il bancomat che conta le banconote, l'orbita
+  vista dall'alto. Niente scatole con frecce e scritte: se serve una parola, al massimo una
+  piccola etichetta dentro la figura (es. la fase "1 · SCOPPIO" che cambia).
+- **Ricco di parti piccole e precise**: viti come puntini, tacche su un righello, nervature,
+  maniglie, giunti, ombra morbida sotto l'oggetto. Pieni, non fil di ferro: ogni parte è
+  riempita e copre quelle dietro (si disegna dal fondo verso il davanti).
+- **Ombre a toni**: facce in `{B}`, `{L}`, `{M}` con contorni `{I}` spessi 6–10; **una sola parte
+  in `{A}`**, quella da guardare. Prospettiva frontale, in sezione o isometrica (30°), come rende
+  più chiaro il meccanismo.
+- **Movimento calmo e vero**: cicli che si ripetono (2–4 s), ease-in-out, parti collegate che si
+  muovono insieme (per bielle, leve e ingranaggi calcola i valori con Python e usa `<animate>` con
+  `keyTimes`). I numeri e il ritmo devono essere veri.
+- **Formato** (dettagli in cima a `generator/visuals.py`): `{"kind": "figure", "title", "highlight",
+  "caption", "viewBox", "still", "svg", "voice"}`. Solo SVG e CSS, colori solo con i segnaposto.
+  Nei caroselli `"still"` è l'istante (ms) più chiaro da fotografare.
+- **Controllo**: guarda l'anteprima e, nei reel, 3–4 fotogrammi della scena della figura: niente
+  parti che si compenetrano, nulla fuori area, la didascalia non tocca il disegno.
+
 ## Reel: voce e musica
 
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,

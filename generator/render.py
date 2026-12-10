@@ -349,7 +349,7 @@ def load(page, html_text: str) -> None:
 REF_VOICE = GEN / "voce_riferimento.wav"   # 10–20 s di voce italiana: tutti i reel useranno questa voce
 _TTS = None
 # Impostazioni della voce (exaggeration = espressività, cfg_weight = ritmo/aderenza, temperature = varietà)
-VOICE = {"engine": "chatterbox", "exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8,
+VOICE = {"engine": "chatterbox", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.85,
          "kokoro_voice": "im_nicola"}   # engine "kokoro" = voce Kokoro (im_nicola uomo, if_sara donna)
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 

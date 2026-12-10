@@ -197,7 +197,7 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             ic = icon_svg(c.get("icon", ""), 230 if tall else 130, card_bg, anim, D + .5 + n * .6)
             val = esc(c.get("value", ""))
             cols.append(f'''<div class="cmp" style="background:{card_bg};color:{card_fg};{a(.3 + n * .6)}">
- <div class="cmp-i">{ic}</div><div class="cmp-v" style="{"font-size:120px;" if tall else ""}"{_count_attr(c.get("value", ""), anim)}>{val}</div>
+ <div class="cmp-i">{ic}</div><div class="cmp-v" style="font-size:{min(120 if tall else 84, 540 // max(1, len(str(c.get("value", "")))))}px"{_count_attr(c.get("value", ""), anim)}>{val}</div>
  <div class="cmp-l" style="{"font-size:46px;" if tall else ""}">{esc(c.get("label", ""))}</div></div>''')
         vs = f'<div class="vs" style="background:{fg};color:{bg};{a(.6)}">VS</div>'
         hh = 900 if tall else 600
@@ -402,7 +402,7 @@ CSS = """
 @keyframes line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .icon-slot{position:absolute;line-height:0}
 .cmpw{position:absolute;left:76px;right:76px;display:flex;gap:28px;align-items:stretch}
-.cmp{flex:1;border-radius:40px;padding:40px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.cmp{flex:1;min-width:0;border-radius:40px;padding:40px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
 .cmp-i{line-height:0}
 .cmp-v{font-size:84px;line-height:.95;letter-spacing:-1px}
 .cmp-l{font-weight:700;font-stretch:100%;font-size:38px;line-height:1.2}

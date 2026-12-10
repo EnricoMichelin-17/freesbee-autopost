@@ -8,19 +8,36 @@ in modo neutrale.
 Obiettivo: **crescere di follower** in tutta Italia, con contenuti che la gente
 salva e condivide. Pubblico: tutti, nessuna fascia d'età esclusa.
 
-## Le 3 rubriche quotidiane
+## Programmazione: 2 reel + 1 carosello al giorno
+
+I reel arrivano a chi non segue ancora la pagina; i caroselli si fanno salvare.
+Su Instagram contano soprattutto: tempo di visione (meglio reel brevi che si riguardano),
+**invii in privato** (pesano più dei like), like e salvataggi in proporzione a chi vede.
 
 | Ora (Italia) | Rubrica | Argomenti | Formato |
 |---|---|---|---|
-| 08:00 | **Lo sapevi?** | Curiosità, scienza, storia, cose che quasi nessuno sa. Effetto "wow", capibili da tutti, mai di nicchia. | Reel |
-| 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, fenomeni del momento (trend, eventi, scoperte). Una notizia d'attualità solo se interessa a tutti e non è di parte; politica e istituzioni al massimo una volta a settimana. | Carosello |
-| 19:00 | **Soldi in tasca** | Vita pratica: tasse, bonus, contratti, bollette, affitti, diritti di consumatori e lavoratori. | Giorni dispari: carosello · giorni pari: reel |
+| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 15–25 s (5 scene) |
+| 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, scoperte e fenomeni del momento. | Carosello 8–10 slide |
+| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 20–35 s (5–7 scene) |
 
-Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
+Tema delle 19:00 (giorno della settimana, fuso Europe/Rome):
+
+| Giorno | Rubrica | Contenuto |
+|---|---|---|
+| Lunedì | **Italia che non conosci** | Curiosità su città, paesi, regioni, dialetti, cibi, primati italiani (la gente tagga i compaesani). |
+| Martedì | **Soldi in tasca** | Bonus, diritti di consumatori e lavoratori, bollette, trucchi per risparmiare. Niente consigli d'investimento. |
+| Mercoledì | **Il corpo umano** | Curiosità sul corpo e la mente. Mai consigli medici o diete. |
+| Giovedì | **Tech e internet** | Come funzionano app, smartphone, internet, IA; trucchi utili. |
+| Venerdì | **Vero o falso?** | Un mito comune sfatato (o confermato) con le prove. |
+| Sabato | **Storie assurde ma vere** | Episodi storici o di cronaca curiosa incredibili ma documentati. |
+| Domenica | **Quiz** | "Indovina prima della fine": domanda, indizi, risposta nell'ultima scena. |
+
+Puntate numerate per rubrica (es. "Italia che non conosci #4"): contare le puntate già
+uscite in `ARGOMENTI.md`.
 
 ## Tono
 
-- **Gancio** (prima slide): diretto e un po' ironico, deve fermare lo scroll.
+- **Gancio** (prima slide/scena): diretto e un po' ironico, deve fermare lo scroll entro il primo secondo.
 - **Spiegazione**: amichevole e semplice, come un amico che te lo spiega. Frasi corte.
 - **Fatti**: precisi come una testata seria. Numeri e date verificati.
 
@@ -42,7 +59,7 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 
 - **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. `cover` (gancio) → slide `text`/`number`/`list` → `end`.
 - **Reel**: 5–7 scene con gli stessi tipi; testi brevi (si leggono in pochi secondi).
-- Ultima slide (`end`): invito a salvare/condividere ("Mandalo a chi…").
+- Ultima slide (`end`): invito a **mandarlo a qualcuno** ("Mandalo a chi pensa di sapere tutto", "Taggane uno di Napoli"): gli invii sono il segnale che porta più persone nuove.
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag
   (sempre `#freesbee`). Massimo 2200 caratteri.
 
@@ -51,9 +68,10 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,
   da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano.
   Numeri e anni **scritti in lettere** ("millenovecentotrentuno", "diciannove per cento").
-- Campo `"music"` nello spec: parole per cercare il brano nella libreria musicale di
-  Instagram (es. `"epic cinematic"`, `"epic trailer"`, `"dramatic orchestral"`). Il brano viene
-  aggiunto da Instagram alla pubblicazione, a volume basso sotto la voce.
+- **Musica epica** automatica: il generatore aggiunge sotto la voce una delle basi originali
+  in `generator/music/` (create da `music_synth.py`, libere da diritti), scelta in base all'id
+  e con un punto di partenza diverso; si abbassa quando parla la voce. Vale anche per Facebook
+  e TikTok. `"music": false` nello spec per un reel senza musica.
 - Le transizioni (frisbee, onda, cerchio, diagonale) e le animazioni sono automatiche.
 
 ## Grafica

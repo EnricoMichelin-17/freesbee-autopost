@@ -10,7 +10,7 @@ spec.json:
   "type": "carousel",               # "carousel" (1080x1350, JPEG) | "reel" (1080x1920, MP4 con voce)
   "publish_after": "2026-12-10T08:00:00+01:00",
   "caption": "Testo della didascalia… Fonte: …",
-  "music": "epic cinematic",        # solo reel, facoltativo: ricerca nella libreria musicale di Instagram
+  "music": false,                  # solo reel, facoltativo: false = senza musica (di default base epica originale da generator/music)
   "slides": [
     {"kind": "cover",  "title": "Il ghiaccio infrange una regola", "highlight": "regola", "subtitle": "…",
      "voice": "Testo letto dalla voce in questa scena (solo reel). Numeri scritti in lettere."},
@@ -340,6 +340,35 @@ def ff(*args: str) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
+MUSIC = GEN / "music"
+
+
+def pick_music(spec: dict) -> tuple[Path | None, float]:
+    """Base epica originale (generator/music, creata da music_synth.py) scelta in base all'id,
+    con un punto di partenza diverso, così due reel di fila non suonano uguali."""
+    tracks = sorted(MUSIC.glob("*.m4a"))
+    if not tracks or spec.get("music") is False:
+        return None, 0.0
+    h = int(hashlib.md5(spec["id"].encode()).hexdigest(), 16)
+    return tracks[h % len(tracks)], [0.0, 0.0, 4.0, 9.0][(h // 7) % 4]
+
+
+def add_music(spec: dict, video: Path, dest: Path) -> None:
+    track, start = pick_music(spec)
+    if not track:
+        shutil.copy(video, dest)
+        return
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(video)], capture_output=True, text=True, check=True).stdout.strip())
+    # musica sotto la voce (abbassata quando parla), dissolvenza finale
+    ff("-i", str(video), "-stream_loop", "-1", "-ss", f"{start}", "-i", str(track), "-filter_complex",
+       f"[1:a]volume=0.35,afade=t=in:d=0.6,afade=t=out:st={max(0.0, dur - 1.8):.2f}:d=1.8,atrim=0:{dur:.3f}[m];"
+       f"[0:a]asplit=2[v][sc];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[md];"
+       f"[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+       "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+       "-movflags", "+faststart", str(dest))
+
+
 def render_reel(spec: dict, out: Path, pw) -> list[str]:
     """Disegna il reel fotogramma per fotogramma (30 fps): niente scatti né fotogrammi neri."""
     slides, bgs = spec["slides"], backgrounds(spec)
@@ -379,8 +408,10 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
 
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{c}'\n" for c in clips))
+    joined = tmp / "joined.mp4"
     ff("-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out / "video.mp4"))
+       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", str(joined))
+    add_music(spec, joined, out / "video.mp4")
     Image.open(tmp / "cover.png").convert("RGB").save(out / "cover.jpg", quality=92)
     shutil.rmtree(tmp)
     return ["video.mp4"]
@@ -398,8 +429,6 @@ def main(argv: list[str]) -> int:
             "publish_after": spec["publish_after"]}
     if spec["type"] == "reel":
         post["cover"] = "cover.jpg"
-        if spec.get("music"):
-            post["music"] = spec["music"]
     (out / "post.json").write_text(json.dumps(post, indent=2, ensure_ascii=False), "utf-8")
     (out / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False), "utf-8")
 

@@ -11,7 +11,7 @@ button,a.btn{display:inline-block;margin:8px;padding:12px 26px;border-radius:999
 <script>
 const p=new URLSearchParams(location.search), c=document.getElementById("c");
 if(p.get("error")){document.getElementById("t").textContent="Autorizzazione annullata";document.getElementById("m").textContent=p.get("error_description")||p.get("error");}
-else c.value=p.get("code")||"";
+else { const raw=(location.search.match(/[?&]code=([^&]*)/)||[])[1]||""; c.value=decodeURIComponent(raw); }
 document.getElementById("b").onclick=async()=>{
   c.focus();c.select();c.setSelectionRange(0,c.value.length);
   let ok=false;try{ok=document.execCommand("copy");}catch(e){}

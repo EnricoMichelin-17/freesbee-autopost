@@ -9,51 +9,67 @@
       "kind": "cover",
       "title": "Come fa il GPS a sapere dove sei?",
       "highlight": "dove sei?",
-      "subtitle": "Spoiler: c'entra Einstein."
+      "subtitle": "Spoiler: c'entra Einstein.",
+      "icon": "satellite"
     },
     {
       "kind": "text",
       "title": "Il telefono non parla",
       "highlight": "non parla",
-      "body": "Non manda niente ai satelliti: ascolta e basta. Per questo il GPS funziona anche senza internet."
+      "body": "Non manda niente ai satelliti: ascolta e basta. Per questo il GPS funziona anche senza internet.",
+      "icon": "phone"
     },
     {
       "kind": "number",
       "number": "20.200 km",
-      "label": "l'altezza dei satelliti GPS, che fanno due giri della Terra al giorno"
+      "label": "l'altezza dei satelliti GPS, che fanno due giri della Terra al giorno",
+      "icon": "globe"
     },
     {
       "kind": "text",
       "title": "Sempre almeno 4",
       "highlight": "4",
-      "body": "Sono circa 30, disposti in modo che da quasi ogni punto della Terra se ne vedano almeno quattro."
+      "body": "Sono circa 30, disposti in modo che da quasi ogni punto della Terra se ne vedano almeno quattro.",
+      "icon": "satellite"
     },
     {
       "kind": "text",
       "title": "Cosa mandano",
       "highlight": "mandano",
-      "body": "Ogni satellite manda di continuo due informazioni: l'ora esatta, segnata da un orologio atomico, e la sua posizione."
+      "body": "Ogni satellite manda di continuo due informazioni: l'ora esatta, segnata da un orologio atomico, e la sua posizione.",
+      "icon": "clock"
     },
     {
-      "kind": "list",
+      "kind": "steps",
       "title": "Come ti trova",
       "highlight": "trova",
-      "items": [
-        "Misura quanto ci mette ogni segnale",
-        "Tempo × velocità della luce = distanza",
-        "Con 4 distanze trova il punto esatto"
+      "steps": [
+        {
+          "icon": "satellite",
+          "text": "Ogni satellite manda ora e posizione"
+        },
+        {
+          "icon": "clock",
+          "text": "Il telefono misura quanto ci mette il segnale: così sa la distanza"
+        },
+        {
+          "icon": "pin",
+          "text": "Con 4 distanze trova il punto esatto"
+        }
       ]
     },
     {
       "kind": "number",
       "number": "38",
-      "label": "milionesimi di secondo: l'anticipo giornaliero degli orologi in orbita"
+      "label": "milionesimi di secondo: l'anticipo giornaliero degli orologi in orbita",
+      "icon": "atom"
     },
     {
       "kind": "text",
       "title": "Senza Einstein, persi",
       "highlight": "Einstein",
-      "body": "Se nessuno correggesse quell'anticipo, la posizione sbaglierebbe di circa 11 km in un solo giorno."
+      "body": "Se nessuno correggesse quell'anticipo, la posizione sbaglierebbe di circa 11 km in un solo giorno.",
+      "icon": "pin"
     },
     {
       "kind": "end",

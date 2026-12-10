@@ -31,9 +31,9 @@ def esc(s) -> str:
 S = 'fill="none" stroke="{I}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"'
 
 ICONS: dict[str, tuple[str, str]] = {
-    "satellite": (f'''<g class="mv"><rect x="78" y="78" width="44" height="44" rx="6" fill="{{A}}" stroke="{{I}}" stroke-width="10"/>
- <rect x="18" y="86" width="52" height="28" {S}/><rect x="130" y="86" width="52" height="28" {S}/>
- <path d="M44 86v28M156 86v28M100 78V52M86 46a20 20 0 0 1 28 0" {S}/></g>''', "orbit"),
+    "satellite": (f'''<g class="mv"><rect x="70" y="70" width="60" height="60" rx="8" fill="{{A}}" stroke="{{I}}" stroke-width="10"/>
+ <rect x="8" y="76" width="54" height="48" {S}/><rect x="138" y="76" width="54" height="48" {S}/>
+ <path d="M35 76v48M165 76v48M8 100h54M138 100h54M100 70V42M80 34a28 28 0 0 1 40 0" {S}/></g>''', "orbit"),
     "phone": (f'''<g class="mv"><rect x="56" y="18" width="88" height="164" rx="18" {S}/>
  <rect x="70" y="40" width="60" height="106" rx="6" fill="{{A}}"/><path d="M92 164h16" {S}/></g>''', "buzz"),
     "clock": (f'''<circle cx="100" cy="100" r="78" {S}/><circle cx="100" cy="100" r="8" fill="{{A}}"/>

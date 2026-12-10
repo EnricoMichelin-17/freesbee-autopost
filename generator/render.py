@@ -27,8 +27,9 @@ Figura su misura: {"kind": "figure", ...} = un oggetto vero disegnato in SVG che
 Icone: atom, bank, battery, bill, bolt, book, brain, bulb, calendar, car, cart, chart-down, chart-up, chat, check, chip, clock, coin, cross, dna, doc, drop, eye, fire, gift, globe, heart, house, italy, lock, moneybag, moon, mountain, people, phone, pin, pizza, plane, question, satellite, search, snow, star, sun, thermo, train, tree, trophy, wifi
 
 Stile: piatto, solo rosso #E3170A, bianco e nero, font Archivo largo in maiuscolo.
-I colori delle slide cambiano da post a post (scelti in base all'id), senza due slide
-uguali di fila. Nei reel: voce italiana (Chatterbox con voce di riferimento fissa), transizioni a onda /
+I colori sono sempre misti: la copertina ha un colore diverso dai 2 post precedenti
+(così la griglia del profilo non fa blocchi rossi/neri/bianchi), nessuna slide uguale
+alla precedente e niente alternanze fisse. Nei reel: voce italiana (Chatterbox con voce di riferimento fissa), transizioni a onda /
 cerchio / diagonale / frisbee tra le scene, numeri che contano, elementi che entrano in sequenza.
 """
 from __future__ import annotations
@@ -82,14 +83,47 @@ def fit(text: str, base: int, per_char: float, lo: int) -> int:
 
 # ------------------------------------------------------------------ colori
 
+def _image_color(path: Path) -> str | None:
+    """Colore di sfondo (R, W o K) di una copertina già fatta, letto dal bordo sinistro."""
+    try:
+        im = Image.open(path).convert("RGB")
+    except Exception:
+        return None
+    p = im.getpixel((5, im.height // 2))
+    if p[0] > 150 and p[1] < 100:
+        return R
+    return W if p[0] > 200 else K if p[0] < 60 else None
+
+
+def previous_covers(post_id: str, how_many: int = 2) -> list[str]:
+    """Colori delle copertine degli ultimi post prima di questo (dal più recente)."""
+    dirs = [d for base in ("queue", "published") for d in (ROOT / base).glob("*")
+            if d.is_dir() and d.name < post_id]
+    out = []
+    for d in sorted(dirs, key=lambda d: d.name, reverse=True):
+        for name in ("01.jpg", "cover.jpg"):
+            c = _image_color(d / name)
+            if c:
+                out.append(c)
+                break
+        if len(out) >= how_many:
+            break
+    return out
+
+
 def backgrounds(spec: dict) -> list[str]:
-    """Sequenza di sfondi diversa per ogni post, mai due uguali di fila."""
+    """Sfondi misti: copertina diversa da quella dei 2 post prima (griglia del profilo varia),
+    mai due slide uguali di fila e niente alternanze fisse tipo rosso-bianco-rosso-bianco."""
     rnd = random.Random(int(hashlib.md5(spec["id"].encode()).hexdigest(), 16))
     n = len(spec["slides"])
-    out = [rnd.choice([R, R, W, K])]          # la copertina è più spesso rossa
+    prev = previous_covers(spec["id"])
+    cover = [c for c in (R, W, K) if c not in prev] or [c for c in (R, W, K) if c not in prev[:1]]
+    out = [rnd.choice(cover)]
     for i in range(1, n):
         choices = [c for c in (R, W, K) if c != out[-1]]
-        if i == n - 1 and len(out) >= 1:      # finale: diverso dalla copertina se possibile
+        if len(out) >= 2 and rnd.random() < 0.5:    # a volte un colore diverso dagli ultimi due
+            choices = [c for c in choices if c != out[-2]] or choices
+        if i == n - 1:                              # finale: diverso dalla copertina se possibile
             choices = [c for c in choices if c != out[0]] or choices
         out.append(rnd.choice(choices))
     return out

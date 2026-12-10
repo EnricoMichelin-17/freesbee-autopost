@@ -128,6 +128,8 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 ## Grafica
 
 Piatta, solo **rosso #E3170A, bianco e nero**, nessuna sfumatura. Font Archivo largo
-in maiuscolo per i titoli. Logo: il frisbee in volo. L'ordine dei colori delle slide
-cambia da post a post (la copertina può essere rossa, bianca o nera). Tutto è gestito da `generator/render.py`: non serve
+in maiuscolo per i titoli. Logo: il frisbee in volo. I colori vanno **sempre misti**,
+mai a blocchi (3 rossi, poi 3 neri, poi 3 bianchi): la copertina di ogni post ha un colore
+diverso da quelle dei 2 post precedenti, così la griglia del profilo è varia, e dentro il post
+le slide cambiano colore senza schemi fissi. Lo fa da solo `generator/render.py`. Tutto è gestito da `generator/render.py`: non serve
 scrivere HTML, basta lo `spec.json`.

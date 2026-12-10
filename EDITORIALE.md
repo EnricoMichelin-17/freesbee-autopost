@@ -16,9 +16,9 @@ Su Instagram contano soprattutto: tempo di visione (meglio reel brevi che si rig
 
 | Ora (Italia) | Rubrica | Argomenti | Formato |
 |---|---|---|---|
-| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 15–25 s (5 scene) |
-| 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, scoperte e fenomeni del momento. | Carosello 8–10 slide |
-| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 20–35 s (5–7 scene) |
+| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 35–60 s (7–10 scene) |
+| 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, scoperte e fenomeni del momento. | Carosello 10 slide (il massimo) |
+| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 45–90 s (8–12 scene) |
 
 Tema delle 19:00 (giorno della settimana, fuso Europe/Rome):
 
@@ -58,7 +58,17 @@ uscite in `ARGOMENTI.md`.
 ## Struttura dei post
 
 - **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. `cover` (gancio) → slide `text`/`number`/`list` → `end`.
-- **Reel**: 5–7 scene con gli stessi tipi; testi brevi (si leggono in pochi secondi).
+- **Reel**: 7–12 scene con gli stessi tipi; testi a schermo brevi, ma la voce spiega davvero.
+
+### Spiegare davvero, non in 3 secondi
+
+Ogni post deve far capire la cosa a chi non ne sa niente, anche se viene più lungo:
+- racconta **il perché e il come**, non solo il fatto: contesto → meccanismo passo per passo →
+  un esempio concreto o un numero che colpisce → cosa cambia per chi guarda;
+- la **figura animata** è il centro della spiegazione: la voce la commenta mentre si muove
+  (scena più lunga, 6–12 secondi), e se il meccanismo ha più fasi si possono usare 2 figure;
+- meglio un post più lungo e chiaro che uno corto e vuoto: durata e numero di slide indicati
+  sopra sono una guida, non un tetto (il carosello resta al massimo a 10 slide).
 - Ultima slide (`end`): invito a **mandarlo a qualcuno** ("Mandalo a chi pensa di sapere tutto", "Taggane uno di Napoli"): gli invii sono il segnale che porta più persone nuove.
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag
   (sempre `#freesbee`). Massimo 2200 caratteri.
@@ -106,7 +116,8 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 ## Reel: voce e musica
 
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,
-  da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano.
+  da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano
+  (2–4 frasi per scena, di più sulla scena della figura).
   Numeri e anni **scritti in lettere** ("millenovecentotrentuno", "diciannove per cento").
 - **Musica epica** automatica: il generatore aggiunge sotto la voce una delle basi originali
   in `generator/music/` (create da `music_synth.py`, libere da diritti), scelta in base all'id

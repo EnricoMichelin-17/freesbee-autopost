@@ -129,7 +129,7 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 - **Colori con significato**: l'acqua (gocce, mare, pioggia, ghiaccio) **non è mai rossa**,
   perché sembra sangue: nelle figure si disegna in `{B}`/`{L}` con contorno `{I}`. Il rosso `{A}`
   si usa per la parte da guardare quando non crea equivoci (sangue, fuoco, allarme sì; acqua no).
-- **Musica**: solo brani veri scelti da Enrico in `generator/music/` (mp3/m4a, vedi `LEGGIMI.md`);
+- **Musica**: solo brani veri con licenza libera (CC0) in `generator/music/` (mp3/m4a, elenco e fonte in `LEGGIMI.md`);
   se la cartella è vuota i reel escono senza musica. `"music": false` nello spec per un reel senza musica.
 - Le transizioni (frisbee, onda, cerchio, diagonale) e le animazioni sono automatiche.
 

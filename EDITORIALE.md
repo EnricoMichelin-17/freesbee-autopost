@@ -1,5 +1,10 @@
 # Linea editoriale di Freesbee (@freesbeeit)
 
+Freesbee è **uno spazio libero dove scoprire cose**: curiosità, come funziona il
+mondo, cose utili di tutti i giorni. **Non è una pagina di politica**: la politica
+compare solo raramente, quando una notizia riguarda davvero tutti, e sempre spiegata
+in modo neutrale.
+
 Obiettivo: **crescere di follower** in tutta Italia, con contenuti che la gente
 salva e condivide. Pubblico: tutti, nessuna fascia d'età esclusa.
 
@@ -8,7 +13,7 @@ salva e condivide. Pubblico: tutti, nessuna fascia d'età esclusa.
 | Ora (Italia) | Rubrica | Argomenti | Formato |
 |---|---|---|---|
 | 08:00 | **Lo sapevi?** | Curiosità, scienza, storia, cose che quasi nessuno sa. Effetto "wow", capibili da tutti, mai di nicchia. | Reel |
-| 13:00 | **Spiegato facile** | La notizia più importante del giorno in Italia, oppure come funziona un'istituzione (leggi, voto, Parlamento, Governo, UE, Costituzione). | Carosello |
+| 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, fenomeni del momento (trend, eventi, scoperte). Una notizia d'attualità solo se interessa a tutti e non è di parte; politica e istituzioni al massimo una volta a settimana. | Carosello |
 | 19:00 | **Soldi in tasca** | Vita pratica: tasse, bonus, contratti, bollette, affitti, diritti di consumatori e lavoratori. | Giorni dispari: carosello · giorni pari: reel |
 
 Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
@@ -21,7 +26,7 @@ Così ogni giorno escono 1 reel + 2 caroselli oppure 2 reel + 1 carosello.
 
 ## Regole fisse
 
-1. **Politica neutrale.** Si spiegano fatti e posizioni di tutte le parti in modo
+1. **Poca politica, e neutrale.** Non è il tema della pagina. Si spiegano fatti e posizioni di tutte le parti in modo
    corretto ed equilibrato. Nessuna opinione della pagina, nessun "tifo".
 2. **Mai** contenuti fascisti, razzisti, omofobi, d'odio o che prendono in giro gruppi di persone.
 3. **Ogni dato verificato** con una ricerca prima di pubblicare. Per politica, leggi,

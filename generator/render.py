@@ -347,9 +347,22 @@ def speak(text: str, out: Path) -> float:
         import torch
         import torchaudio
         tts = _chatterbox()
-        torch.manual_seed(1234)
         kw = {"audio_prompt_path": str(REF_VOICE)} if REF_VOICE.exists() else {}
-        wav = tts.generate(text, language_id="it", exaggeration=0.55, cfg_weight=0.45, **kw)
+        # Una frase alla volta: con testi lunghi Chatterbox a volte si incanta e ripete suoni.
+        # Se una frase dura molto più del normale (~13 caratteri al secondo) la rifà con un altro seme.
+        parts = []
+        for sent in [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]:
+            best = None
+            for seed in (1234, 77, 4242):
+                torch.manual_seed(seed)
+                w = tts.generate(sent, language_id="it", exaggeration=0.55, cfg_weight=0.45, **kw)
+                secs = w.shape[-1] / tts.sr
+                if best is None or secs < best.shape[-1] / tts.sr:
+                    best = w
+                if secs <= len(sent) / 13 * 1.8 + 1.0:
+                    break
+            parts += [best, torch.zeros(1, int(tts.sr * 0.18))]
+        wav = torch.cat(parts[:-1], dim=-1)
         torchaudio.save(str(out), wav, tts.sr)
         return wav.shape[-1] / tts.sr
     except ImportError:

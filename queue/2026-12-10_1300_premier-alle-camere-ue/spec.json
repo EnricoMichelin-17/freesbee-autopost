@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10_1300_premier-alle-camere-ue",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-10T13:00:00+01:00",
+  "caption": "Perché oggi la premier parla in Parlamento prima di un vertice a Bruxelles? 🇪🇺\nIl 17 e 18 dicembre c'è il Consiglio europeo. Una legge (n. 234 del 2012) obbliga il Governo a dire prima alle Camere quale posizione porterà. Oggi Giorgia Meloni interviene alla Camera alle 9 e al Senato nel pomeriggio; dopo il dibattito maggioranza e opposizioni presentano le loro risoluzioni e le Aule votano. Tra i temi c'è il sostegno all'Ucraina per il 2027.\nFonte: Camera dei deputati (temi.camera.it); legge 234/2012; ANSA.\n\n#freesbee #spiegatofacile #parlamento #unioneeuropea #consiglioeuropeo #politica #istituzioni",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Perché la premier va in Parlamento?",
+      "highlight": "Parlamento?",
+      "subtitle": "Prima di ogni vertice Ue. Oggi tocca a lei."
+    },
+    {
+      "kind": "text",
+      "title": "Il vertice",
+      "highlight": "vertice",
+      "body": "Il 17 e 18 dicembre i leader dei 27 Paesi Ue si riuniscono a Bruxelles: è il Consiglio europeo."
+    },
+    {
+      "kind": "text",
+      "title": "Lo dice la legge",
+      "highlight": "legge",
+      "body": "La legge 234 del 2012 obbliga il Governo a dire prima alle Camere quale posizione porterà."
+    },
+    {
+      "kind": "list",
+      "title": "Come funziona",
+      "highlight": "funziona",
+      "items": [
+        "La premier parla in Aula",
+        "Segue il dibattito",
+        "Si votano le risoluzioni"
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "Le risoluzioni",
+      "highlight": "risoluzioni",
+      "body": "Maggioranza e opposizioni presentano i loro testi. Quello approvato indica al Governo la linea da tenere."
+    },
+    {
+      "kind": "text",
+      "title": "E se cambia idea?",
+      "highlight": "cambia",
+      "body": "Se il Governo non segue le indicazioni, deve tornare in Parlamento e spiegare perché."
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi pensa che a Bruxelles si decida tutto da soli"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10_1900_recesso-regali-online",
+  "rubrica": "Soldi in tasca",
+  "type": "reel",
+  "publish_after": "2026-12-10T19:00:00+01:00",
+  "music": "dramatic orchestral",
+  "caption": "Regalo comprato online e già pentito? Hai 14 giorni per ripensarci 🎁\nPer gli acquisti online il Codice del consumo dà 14 giorni dalla consegna per recedere, senza dare spiegazioni. Il venditore deve rimborsarti entro 14 giorni, spedizione iniziale compresa; di solito paghi tu il reso. Da giugno 2026 i siti devono avere un pulsante per recedere in pochi clic. Attenzione: in negozio questo diritto per legge non c'è, il cambio è una cortesia del negozio. Esclusi prodotti personalizzati o deperibili.\nFonte: Ministero delle Imprese e del Made in Italy (MIMIT); Codice del consumo, artt. 52-59; Altroconsumo.\n\n#freesbee #soldiintasca #dirittodirecesso #acquistionline #regalidinatale #consumatori #shopping",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Pentito del regalo? Hai 14 giorni",
+      "highlight": "14 giorni",
+      "subtitle": "Se l'hai comprato online.",
+      "voice": "Hai comprato un regalo online e te ne sei già pentito? Tranquillo, la legge ti dà tempo per ripensarci."
+    },
+    {
+      "kind": "number",
+      "number": "14",
+      "label": "giorni dalla consegna per recedere",
+      "voice": "Hai quattordici giorni dalla consegna per annullare l'acquisto. E non devi nemmeno spiegare il motivo."
+    },
+    {
+      "kind": "text",
+      "title": "Il rimborso",
+      "highlight": "rimborso",
+      "body": "Entro 14 giorni, spedizione iniziale compresa. Il reso di solito lo paghi tu.",
+      "voice": "Il venditore deve restituirti i soldi entro quattordici giorni, compresa la spedizione. Di solito però il costo del reso è a carico tuo."
+    },
+    {
+      "kind": "text",
+      "title": "Basta un clic",
+      "highlight": "clic",
+      "body": "Da giugno 2026 i siti devono avere un pulsante per recedere.",
+      "voice": "E da giugno duemilaventisei è ancora più facile: i siti devono avere un pulsante apposta per recedere in pochi clic."
+    },
+    {
+      "kind": "list",
+      "title": "Non vale per",
+      "highlight": "Non",
+      "items": [
+        "Acquisti in negozio",
+        "Prodotti personalizzati",
+        "Cibo e prodotti deperibili"
+      ],
+      "voice": "Attenzione però: in negozio questo diritto non esiste, il cambio è solo una cortesia. E sono esclusi i prodotti personalizzati e quelli che deperiscono."
+    },
+    {
+      "kind": "end",
+      "title": "Ti è servito?",
+      "highlight": "servito?",
+      "body": "Mandalo a chi sta facendo i regali online",
+      "voice": "Salvalo per dopo Natale, e mandalo a chi sta facendo i regali online."
+    }
+  ]
+}

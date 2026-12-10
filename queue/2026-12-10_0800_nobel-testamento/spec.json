@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-10_0800_nobel-testamento",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "publish_after": "2026-12-10T08:00:00+01:00",
+  "music": "epic trailer",
+  "caption": "Oggi si consegnano i Nobel. Sai perché proprio il 10 dicembre? 🏅\nAlfred Nobel, l'inventore della dinamite (1867), morì il 10 dicembre 1896 nella sua villa di Sanremo. Nel testamento firmato a Parigi il 27 novembre 1895 lasciò quasi tutto il suo patrimonio per premiare chi porta \"il maggior beneficio all'umanità\". I primi premi arrivarono nel 1901 e da allora si consegnano ogni 10 dicembre: a Stoccolma, e la Pace a Oslo.\nFonte: Nobel Prize Outreach (nobelprize.org); History.com; Focus.\n\n#freesbee #losapevi #nobel #premionobel #sanremo #storia #curiosità",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Perché il Nobel si dà oggi?",
+      "highlight": "oggi?",
+      "subtitle": "La risposta è in un testamento.",
+      "voice": "Sai perché i premi Nobel si consegnano proprio oggi? La risposta è nascosta in un testamento."
+    },
+    {
+      "kind": "number",
+      "number": "1867",
+      "label": "Alfred Nobel inventa la dinamite",
+      "voice": "Alfred Nobel era un chimico svedese. Nel milleottocentosessantasette inventa la dinamite e diventa ricchissimo."
+    },
+    {
+      "kind": "number",
+      "number": "355",
+      "label": "i brevetti registrati da Nobel",
+      "voice": "In tutta la vita registra trecentocinquantacinque brevetti. Un inventore instancabile."
+    },
+    {
+      "kind": "text",
+      "title": "Tutto ai premi",
+      "highlight": "premi",
+      "body": "Nel testamento del 1895 lascia quasi tutto per premiare chi aiuta l'umanità.",
+      "voice": "Nel milleottocentonovantacinque, a Parigi, firma il testamento: quasi tutta la sua fortuna andrà a chi porta il maggior beneficio all'umanità."
+    },
+    {
+      "kind": "text",
+      "title": "Morto a Sanremo",
+      "highlight": "Sanremo",
+      "body": "Muore il 10 dicembre 1896 nella sua villa in Liguria.",
+      "voice": "Muore il dieci dicembre milleottocentonovantasei, in Italia, nella sua villa di Sanremo."
+    },
+    {
+      "kind": "list",
+      "title": "Da allora",
+      "highlight": "allora",
+      "items": [
+        "Primi premi nel 1901",
+        "Ogni 10 dicembre",
+        "Stoccolma e, per la Pace, Oslo"
+      ],
+      "voice": "I primi premi arrivano nel millenovecentouno. E da allora si consegnano ogni dieci dicembre, nel giorno della sua morte: a Stoccolma, e quello per la pace a Oslo."
+    },
+    {
+      "kind": "end",
+      "title": "Lo sapevi?",
+      "highlight": "sapevi?",
+      "body": "Mandalo a chi oggi guarda la cerimonia",
+      "voice": "Lo sapevi? Mandalo a chi oggi guarda la cerimonia, e seguici per altre curiosità."
+    }
+  ]
+}

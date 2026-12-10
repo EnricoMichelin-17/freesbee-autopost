@@ -10,7 +10,7 @@ spec.json:
   "type": "carousel",               # "carousel" (1080x1350, JPEG) | "reel" (1080x1920, MP4 con voce)
   "publish_after": "2026-12-10T08:00:00+01:00",
   "caption": "Testo della didascalia… Fonte: …",
-  "music": false,                  # solo reel, facoltativo: false = senza musica (di default base epica originale da generator/music)
+  "music": false,                  # solo reel, facoltativo: false = senza musica (di default un brano di generator/music, se ce ne sono)
   "slides": [
     {"kind": "cover",  "title": "Il ghiaccio infrange una regola", "highlight": "regola", "subtitle": "…",
      "voice": "Testo letto dalla voce in questa scena (solo reel). Numeri scritti in lettere."},
@@ -163,8 +163,17 @@ def logo_svg(size: int, bg: str, variant: str = "badge") -> str:
 
 # ------------------------------------------------------------------ slide
 
+def paced(text: str, a, pace: float) -> str:
+    """Testo che entra a pezzi (una frase alla volta) mentre la voce parla, invece di restare fermo."""
+    parts = [p for p in re.split(r"(?<=[.!?:])\s+", text.strip()) if p]
+    if not pace or len(parts) < 2:
+        return f'<span style="display:inline;{a(.3)}">{esc(text)}</span>' if a(0) else esc(text)
+    step = pace * .85 / len(parts)
+    return " ".join(f'<span style="display:inline-block;{a(.3 + n * step)}">{esc(x)}</span>' for n, x in enumerate(parts))
+
+
 def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str | None,
-               w: int, h: int, anim: bool, transition: str) -> str:
+               w: int, h: int, anim: bool, transition: str, pace: float = 0.0) -> str:
     fg, ac = PAL[bg]
     tall = h > 1500
     top = 420 if tall else 220
@@ -192,7 +201,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
     elif k == "text":
         size = fit(s["title"], 104 if tall else 96, 1.6, 60)
         body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
-                f'<div class="p big" style="top:{top + 380 + (120 if tall else 0)}px;{"font-size:62px;" if tall else ""}{a(.3)}">{esc(s.get("body", ""))}</div>')
+                f'<div class="p big" style="top:{top + 380 + (120 if tall else 0)}px;{"font-size:62px;" if tall else ""}">{paced(s.get("body", ""), a, pace)}</div>')
     elif k == "number":
         num = s["number"]
         size = max(140, min(300, int(1350 / max(1, len(num)))))
@@ -203,7 +212,9 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
         body = (f'<div class="t num" {count} style="top:{h*0.25:.0f}px;font-size:{size}px;line-height:.8;color:{ac if bg != R else W};{a(.05)}">{esc(num)}</div>'
                 f'<div class="t" style="top:{h*0.52:.0f}px;font-size:{fit(s.get("label", ""), 88 if tall else 84, 1.1, 54)}px;{a(.35)}">{esc(s.get("label", ""))}</div>')
     elif k == "list":
-        items = "".join(f'<div style="{a(.35 + n * .45)}">→ {esc(x)}</div>' for n, x in enumerate(s.get("items", [])))
+        its = s.get("items", [])
+        step = max(.45, pace * .8 / max(1, len(its))) if pace else .45   # le voci entrano mentre la voce le legge
+        items = "".join(f'<div style="{a(.35 + n * step)}">→ {esc(x)}</div>' for n, x in enumerate(its))
         body = (f'<div class="t" style="top:{top}px;font-size:{fit(s["title"], 110, 2, 70)}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
                 f'<div class="box" style="top:{top + 300 + (100 if tall else 0)}px;{"font-size:52px;" if tall else ""}border-color:{K};background:{W if bg != W else K};color:{K if bg != W else W}">{items}</div>')
     elif k == "end":
@@ -243,10 +254,12 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
     logo_free = K if bg == R else fg
     return f"""
 <div class="s" style="width:{w}px;height:{h}px;background:{bg};color:{fg}">
+ <div class="cam{" go" + str(i % 3) if anim else ""}">
  {deco}
  <div class="logo" style="color:{logo_free}">FREES<span style="color:{logo_bee}">BEE</span></div>
  <div class="rub" style="color:{logo_free}">{esc(rubrica.upper())}</div>
  {body}
+ </div>
  <div class="n" style="color:{fg};opacity:.6">{page}</div>
  {trans}
 </div>"""
@@ -265,6 +278,13 @@ body{{margin:0;background:#000}}
 .p.big{{font-size:52px;line-height:1.32}}
 .n{{position:absolute;bottom:60px;right:76px;font-size:26px;letter-spacing:3px}}
 .deco{{position:absolute;line-height:0}}
+.cam{{position:absolute;inset:0}}
+.cam.go0{{animation:cam0 16s ease-in-out both}}
+.cam.go1{{animation:cam1 16s ease-in-out both}}
+.cam.go2{{animation:cam2 16s ease-in-out both}}
+@keyframes cam0{{from{{transform:scale(1)}}to{{transform:scale(1.07) translateY(-14px)}}}}
+@keyframes cam1{{from{{transform:scale(1.06) translateX(10px)}}to{{transform:scale(1) translateX(-6px)}}}}
+@keyframes cam2{{from{{transform:scale(1) rotate(0)}}to{{transform:scale(1.06) rotate(-.6deg)}}}}
 .bar{{position:absolute;left:76px;width:160px;height:14px}}
 .box{{position:absolute;left:76px;right:76px;border-radius:40px;border:6px solid;padding:44px 54px;font-weight:700;font-stretch:100%;font-size:44px;line-height:1.55}}
 .pill{{display:inline-block;padding:16px 40px;border-radius:999px;font-size:32px;letter-spacing:2px}}
@@ -328,6 +348,24 @@ def load(page, html_text: str) -> None:
 
 REF_VOICE = GEN / "voce_riferimento.wav"   # 10–20 s di voce italiana: tutti i reel useranno questa voce
 _TTS = None
+# Impostazioni della voce (exaggeration = espressività, cfg_weight = ritmo/aderenza, temperature = varietà)
+VOICE = {"engine": "chatterbox", "exaggeration": 0.5, "cfg_weight": 0.5, "temperature": 0.8,
+         "kokoro_voice": "im_nicola"}   # engine "kokoro" = voce Kokoro (im_nicola uomo, if_sara donna)
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+
+
+def _kokoro(text: str, out: Path) -> float:
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    models = GEN / "voices"
+    models.mkdir(exist_ok=True)
+    for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):   # modelli scaricati la prima volta (non nel repo)
+        if not (models / name).exists():
+            subprocess.run(["curl", "-sSLf", "-o", str(models / name), KOKORO_URL + name], check=True)
+    k = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    samples, sr = k.create(text, voice=VOICE["kokoro_voice"], speed=1.05, lang="it")
+    sf.write(str(out), samples, sr)
+    return len(samples) / sr
 
 
 def _chatterbox():
@@ -343,36 +381,41 @@ def speak(text: str, out: Path) -> float:
     """Voce dei reel: Chatterbox (open source, licenza MIT) con voce di riferimento fissa
     e seme fisso, così ogni post ha la stessa voce. Se Chatterbox non è disponibile
     usa Kokoro (voce "im_nicola")."""
+    if VOICE["engine"] == "kokoro":
+        return _kokoro(text, out)
     try:
         import torch
         import torchaudio
         tts = _chatterbox()
         kw = {"audio_prompt_path": str(REF_VOICE)} if REF_VOICE.exists() else {}
-        # Una frase alla volta: con testi lunghi Chatterbox a volte si incanta e ripete suoni.
-        # Se una frase dura molto più del normale (~13 caratteri al secondo) la rifà con un altro seme.
+        # Pezzi interi (fino a ~2 frasi, max ~220 caratteri): l'intonazione resta naturale.
+        # Frase per frase suona robotico. Se un pezzo dura molto più del normale (~13 caratteri
+        # al secondo) Chatterbox si è incantato: lo rifà con un altro seme.
+        sents = [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]
+        chunks = []
+        for sent in sents:
+            if chunks and len(chunks[-1]) + len(sent) < 220:
+                chunks[-1] += " " + sent
+            else:
+                chunks.append(sent)
         parts = []
-        for sent in [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p]:
+        for chunk in chunks:
             best = None
             for seed in (1234, 77, 4242):
                 torch.manual_seed(seed)
-                w = tts.generate(sent, language_id="it", exaggeration=0.55, cfg_weight=0.45, **kw)
+                w = tts.generate(chunk, language_id="it", exaggeration=VOICE["exaggeration"],
+                                 cfg_weight=VOICE["cfg_weight"], temperature=VOICE["temperature"], **kw)
                 secs = w.shape[-1] / tts.sr
                 if best is None or secs < best.shape[-1] / tts.sr:
                     best = w
-                if secs <= len(sent) / 13 * 1.8 + 1.0:
+                if secs <= len(chunk) / 13 * 1.6 + 1.0:
                     break
-            parts += [best, torch.zeros(1, int(tts.sr * 0.18))]
+            parts += [best, torch.zeros(1, int(tts.sr * 0.12))]
         wav = torch.cat(parts[:-1], dim=-1)
         torchaudio.save(str(out), wav, tts.sr)
         return wav.shape[-1] / tts.sr
     except ImportError:
-        import soundfile as sf
-        from kokoro_onnx import Kokoro
-        models = GEN / "voices"
-        k = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
-        samples, sr = k.create(text, voice="im_nicola", speed=1.05, lang="it")
-        sf.write(str(out), samples, sr)
-        return len(samples) / sr
+        return _kokoro(text, out)
 
 
 def voice_text(s: dict) -> str:
@@ -417,9 +460,9 @@ MUSIC = GEN / "music"
 
 
 def pick_music(spec: dict) -> tuple[Path | None, float]:
-    """Base epica originale (generator/music, creata da music_synth.py) scelta in base all'id,
+    """Brano da generator/music (mp3/m4a scelti da Enrico; nessuno = niente musica) scelto in base all'id,
     con un punto di partenza diverso, così due reel di fila non suonano uguali."""
-    tracks = sorted(MUSIC.glob("*.m4a"))
+    tracks = sorted([*MUSIC.glob("*.m4a"), *MUSIC.glob("*.mp3")])
     if not tracks or spec.get("music") is False:
         return None, 0.0
     h = int(hashlib.md5(spec["id"].encode()).hexdigest(), 16)
@@ -453,9 +496,13 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
     for i, s in enumerate(slides):
         wav = tmp / f"a{i}.wav"
         vdur = speak(voice_text(s), wav)
-        secs = max(read_seconds(s) * 0.8, lead + vdur + 0.7)
+        secs = max(read_seconds(s) * 0.8, lead + vdur + 0.5)
+        limit = 13 if s["kind"] == "figure" else 8
+        if vdur > limit:
+            print(f"[attenzione] scena {i + 1} ({s['kind']}): voce di {vdur:.1f}s, oltre {limit}s: "
+                  f"accorcia il testo o dividila in due scene, se no il video si ferma troppo su un punto")
         html_scene = slide_html(s, i, len(slides), spec["rubrica"], bgs[i], bgs[i - 1] if i else None,
-                                1080, 1920, True, TRANSITIONS[i % len(TRANSITIONS)])
+                                1080, 1920, True, TRANSITIONS[i % len(TRANSITIONS)], pace=vdur)
         load(page, doc(html_scene, anim=True))
         page.wait_for_timeout(150)
         clip = tmp / f"c{i}.mp4"

@@ -113,16 +113,24 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 - **Controllo**: guarda l'anteprima e, nei reel, 3–4 fotogrammi della scena della figura: niente
   parti che si compenetrano, nulla fuori area, la didascalia non tocca il disegno.
 
-## Reel: voce e musica
+## Reel: voce, ritmo e musica
 
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,
-  da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano
-  (2–4 frasi per scena, di più sulla scena della figura).
+  da parlato, che **non ripetono parola per parola** la scritta a schermo ma la spiegano.
   Numeri e anni **scritti in lettere** ("millenovecentotrentuno", "diciannove per cento").
-- **Musica epica** automatica: il generatore aggiunge sotto la voce una delle basi originali
-  in `generator/music/` (create da `music_synth.py`, libere da diritti), scelta in base all'id
-  e con un punto di partenza diverso; si abbassa quando parla la voce. Vale anche per Facebook
-  e TikTok. `"music": false` nello spec per un reel senza musica.
+- **Ritmo veloce, mai fermo su un punto**: 1–2 frasi brevi per scena, voce **al massimo
+  ~7 secondi** (la scena della figura al massimo ~12). Se c'è altro da dire, si fa **una scena
+  in più**, non una scena più lunga. Il generatore stampa un avviso `[attenzione]` per ogni
+  scena troppo lunga: va accorciata e rigenerata. Durata totale del reel: guida in tabella sopra.
+- **Tutto si muove**: ogni scena ha un movimento lento di "camera", il testo entra a pezzi mentre
+  la voce parla, le icone hanno il loro movimento. Preferire scene con schemi (`steps`, `bars`,
+  `compare`, `ratio`, `timeline`) e figure animate a scene di solo testo con un'icona ferma:
+  **al massimo 2 scene `text` di fila**.
+- **Colori con significato**: l'acqua (gocce, mare, pioggia, ghiaccio) **non è mai rossa**,
+  perché sembra sangue: nelle figure si disegna in `{B}`/`{L}` con contorno `{I}`. Il rosso `{A}`
+  si usa per la parte da guardare quando non crea equivoci (sangue, fuoco, allarme sì; acqua no).
+- **Musica**: solo brani veri scelti da Enrico in `generator/music/` (mp3/m4a, vedi `LEGGIMI.md`);
+  se la cartella è vuota i reel escono senza musica. `"music": false` nello spec per un reel senza musica.
 - Le transizioni (frisbee, onda, cerchio, diagonale) e le animazioni sono automatiche.
 
 ## Grafica

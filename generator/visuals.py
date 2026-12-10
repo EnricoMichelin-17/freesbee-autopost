@@ -73,7 +73,9 @@ ICONS: dict[str, tuple[str, str]] = {
     "sun": (f'''<circle cx="100" cy="100" r="40" fill="{{A}}" stroke="{{I}}" stroke-width="10"/>
  <g class="mv"><path d="M100 14v20M100 166v20M14 100h20M166 100h20M39 39l14 14M147 147l14 14M161 39l-14 14M53 147l-14 14" {S}/></g>''', "spin"),
     "moon": ('<g class="mv"><path d="M130 24a80 80 0 1 0 50 110A64 64 0 0 1 130 24z" fill="{A}" stroke="{I}" stroke-width="10" stroke-linejoin="round"/></g>', "float"),
-    "drop": ('<g class="mv"><path d="M100 18C70 64 46 94 46 124a54 54 0 0 0 108 0c0-30-24-60-54-106z" fill="{A}" stroke="{I}" stroke-width="10" stroke-linejoin="round"/></g>', "drip"),
+    # acqua: mai rossa (sembrerebbe sangue) → goccia bianca con contorno e riflesso
+    "drop": ('<g class="mv"><path d="M100 18C70 64 46 94 46 124a54 54 0 0 0 108 0c0-30-24-60-54-106z" fill="{WATER}" stroke="{WEDGE}" stroke-width="10" stroke-linejoin="round"/>'
+             '<path d="M76 118a28 28 0 0 0 16 30" fill="none" stroke="{WSHINE}" stroke-width="9" stroke-linecap="round"/></g>', "drip"),
     "fire": ('<g class="mv"><path d="M100 184c-40 0-62-28-62-60 0-34 28-48 34-86 22 14 34 34 32 56 10-6 16-16 18-28 18 16 40 40 40 64 0 30-22 54-62 54z" fill="{A}" stroke="{I}" stroke-width="10" stroke-linejoin="round"/></g>', "flicker"),
     "snow": (f'<g class="mv"><path d="M100 16v168M27 58l146 84M27 142l146-84M84 26l16 16 16-16M84 174l16-16 16 16" {S}/></g>', "spin"),
     "tree": (f'''<g class="mv"><path d="M100 16L36 120h128z" fill="{{A}}" stroke="{{I}}" stroke-width="10" stroke-linejoin="round"/>
@@ -163,7 +165,8 @@ def icon_svg(name: str, size: int, bg: str, anim: bool, delay: float = 0.0) -> s
         return ""
     ink, acc = {R: (W, K), K: (W, R), W: (K, R)}[bg]
     body, motion = ICONS[name]
-    body = body.replace("{I}", ink).replace("{A}", acc).replace("{B}", bg)
+    body = (body.replace("{I}", ink).replace("{A}", acc).replace("{B}", bg)
+            .replace("{WATER}", W).replace("{WEDGE}", W if bg == K else K).replace("{WSHINE}", K))
     cls = f"ico m-{motion}" if anim else "ico"
     st = f"animation:pop .7s cubic-bezier(.2,1.4,.4,1) {delay:.2f}s both;" if anim else ""
     return (f'<svg class="{cls}" style="{st}--d:{delay:.2f}s" width="{size}" height="{size}" viewBox="0 0 200 200" '

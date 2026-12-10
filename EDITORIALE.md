@@ -63,6 +63,21 @@ uscite in `ARGOMENTI.md`.
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag
   (sempre `#freesbee`). Massimo 2200 caratteri.
 
+## Oggetti e schemi che aiutano a capire
+
+Ogni post deve **mostrare**, non solo scrivere. In ogni carosello e in ogni reel:
+- almeno **metà delle slide** ha un oggetto illustrato (`"icon"`: satellite, heart, coin, clock,
+  globe, phone, brain, pin, people, chart-up… elenco in `generator/visuals.py`), scelto perché
+  aiuta a capire quella slide (non decorativo a caso);
+- almeno **uno schema** quando l'argomento lo permette:
+  - `compare` → confronto A contro B (prima/dopo, Italia/estero, mito/realtà);
+  - `bars` → numeri da confrontare (2–5 barre che crescono);
+  - `steps` → un processo in 2–4 passi con icone e frecce;
+  - `timeline` → date in ordine (2–5);
+  - `ratio` → "3 italiani su 10" con le figurine che si accendono.
+Nei reel icone e schemi sono animati (il cuore batte, il satellite orbita, le barre crescono);
+nei caroselli appaiono completi.
+
 ## Reel: voce e musica
 
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,

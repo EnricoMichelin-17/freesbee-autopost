@@ -20,6 +20,10 @@ spec.json:
     {"kind": "end",    "title": "Ti è servito?", "body": "Salvalo e mandalo a chi deve saperlo", "voice": "…"}
   ]
 }
+Ogni slide (tranne end) può avere "icon": "<nome>" (oggetto illustrato, animato nei reel).
+Schemi animati come tipi di slide: compare, bars, steps, timeline, ratio (vedi generator/visuals.py).
+Icone: atom, bank, battery, bill, bolt, book, brain, bulb, calendar, car, cart, chart-down, chart-up, chat, check, chip, clock, coin, cross, dna, doc, drop, eye, fire, gift, globe, heart, house, italy, lock, moneybag, moon, mountain, people, phone, pin, pizza, plane, question, satellite, search, snow, star, sun, thermo, train, tree, trophy, wifi
+
 Stile: piatto, solo rosso #E3170A, bianco e nero, font Archivo largo in maiuscolo.
 I colori delle slide cambiano da post a post (scelti in base all'id), senza due slide
 uguali di fila. Nei reel: voce italiana (Chatterbox con voce di riferimento fissa), transizioni a onda /
@@ -39,6 +43,8 @@ import tempfile
 from pathlib import Path
 
 from PIL import Image
+
+import visuals
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,11 +136,20 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
     a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d}s both;") if anim else (lambda d: "")
     deco = ""
     k = s["kind"]
-    if k == "cover":
+    isz = 420 if tall else 300
+    icon = s.get("icon")
+    if k in visuals.DIAGRAMS:
+        size = fit(s.get("title", ""), 100 if tall else 92, 1.6, 60)
+        body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s.get("title", ""), s.get("highlight"), ac, anim)}</div>'
+                + visuals.diagram(s, bg, w, h, top, anim, D))
+        icon = None
+    elif k == "cover":
         size = fit(s["title"], 150 if tall else 132, 2.2, 78)
         fly = f"animation:fly .9s cubic-bezier(.2,.8,.2,1) {D}s both;" if anim else ""
         lsz = 400 if tall else 330
-        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly}">{logo_svg(lsz, bg, "top")}</div>'
+        art = visuals.icon_svg(icon, lsz, bg, anim, D + .2) if icon else logo_svg(lsz, bg, "top")
+        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly if not icon else ""}">{art}</div>'
+        icon = None
         body = (f'<div class="t" style="top:{h*0.38:.0f}px;font-size:{size}px;{a(.15)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
                 f'<div class="bar" style="bottom:{h*0.24:.0f}px;background:{ac};{a(.35)}"></div>'
                 f'<div class="p" style="bottom:{h*0.12:.0f}px;{"font-size:58px;" if tall else ""}{a(.5)}">{esc(s.get("subtitle", ""))}</div>')
@@ -164,6 +179,11 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
                 f'<div class="c" style="position:absolute;left:0;right:0;top:{h*0.78:.0f}px;{a(.45)}"><span class="pill" style="background:{pill_bg};color:{pill_fg}">SEGUI @FREESBEEIT</span></div>')
     else:
         raise ValueError(f"slide sconosciuta: {k}")
+    if icon and k != "end":
+        sz = {"text": isz, "number": int(isz * .7), "list": int(isz * .7)}[k]
+        pos = (f"left:{(w - sz) // 2}px;top:{h - sz - (190 if tall else 110)}px" if k == "text"
+               else f"right:76px;top:{h - sz - (170 if tall else 100)}px")
+        deco += f'<div class="icon-slot" style="{pos}">{visuals.icon_svg(icon, sz, bg, anim, D + .6)}</div>'
 
     # Transizione d'ingresso nei reel: il colore della scena precedente se ne va
     trans = ""
@@ -233,6 +253,8 @@ body{{margin:0;background:#000}}
 @keyframes circ{{from{{clip-path:circle(150% at 50% 50%)}}to{{clip-path:circle(0% at 50% 50%)}}}}
 @keyframes diag{{from{{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}to{{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}}}}
 """
+CSS += visuals.CSS
+
 
 COUNT_JS = """
 document.getAnimations().forEach(a=>a.pause());

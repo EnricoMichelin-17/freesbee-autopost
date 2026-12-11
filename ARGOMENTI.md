@@ -9,3 +9,6 @@ Una riga per post: `AAAA-MM-GG | Rubrica | Argomento`
 2026-12-10 | Lo sapevi? | Perché i Nobel si consegnano il 10 dicembre: testamento di Alfred Nobel (1895), morte a Sanremo (1896), primi premi 1901
 2026-12-10 | Spiegato facile | Come funziona il GPS: satelliti a 20.200 km, almeno 4 visibili, tempo del segnale, relatività 38 µs/giorno (≈11 km)
 2026-12-10 | Soldi in tasca | Diritto di recesso 14 giorni per acquisti online, rimborso, pulsante di recesso, niente recesso in negozio
+2026-12-11 | Lo sapevi? | Perché vediamo sempre la stessa faccia della Luna: rotazione sincrona 27,3 giorni, rigonfiamento mareale come freno, lato nascosto non buio, librazione
+2026-12-11 | Spiegato facile | Come funziona il frigorifero: sposta il calore, evaporatore, compressore, condensatore sul retro, tubo capillare
+2026-12-11 | Vero o falso? | #1 "Il fulmine non cade mai due volte nello stesso posto": falso, Empire State Building ~23 volte l'anno, altezza/punta/isolamento, parafulmine

@@ -1,0 +1,101 @@
+{
+  "id": "2026-12-11_0800_luna-stessa-faccia",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "publish_after": "2026-12-11T08:00:00+01:00",
+  "caption": "La Luna ci mostra sempre la stessa faccia. E non è un caso 🌕\nLa Luna gira su se stessa, ma ci mette esattamente quanto impiega a fare il giro intorno alla Terra: 27,3 giorni. Così il lato rivolto verso di noi resta sempre lo stesso.\nIl motivo è la gravità terrestre: ha deformato la Luna con un leggero rigonfiamento che ha fatto da freno, finché la sua rotazione si è sincronizzata con l'orbita.\nE il lato nascosto non è buio: quando da noi c'è Luna nuova, lì è pieno giorno.\nFonte: BBC Sky at Night Magazine; NASA.\n\n#freesbee #losapevi #luna #spazio #astronomia #scienza #curiosità",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Luna ci nasconde una faccia",
+      "highlight": "faccia",
+      "subtitle": "E lo fa apposta. Quasi.",
+      "icon": "moon",
+      "voice": "Guardi la Luna e vedi sempre lo stesso disegno. C'è un motivo preciso."
+    },
+    {
+      "kind": "text",
+      "title": "Sempre la stessa",
+      "highlight": "stessa",
+      "icon": "eye",
+      "body": "Da qualsiasi posto della Terra vediamo sempre lo stesso lato.",
+      "voice": "Da Milano, da Tokyo o dall'Australia: la faccia della Luna è sempre quella."
+    },
+    {
+      "kind": "compare",
+      "title": "Ma allora non gira?",
+      "left": {
+        "label": "Giro su se stessa",
+        "value": "27,3 gg",
+        "icon": "moon"
+      },
+      "right": {
+        "label": "Giro intorno a noi",
+        "value": "27,3 gg",
+        "icon": "globe"
+      },
+      "voice": "In realtà gira eccome. Ma per fare un giro su se stessa ci mette ventisette giorni e qualcosa: proprio quanto le serve per girarci intorno."
+    },
+    {
+      "kind": "figure",
+      "title": "Il trucco del giro",
+      "highlight": "giro",
+      "caption": "Un giro intorno = un giro su se stessa",
+      "viewBox": "0 0 1000 990",
+      "svg": "<g><circle cx=\"263\" cy=\"626\" r=\"5\" fill=\"{M}\"/><circle cx=\"153\" cy=\"398\" r=\"5\" fill=\"{M}\"/><circle cx=\"505\" cy=\"660\" r=\"5\" fill=\"{M}\"/><circle cx=\"87\" cy=\"640\" r=\"3\" fill=\"{M}\"/><circle cx=\"950\" cy=\"877\" r=\"4\" fill=\"{M}\"/><circle cx=\"285\" cy=\"584\" r=\"3\" fill=\"{M}\"/><circle cx=\"216\" cy=\"754\" r=\"4\" fill=\"{M}\"/><circle cx=\"573\" cy=\"876\" r=\"5\" fill=\"{M}\"/><circle cx=\"507\" cy=\"426\" r=\"5\" fill=\"{M}\"/><circle cx=\"901\" cy=\"174\" r=\"3\" fill=\"{M}\"/><circle cx=\"670\" cy=\"175\" r=\"5\" fill=\"{M}\"/><circle cx=\"419\" cy=\"779\" r=\"3\" fill=\"{M}\"/><circle cx=\"707\" cy=\"815\" r=\"3\" fill=\"{M}\"/><circle cx=\"183\" cy=\"796\" r=\"5\" fill=\"{M}\"/><circle cx=\"63\" cy=\"328\" r=\"3\" fill=\"{M}\"/><circle cx=\"863\" cy=\"906\" r=\"4\" fill=\"{M}\"/><circle cx=\"504\" cy=\"629\" r=\"5\" fill=\"{M}\"/><circle cx=\"962\" cy=\"919\" r=\"4\" fill=\"{M}\"/><circle cx=\"751\" cy=\"827\" r=\"4\" fill=\"{M}\"/><circle cx=\"424\" cy=\"765\" r=\"5\" fill=\"{M}\"/><circle cx=\"475\" cy=\"157\" r=\"4\" fill=\"{M}\"/><circle cx=\"119\" cy=\"56\" r=\"3\" fill=\"{M}\"/><circle cx=\"526\" cy=\"242\" r=\"4\" fill=\"{M}\"/><circle cx=\"708\" cy=\"466\" r=\"5\" fill=\"{M}\"/><circle cx=\"895\" cy=\"328\" r=\"4\" fill=\"{M}\"/><circle cx=\"539\" cy=\"873\" r=\"4\" fill=\"{M}\"/><circle cx=\"607\" cy=\"379\" r=\"5\" fill=\"{M}\"/><circle cx=\"619\" cy=\"437\" r=\"5\" fill=\"{M}\"/><circle cx=\"257\" cy=\"945\" r=\"4\" fill=\"{M}\"/><circle cx=\"718\" cy=\"957\" r=\"3\" fill=\"{M}\"/><circle cx=\"896\" cy=\"306\" r=\"5\" fill=\"{M}\"/><circle cx=\"707\" cy=\"732\" r=\"3\" fill=\"{M}\"/><circle cx=\"735\" cy=\"901\" r=\"4\" fill=\"{M}\"/><circle cx=\"574\" cy=\"946\" r=\"5\" fill=\"{M}\"/><circle cx=\"602\" cy=\"126\" r=\"5\" fill=\"{M}\"/><circle cx=\"691\" cy=\"236\" r=\"5\" fill=\"{M}\"/><circle cx=\"871\" cy=\"607\" r=\"4\" fill=\"{M}\"/><circle cx=\"311\" cy=\"147\" r=\"3\" fill=\"{M}\"/><circle cx=\"513\" cy=\"894\" r=\"5\" fill=\"{M}\"/><circle cx=\"515\" cy=\"110\" r=\"4\" fill=\"{M}\"/></g><circle cx=\"500\" cy=\"495\" r=\"340\" fill=\"none\" stroke=\"{M}\" stroke-width=\"6\" stroke-dasharray=\"4 22\" stroke-linecap=\"round\"/><ellipse cx=\"500\" cy=\"509\" rx=\"118\" ry=\"118\" fill=\"{M}\" opacity=\".5\"/><circle cx=\"500\" cy=\"495\" r=\"115\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><path d=\"M430 440c30-25 70-20 80 5s-25 40-10 60 50 10 40 45-50 30-70 10-20-55-50-60-10-45 10-60z\" fill=\"{M}\"/><path d=\"M545 420c25 0 45 15 40 35s-30 15-35 35-25 10-28-10 5-60 23-60z\" fill=\"{M}\"/><path d=\"M560 550c15-5 30 5 25 20s-25 15-30 5z\" fill=\"{M}\"/><g style=\"transform-box:view-box\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 500 495\" to=\"360 500 495\" dur=\"8s\" repeatCount=\"indefinite\"/><path d=\"M625 495H755\" stroke=\"{A}\" stroke-width=\"7\" stroke-dasharray=\"14 12\" stroke-linecap=\"round\"/><path d=\"M740 479l18 16-18 16\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"840\" cy=\"495\" r=\"72\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"9\"/><circle cx=\"870\" cy=\"467\" r=\"11\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"878\" cy=\"517\" r=\"15\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"848\" cy=\"540\" r=\"8\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"806\" cy=\"481\" r=\"13\" fill=\"{A}\"/><circle cx=\"812\" cy=\"513\" r=\"17\" fill=\"{A}\"/><circle cx=\"794\" cy=\"535\" r=\"8\" fill=\"{A}\"/></g><text x=\"60\" y=\"80\" font-family=\"W\" font-weight=\"900\" font-size=\"40\" fill=\"{I}\">VISTA DALL'ALTO</text>",
+      "voice": "Guarda la macchia rossa. La Luna ci gira intorno e intanto ruota su se stessa, alla stessa velocità. Così ci mostra sempre la stessa faccia."
+    },
+    {
+      "kind": "figure",
+      "title": "E se non girasse?",
+      "highlight": "non",
+      "caption": "A metà giro vedremmo l'altra faccia",
+      "viewBox": "0 0 1000 990",
+      "svg": "<g><circle cx=\"263\" cy=\"626\" r=\"5\" fill=\"{M}\"/><circle cx=\"153\" cy=\"398\" r=\"5\" fill=\"{M}\"/><circle cx=\"505\" cy=\"660\" r=\"5\" fill=\"{M}\"/><circle cx=\"87\" cy=\"640\" r=\"3\" fill=\"{M}\"/><circle cx=\"950\" cy=\"877\" r=\"4\" fill=\"{M}\"/><circle cx=\"285\" cy=\"584\" r=\"3\" fill=\"{M}\"/><circle cx=\"216\" cy=\"754\" r=\"4\" fill=\"{M}\"/><circle cx=\"573\" cy=\"876\" r=\"5\" fill=\"{M}\"/><circle cx=\"507\" cy=\"426\" r=\"5\" fill=\"{M}\"/><circle cx=\"901\" cy=\"174\" r=\"3\" fill=\"{M}\"/><circle cx=\"670\" cy=\"175\" r=\"5\" fill=\"{M}\"/><circle cx=\"419\" cy=\"779\" r=\"3\" fill=\"{M}\"/><circle cx=\"707\" cy=\"815\" r=\"3\" fill=\"{M}\"/><circle cx=\"183\" cy=\"796\" r=\"5\" fill=\"{M}\"/><circle cx=\"63\" cy=\"328\" r=\"3\" fill=\"{M}\"/><circle cx=\"863\" cy=\"906\" r=\"4\" fill=\"{M}\"/><circle cx=\"504\" cy=\"629\" r=\"5\" fill=\"{M}\"/><circle cx=\"962\" cy=\"919\" r=\"4\" fill=\"{M}\"/><circle cx=\"751\" cy=\"827\" r=\"4\" fill=\"{M}\"/><circle cx=\"424\" cy=\"765\" r=\"5\" fill=\"{M}\"/><circle cx=\"475\" cy=\"157\" r=\"4\" fill=\"{M}\"/><circle cx=\"119\" cy=\"56\" r=\"3\" fill=\"{M}\"/><circle cx=\"526\" cy=\"242\" r=\"4\" fill=\"{M}\"/><circle cx=\"708\" cy=\"466\" r=\"5\" fill=\"{M}\"/><circle cx=\"895\" cy=\"328\" r=\"4\" fill=\"{M}\"/><circle cx=\"539\" cy=\"873\" r=\"4\" fill=\"{M}\"/><circle cx=\"607\" cy=\"379\" r=\"5\" fill=\"{M}\"/><circle cx=\"619\" cy=\"437\" r=\"5\" fill=\"{M}\"/><circle cx=\"257\" cy=\"945\" r=\"4\" fill=\"{M}\"/><circle cx=\"718\" cy=\"957\" r=\"3\" fill=\"{M}\"/><circle cx=\"896\" cy=\"306\" r=\"5\" fill=\"{M}\"/><circle cx=\"707\" cy=\"732\" r=\"3\" fill=\"{M}\"/><circle cx=\"735\" cy=\"901\" r=\"4\" fill=\"{M}\"/><circle cx=\"574\" cy=\"946\" r=\"5\" fill=\"{M}\"/><circle cx=\"602\" cy=\"126\" r=\"5\" fill=\"{M}\"/><circle cx=\"691\" cy=\"236\" r=\"5\" fill=\"{M}\"/><circle cx=\"871\" cy=\"607\" r=\"4\" fill=\"{M}\"/><circle cx=\"311\" cy=\"147\" r=\"3\" fill=\"{M}\"/><circle cx=\"513\" cy=\"894\" r=\"5\" fill=\"{M}\"/><circle cx=\"515\" cy=\"110\" r=\"4\" fill=\"{M}\"/></g><circle cx=\"500\" cy=\"495\" r=\"340\" fill=\"none\" stroke=\"{M}\" stroke-width=\"6\" stroke-dasharray=\"4 22\" stroke-linecap=\"round\"/><ellipse cx=\"500\" cy=\"509\" rx=\"118\" ry=\"118\" fill=\"{M}\" opacity=\".5\"/><circle cx=\"500\" cy=\"495\" r=\"115\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><path d=\"M430 440c30-25 70-20 80 5s-25 40-10 60 50 10 40 45-50 30-70 10-20-55-50-60-10-45 10-60z\" fill=\"{M}\"/><path d=\"M545 420c25 0 45 15 40 35s-30 15-35 35-25 10-28-10 5-60 23-60z\" fill=\"{M}\"/><path d=\"M560 550c15-5 30 5 25 20s-25 15-30 5z\" fill=\"{M}\"/><g style=\"transform-box:view-box\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 500 495\" to=\"360 500 495\" dur=\"8s\" repeatCount=\"indefinite\"/><path d=\"M625 495H755\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"14 12\" stroke-linecap=\"round\"/></g><g transform=\"translate(500 495)\" style=\"transform-box:view-box\"><g style=\"transform-box:view-box\"><animateMotion dur=\"8s\" repeatCount=\"indefinite\" path=\"M340,0 A340,340 0 1 1 -340,0 A340,340 0 1 1 340,0\"/><circle cx=\"0\" cy=\"0\" r=\"72\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"9\"/><circle cx=\"30\" cy=\"-28\" r=\"11\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"38\" cy=\"22\" r=\"15\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"8\" cy=\"45\" r=\"8\" fill=\"{L}\" stroke=\"{M}\" stroke-width=\"3\"/><circle cx=\"-34\" cy=\"-14\" r=\"13\" fill=\"{A}\"/><circle cx=\"-28\" cy=\"18\" r=\"17\" fill=\"{A}\"/><circle cx=\"-46\" cy=\"40\" r=\"8\" fill=\"{A}\"/></g></g><text x=\"60\" y=\"80\" font-family=\"W\" font-weight=\"900\" font-size=\"40\" fill=\"{A}\">SE NON GIRASSE…</text>",
+      "voice": "Se invece non ruotasse, la macchia guarderebbe sempre dalla stessa parte. E a metà giro vedremmo il lato opposto."
+    },
+    {
+      "kind": "steps",
+      "title": "Il freno della Terra",
+      "highlight": "freno",
+      "steps": [
+        {
+          "icon": "globe",
+          "text": "La gravità della Terra tira la Luna"
+        },
+        {
+          "icon": "moon",
+          "text": "La Luna si allunga un po', come un limone"
+        },
+        {
+          "icon": "clock",
+          "text": "Quel rigonfiamento frena la sua rotazione"
+        }
+      ],
+      "voice": "Colpa della gravità terrestre. Tira la Luna e la allunga un pochino, come un limone. Quel rigonfiamento ha fatto da freno."
+    },
+    {
+      "kind": "text",
+      "title": "Il lato nascosto non è buio",
+      "highlight": "buio",
+      "icon": "sun",
+      "body": "Quando da noi è Luna nuova, dall'altra parte è pieno giorno.",
+      "voice": "E attenzione: il lato nascosto non è il lato oscuro. Quando da noi c'è Luna nuova, lassù dall'altra parte è pieno giorno."
+    },
+    {
+      "kind": "text",
+      "title": "Un po' più di metà",
+      "highlight": "metà",
+      "icon": "search",
+      "body": "La Luna dondola leggermente: così ne vediamo un pizzico in più.",
+      "voice": "Bonus: la Luna dondola leggermente, e così da qui riusciamo a vederne un po' più della metà."
+    },
+    {
+      "kind": "end",
+      "title": "Lo sapevi?",
+      "highlight": "sapevi?",
+      "body": "Mandalo a chi stasera guarda la Luna",
+      "voice": "Lo sapevi? Mandalo a chi stasera guarda la Luna, e seguici per altre curiosità."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-11_1300_come-funziona-il-frigo",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-11T13:00:00+01:00",
+  "caption": "Il frigorifero non produce freddo. Fa una cosa molto più furba ❄️\nSposta il calore: lo prende dai cibi e lo butta fuori dal retro. Il segreto è un gas che gira in un circuito chiuso: dentro il frigo evapora e assorbe calore, il compressore lo schiaccia e lo scalda, la griglia sul retro lo raffredda finché torna liquido, e un tubicino sottile ne fa crollare la pressione per ricominciare il giro.\nPer questo dietro il frigo è caldo, e per questo serve lasciargli un po' di spazio.\nFonte: Danfoss, «How a refrigerator works»; iFixit.\n\n#freesbee #spiegatofacile #frigorifero #scienza #casa #comefunziona #curiosità",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Il frigo non fa freddo",
+      "highlight": "freddo",
+      "icon": "snow",
+      "subtitle": "Toglie il caldo. Ecco come ci riesce."
+    },
+    {
+      "kind": "text",
+      "title": "Sposta il calore",
+      "highlight": "calore",
+      "icon": "thermo",
+      "body": "Il frigo non crea freddo: prende il calore dai cibi e lo porta fuori."
+    },
+    {
+      "kind": "text",
+      "title": "Il trucco: evaporare",
+      "highlight": "evaporare",
+      "icon": "drop",
+      "body": "Quando un liquido evapora si prende calore da ciò che ha intorno. Come il sudore che ti rinfresca."
+    },
+    {
+      "kind": "figure",
+      "title": "Il giro del gas",
+      "highlight": "gas",
+      "still": 1200,
+      "caption": "Un gas gira in tondo: prende calore dentro, lo lascia dietro",
+      "viewBox": "0 0 1000 800",
+      "svg": "<ellipse cx=\"520\" cy=\"780\" rx=\"330\" ry=\"16\" fill=\"{M}\" opacity=\".5\"/><rect x=\"290\" y=\"40\" width=\"420\" height=\"730\" rx=\"26\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"316\" y=\"66\" width=\"368\" height=\"676\" rx=\"12\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"230\" y=\"40\" width=\"64\" height=\"730\" rx=\"18\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"212\" y=\"200\" width=\"24\" height=\"150\" rx=\"10\" fill=\"{I}\"/><rect x=\"242\" y=\"420\" width=\"40\" height=\"70\" rx=\"6\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"330\" y=\"330\" width=\"340\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"330\" y=\"500\" width=\"340\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"360\" y=\"262\" width=\"44\" height=\"68\" rx=\"8\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"372\" y=\"246\" width=\"20\" height=\"18\" rx=\"4\" fill=\"{I}\"/><rect x=\"430\" y=\"280\" width=\"120\" height=\"50\" rx=\"10\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M430 296H550\" stroke=\"{I}\" stroke-width=\"5\"/><circle cx=\"600\" cy=\"308\" r=\"22\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"360\" y=\"440\" width=\"70\" height=\"60\" rx=\"6\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"460\" y=\"410\" width=\"36\" height=\"90\" rx=\"10\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"468\" y=\"396\" width=\"20\" height=\"16\" rx=\"3\" fill=\"{I}\"/><path d=\"M530 500 a40 26 0 0 1 80 0z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"350\" y=\"600\" width=\"300\" height=\"120\" rx=\"12\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M470 640h60\" stroke=\"{I}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M430 250 v-60\" stroke=\"{M}\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"8 10\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"36\" dur=\"1s\" repeatCount=\"indefinite\"/></path><path d=\"M520 250 v-60\" stroke=\"{M}\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"8 10\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"36\" dur=\"1s\" repeatCount=\"indefinite\"/></path><path d=\"M610 250 v-60\" stroke=\"{M}\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"8 10\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"36\" dur=\"1s\" repeatCount=\"indefinite\"/></path><rect x=\"320\" y=\"770\" width=\"40\" height=\"14\" fill=\"{I}\"/><rect x=\"640\" y=\"770\" width=\"40\" height=\"14\" fill=\"{I}\"/><path d=\"M650 118 H380 V150 H650 V182 H380 V214 H680\" fill=\"none\" stroke=\"{I}\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M650 118 H380 V150 H650 V182 H380 V214 H680\" fill=\"none\" stroke=\"{B}\" stroke-width=\"8\" stroke-dasharray=\"18 26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><animate attributeName=\"stroke-dashoffset\" from=\"440\" to=\"0\" dur=\"3s\" repeatCount=\"indefinite\"/></path><path d=\"M680 214 H820 V640\" fill=\"none\" stroke=\"{I}\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M680 214 H820 V640\" fill=\"none\" stroke=\"{B}\" stroke-width=\"8\" stroke-dasharray=\"18 26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><animate attributeName=\"stroke-dashoffset\" from=\"440\" to=\"0\" dur=\"3s\" repeatCount=\"indefinite\"/></path><path d=\"M770 660 V620 L790 600 L730 560 L790 520 L730 480 L790 440 L730 400 L790 360 L730 320 L790 280 L730 240 L790 200 L760 150\" fill=\"none\" stroke=\"{I}\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M770 660 V620 L790 600 L730 560 L790 520 L730 480 L790 440 L730 400 L790 360 L730 320 L790 280 L730 240 L790 200 L760 150\" fill=\"none\" stroke=\"{B}\" stroke-width=\"8\" stroke-dasharray=\"18 26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><animate attributeName=\"stroke-dashoffset\" from=\"440\" to=\"0\" dur=\"3s\" repeatCount=\"indefinite\"/></path><path d=\"M760 150 V70 H650 V118\" fill=\"none\" stroke=\"{I}\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M760 150 V70 H650 V118\" fill=\"none\" stroke=\"{B}\" stroke-width=\"3\" stroke-dasharray=\"6 14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><animate attributeName=\"stroke-dashoffset\" from=\"440\" to=\"0\" dur=\"3s\" repeatCount=\"indefinite\"/></path><g><rect x=\"740\" y=\"640\" width=\"130\" height=\"110\" rx=\"40\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"9\"/><circle cx=\"770\" cy=\"672\" r=\"5\" fill=\"{I}\"/><circle cx=\"840\" cy=\"672\" r=\"5\" fill=\"{I}\"/><path d=\"M760 712h90\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;2 0;0 0;-2 0;0 0\" dur=\".2s\" repeatCount=\"indefinite\"/></g><path d=\"M850 300 q16 -14 0 -28 q-16 -14 0 -28\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\" stroke-linecap=\"round\"><animate attributeName=\"opacity\" values=\"0;1;0\" dur=\"2s\" begin=\"0.0s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;30 -20\" dur=\"2s\" begin=\"0.0s\" repeatCount=\"indefinite\"/></path><path d=\"M850 420 q16 -14 0 -28 q-16 -14 0 -28\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\" stroke-linecap=\"round\"><animate attributeName=\"opacity\" values=\"0;1;0\" dur=\"2s\" begin=\"0.5s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;30 -20\" dur=\"2s\" begin=\"0.5s\" repeatCount=\"indefinite\"/></path><path d=\"M850 540 q16 -14 0 -28 q-16 -14 0 -28\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\" stroke-linecap=\"round\"><animate attributeName=\"opacity\" values=\"0;1;0\" dur=\"2s\" begin=\"1.0s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;30 -20\" dur=\"2s\" begin=\"1.0s\" repeatCount=\"indefinite\"/></path><path d=\"M850 230 q16 -14 0 -28 q-16 -14 0 -28\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\" stroke-linecap=\"round\"><animate attributeName=\"opacity\" values=\"0;1;0\" dur=\"2s\" begin=\"1.5s\" repeatCount=\"indefinite\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;30 -20\" dur=\"2s\" begin=\"1.5s\" repeatCount=\"indefinite\"/></path><text x=\"500\" y=\"575\" text-anchor=\"middle\" font-family=\"W\" font-weight=\"900\" font-size=\"30\" fill=\"{M}\">FREDDO</text><text x=\"900\" y=\"120\" text-anchor=\"middle\" font-family=\"W\" font-weight=\"900\" font-size=\"30\" fill=\"{A}\">CALDO</text>"
+    },
+    {
+      "kind": "steps",
+      "title": "Un giro in 4 tappe",
+      "highlight": "4 tappe",
+      "steps": [
+        {
+          "icon": "snow",
+          "text": "Dentro evapora e assorbe calore"
+        },
+        {
+          "icon": "bolt",
+          "text": "Il compressore lo schiaccia e scalda"
+        },
+        {
+          "icon": "fire",
+          "text": "Dietro cede calore e torna liquido"
+        },
+        {
+          "icon": "drop",
+          "text": "Un tubicino ne abbassa la pressione"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "Il ronzio è lui",
+      "highlight": "lui",
+      "icon": "bolt",
+      "body": "Il compressore è il motore che senti ronzare: spinge il gas e ne alza pressione e temperatura."
+    },
+    {
+      "kind": "text",
+      "title": "Perché dietro scotta",
+      "highlight": "scotta",
+      "icon": "fire",
+      "body": "La griglia sul retro è il condensatore: da lì esce il calore tolto ai tuoi cibi."
+    },
+    {
+      "kind": "text",
+      "title": "Il tubicino sottile",
+      "highlight": "sottile",
+      "icon": "snow",
+      "body": "Un tubo stretto, il capillare, fa crollare la pressione: il liquido torna freddo e pronto a evaporare."
+    },
+    {
+      "kind": "list",
+      "title": "Quindi in pratica",
+      "highlight": "pratica",
+      "items": [
+        "Lascia spazio dietro: il calore deve uscire",
+        "Chiudi bene la porta: ogni apertura fa entrare caldo",
+        "Si accende e si spegne? È il termostato, è normale"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi tiene il frigo attaccato al muro"
+    }
+  ]
+}

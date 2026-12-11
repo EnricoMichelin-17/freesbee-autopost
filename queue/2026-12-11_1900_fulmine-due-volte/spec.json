@@ -1,0 +1,117 @@
+{
+  "id": "2026-12-11_1900_fulmine-due-volte",
+  "rubrica": "Vero o falso?",
+  "type": "reel",
+  "publish_after": "2026-12-11T19:00:00+01:00",
+  "caption": "«Un fulmine non cade mai due volte nello stesso posto». Falso, e di parecchio ⚡\nIl fulmine colpisce spesso lo stesso punto, soprattutto se è alto, a punta e isolato. L'Empire State Building di New York viene colpito in media una ventina di volte l'anno (23 secondo il servizio meteo nazionale USA).\nIl motivo: la scarica scende dalla nuvola e si chiude sul punto più vicino che le va incontro. Ed è proprio così che funziona il parafulmine. Il metallo, invece, non lo attira.\nVero o falso #1.\nFonte: National Weather Service (weather.gov), NOAA.\n\n#freesbee #veroofalso #fulmini #meteo #miti #scienza #curiosità",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un fulmine non cade due volte?",
+      "highlight": "due volte?",
+      "icon": "bolt",
+      "subtitle": "Vero o falso #1",
+      "voice": "Un fulmine non cade mai due volte nello stesso posto. Vero o falso? Spoiler: non fidarti."
+    },
+    {
+      "kind": "text",
+      "title": "Il detto lo conosci",
+      "highlight": "detto",
+      "icon": "chat",
+      "body": "Si usa per dire che una sfortuna non si ripete.",
+      "voice": "Lo diciamo per consolare qualcuno: una sfortuna così non può capitare di nuovo. Ma i fulmini non la pensano così."
+    },
+    {
+      "kind": "compare",
+      "title": "Il detto contro la realtà",
+      "highlight": "realtà",
+      "left": {
+        "label": "Il detto",
+        "value": "Mai 2 volte",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "La realtà",
+        "value": "Anche 20 l'anno",
+        "icon": "check"
+      },
+      "voice": "Il detto dice mai due volte. La realtà dice che lo stesso punto può essere colpito anche venti volte in un anno."
+    },
+    {
+      "kind": "number",
+      "number": "23",
+      "label": "fulmini l'anno, in media, sull'Empire State Building",
+      "icon": "bolt",
+      "voice": "L'esempio più famoso è l'Empire State Building di New York: viene colpito in media ventitré volte l'anno."
+    },
+    {
+      "kind": "figure",
+      "title": "Come sceglie dove cadere",
+      "highlight": "dove",
+      "caption": "La scarica si chiude sul punto più alto",
+      "viewBox": "0 0 1000 990",
+      "svg": "<g transform=\"translate(0 0)\"><path d=\"M150 250 q-90 0 -90 -70 q0 -70 90 -70 q20 -80 120 -80 q60 -60 160 -20 q60 -50 160 0 q110 -20 140 70 q110 0 110 90 q0 80 -100 80 z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M200 160 q40 -40 90 -20 M520 110 q50 -30 100 10\" fill=\"none\" stroke=\"{L}\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M206 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M316 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M426 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M546 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M666 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M776 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/></g><rect x=\"0\" y=\"880\" width=\"1000\" height=\"20\" fill=\"{M}\"/><path d=\"M0 880 H1000\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M110 880 v-90 l60 -50 l60 50 v90z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"155\" y=\"820\" width=\"30\" height=\"60\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M270 880 v-70 l50 -40 l50 40 v70z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M810 880 v-120 h90 v120z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\"/><rect x=\"830\" y=\"785\" width=\"20\" height=\"24\" fill=\"{B}\"/><rect x=\"862\" y=\"785\" width=\"20\" height=\"24\" fill=\"{B}\"/><rect x=\"830\" y=\"830\" width=\"20\" height=\"24\" fill=\"{B}\"/><rect x=\"862\" y=\"830\" width=\"20\" height=\"24\" fill=\"{B}\"/><path d=\"M580 880 V650 h140 V880z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M605 650 v-40 h90 v40z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M625 610 v-30 h30 v30z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M640 580 V540\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><rect x=\"602\" y=\"660\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"638\" y=\"660\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"674\" y=\"660\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"602\" y=\"710\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"638\" y=\"710\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"674\" y=\"710\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"602\" y=\"760\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"638\" y=\"760\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"674\" y=\"760\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"602\" y=\"810\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"638\" y=\"810\" width=\"22\" height=\"28\" fill=\"{B}\"/><rect x=\"674\" y=\"810\" width=\"22\" height=\"28\" fill=\"{B}\"/><text x=\"650\" y=\"715\" text-anchor=\"middle\" font-family=\"W\" font-weight=\"900\" font-size=\"22\" fill=\"{I}\">+ + +</text><path d=\"M470 255 L500 300 L476 345 L530 380 L512 425 L575 460 L560 500 L620 520 L640 540\" fill=\"none\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-dasharray=\"424\" stroke-dashoffset=\"424\"><animate attributeName=\"stroke-dashoffset\" values=\"424;0;0;424;424\" keyTimes=\"0;0.45;0.55;0.6;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.5;0.51;0.98;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M530 380 L470 420 L480 450\" fill=\"none\" stroke=\"{I}\" stroke-width=\"4\" stroke-dasharray=\"104\" stroke-dashoffset=\"104\"><animate attributeName=\"stroke-dashoffset\" values=\"104;104;0;0;104\" keyTimes=\"0;0.25;0.42;0.55;0.6\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.5;0.51;0.98;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M470 255 L500 300 L476 345 L530 380 L512 425 L575 460 L560 500 L620 520 L640 540\" fill=\"none\" stroke=\"{A}\" stroke-width=\"22\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;0.49;0.5;0.62;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><circle cx=\"640\" cy=\"540\" r=\"30\" fill=\"{A}\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;0.49;0.5;0.6;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"r\" values=\"10;10;50;70;10\" keyTimes=\"0;0.49;0.5;0.6;1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><text x=\"60\" y=\"960\" font-family=\"W\" font-weight=\"900\" font-size=\"34\" fill=\"{I}\"><tspan>1 · LA SCARICA SCENDE</tspan><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.45;0.5;0.98;1\" dur=\"4s\" repeatCount=\"indefinite\"/></text><text x=\"60\" y=\"960\" font-family=\"W\" font-weight=\"900\" font-size=\"34\" fill=\"{A}\" opacity=\"0\"><tspan>2 · COLPISCE IL PUNTO PIÙ ALTO</tspan><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;0.45;0.5;0.95;1\" dur=\"4s\" repeatCount=\"indefinite\"/></text>",
+      "voice": "La nuvola è carica di elettricità. Una scarica scende a gradini verso terra, e si chiude sul punto più alto che trova. Lì scoppia il lampo vero."
+    },
+    {
+      "kind": "steps",
+      "title": "Chi rischia di più",
+      "highlight": "di più",
+      "steps": [
+        {
+          "icon": "mountain",
+          "text": "Ciò che è alto"
+        },
+        {
+          "icon": "pin",
+          "text": "Ciò che è a punta"
+        },
+        {
+          "icon": "tree",
+          "text": "Ciò che è isolato"
+        }
+      ],
+      "voice": "Contano tre cose: altezza, forma a punta e isolamento. Un grattacielo le ha tutte e tre, ogni volta."
+    },
+    {
+      "kind": "text",
+      "title": "Il metallo non c'entra",
+      "highlight": "metallo",
+      "icon": "cross",
+      "body": "Non è il metallo ad attirare il fulmine: contano altezza, punta e isolamento.",
+      "voice": "E un altro mito da sfatare: il metallo non attira i fulmini. Contano solo altezza, punta e isolamento."
+    },
+    {
+      "kind": "figure",
+      "title": "Il trucco del parafulmine",
+      "highlight": "parafulmine",
+      "caption": "Il fulmine colpisce l'asta e scende a terra",
+      "viewBox": "0 0 1000 990",
+      "svg": "<g transform=\"translate(0 -20)\"><path d=\"M150 250 q-90 0 -90 -70 q0 -70 90 -70 q20 -80 120 -80 q60 -60 160 -20 q60 -50 160 0 q110 -20 140 70 q110 0 110 90 q0 80 -100 80 z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M200 160 q40 -40 90 -20 M520 110 q50 -30 100 10\" fill=\"none\" stroke=\"{L}\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M206 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M316 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M426 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M546 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M666 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M776 222 h28\" stroke=\"{B}\" stroke-width=\"8\" stroke-linecap=\"round\"/></g><rect x=\"0\" y=\"860\" width=\"1000\" height=\"140\" fill=\"{L}\"/><path d=\"M0 860 H1000\" stroke=\"{I}\" stroke-width=\"8\"/><circle cx=\"120\" cy=\"910\" r=\"6\" fill=\"{M}\"/><circle cx=\"300\" cy=\"950\" r=\"6\" fill=\"{M}\"/><circle cx=\"820\" cy=\"920\" r=\"6\" fill=\"{M}\"/><circle cx=\"900\" cy=\"970\" r=\"6\" fill=\"{M}\"/><circle cx=\"420\" cy=\"980\" r=\"6\" fill=\"{M}\"/><path d=\"M300 860 V600 h400 V860z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"455\" width=\"40\" height=\"90\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M270 610 L500 430 L730 610z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><rect x=\"345\" y=\"660\" width=\"80\" height=\"70\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M385 660v70M345 695h80\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"470\" y=\"740\" width=\"70\" height=\"120\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><circle cx=\"525\" cy=\"805\" r=\"5\" fill=\"{I}\"/><rect x=\"560\" y=\"660\" width=\"80\" height=\"70\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M600 660v70M560 695h80\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M500 432 V380\" stroke=\"{I}\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M500 380 V430 L680 571 V860 H720 V930\" fill=\"none\" stroke=\"{I}\" stroke-width=\"7\" stroke-linejoin=\"round\"/><circle cx=\"680\" cy=\"600\" r=\"7\" fill=\"{I}\"/><circle cx=\"680\" cy=\"700\" r=\"7\" fill=\"{I}\"/><circle cx=\"680\" cy=\"800\" r=\"7\" fill=\"{I}\"/><path d=\"M710 930 h20 M705 945 h30\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M430 250 L470 300 L450 330 L500 380\" fill=\"none\" stroke=\"{A}\" stroke-width=\"16\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.12;0.14;0.3;0.36;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M500 380 V430 L680 571 V860 H720 V930\" fill=\"none\" stroke=\"{A}\" stroke-width=\"14\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"130 878\" stroke-dashoffset=\"130\" opacity=\"0\"><animate attributeName=\"stroke-dashoffset\" values=\"130;130;-678;-678\" keyTimes=\"0;0.2;0.6;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.19;0.2;0.6;0.61;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><ellipse cx=\"720\" cy=\"940\" rx=\"20\" ry=\"8\" fill=\"none\" stroke=\"{A}\" stroke-width=\"5\" opacity=\"0\"><animate attributeName=\"rx\" values=\"20;20;140\" keyTimes=\"0;0.60;0.85\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"8;8;30\" keyTimes=\"0;0.60;0.85\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0\" keyTimes=\"0;0.60;0.62;0.85\" dur=\"4s\" repeatCount=\"indefinite\"/></ellipse><ellipse cx=\"720\" cy=\"940\" rx=\"20\" ry=\"8\" fill=\"none\" stroke=\"{A}\" stroke-width=\"5\" opacity=\"0\"><animate attributeName=\"rx\" values=\"20;20;200\" keyTimes=\"0;0.65;0.90\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"8;8;42\" keyTimes=\"0;0.65;0.90\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0\" keyTimes=\"0;0.65;0.67;0.90\" dur=\"4s\" repeatCount=\"indefinite\"/></ellipse>",
+      "voice": "Il parafulmine sfrutta proprio questo. È la punta più alta della casa: il fulmine colpisce lei, e la corrente scende lungo il cavo fino a terra, senza toccare la casa."
+    },
+    {
+      "kind": "text",
+      "title": "Mai sotto un albero isolato",
+      "highlight": "albero",
+      "icon": "tree",
+      "body": "Con il temporale, l'albero da solo in un prato è il punto più alto intorno.",
+      "voice": "Per lo stesso motivo, durante un temporale non ripararti sotto un albero da solo in mezzo al prato: è il punto più alto in giro."
+    },
+    {
+      "kind": "text",
+      "title": "Verdetto: FALSO",
+      "highlight": "FALSO",
+      "icon": "cross",
+      "body": "Il fulmine torna eccome, soprattutto dove è già caduto.",
+      "voice": "Verdetto: falso. Il fulmine torna eccome, e proprio nei posti dove è già caduto."
+    },
+    {
+      "kind": "end",
+      "title": "Lo sapevi?",
+      "highlight": "sapevi?",
+      "body": "Mandalo a chi usa sempre questo detto",
+      "voice": "Mandalo a chi usa sempre questo detto, e seguici: ogni venerdì un nuovo vero o falso."
+    }
+  ]
+}

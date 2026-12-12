@@ -1,0 +1,134 @@
+{
+  "id": "2026-12-12_1900_onda-di-melassa",
+  "rubrica": "Storie assurde ma vere",
+  "type": "reel",
+  "publish_after": "2026-12-12T19:00:00+01:00",
+  "caption": "Boston, 15 gennaio 1919: uno tsunami travolge un quartiere. Ma non è acqua, è melassa 🍯\nUn serbatoio alto 15 metri, pieno con circa 8,7 milioni di litri (2,3 milioni di galloni) di melassa per fare alcol, si squarcia verso l'una del pomeriggio. L'onda corre per le strade del North End a circa 56 km/h.\nPoi la trappola: raffreddandosi la melassa diventa sempre più densa (con 10 °C in meno, oltre 10 volte più densa) e chi ci finisce dentro non riesce a uscire. 21 morti e circa 150 feriti.\nIl serbatoio perdeva già da tempo: era stato dipinto di marrone per nascondere le perdite. Nel 1925 i proprietari vennero ritenuti responsabili, e da lì nacquero regole più severe: progetti firmati da ingegneri e controlli sui cantieri.\nStorie assurde ma vere #1.\nFonte: City of Boston (boston.gov), NPR, Popular Science.\n\n#freesbee #storieassurde #storia #boston #curiosità #disastri #incredibilemavero",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Uno tsunami di melassa",
+      "highlight": "melassa",
+      "icon": "house",
+      "subtitle": "Storie assurde ma vere #1",
+      "voice": "Nel millenovecentodiciannove, a Boston, un quartiere fu travolto da uno tsunami. Non d'acqua: di melassa."
+    },
+    {
+      "kind": "number",
+      "number": "8,7",
+      "label": "milioni di litri di melassa, sciroppo per fare alcol",
+      "icon": "house",
+      "voice": "Vicino al porto c'era un serbatoio alto quindici metri, pieno di melassa: lo sciroppo scuro che avanza dallo zucchero. Quasi nove milioni di litri."
+    },
+    {
+      "kind": "text",
+      "title": "Perdeva già",
+      "highlight": "Perdeva",
+      "body": "Costruito in fretta nel 1915, colava dalle giunture. Lo dipinsero di marrone per nasconderlo.",
+      "voice": "Costruito in fretta nel millenovecentoquindici, perdeva. La soluzione? Dipingerlo di marrone, per nascondere le colature."
+    },
+    {
+      "kind": "text",
+      "title": "15 gennaio 1919, ore 13",
+      "highlight": "ore 13",
+      "icon": "clock",
+      "body": "Una giornata stranamente mite. Poi un rombo sordo.",
+      "voice": "Il quindici gennaio millenovecentodiciannove è una giornata stranamente mite. Verso l'una si sente un rombo sordo."
+    },
+    {
+      "kind": "figure",
+      "title": "Il serbatoio esplode",
+      "highlight": "esplode",
+      "caption": "Saltano i rivetti, le pareti si aprono, esce l'onda",
+      "viewBox": "0 0 1000 990",
+      "svg": "<rect x=\"0\" y=\"860\" width=\"1000\" height=\"130\" fill=\"{L}\"/><path d=\"M0 860H1000\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M60 920h60\" stroke=\"{M}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M260 920h60\" stroke=\"{M}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M460 920h60\" stroke=\"{M}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M660 920h60\" stroke=\"{M}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M860 920h60\" stroke=\"{M}\" stroke-width=\"8\" stroke-linecap=\"round\"/><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 0;-10 0;8 0;-4 0;0 0;0 0\" keyTimes=\"0;0.5;0.53;0.56;0.59;0.62;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M30 860V600l80.0 -60l80.0 60V860z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"48.0\" y=\"630\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"136.0\" y=\"630\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"48.0\" y=\"700\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"136.0\" y=\"700\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/></g><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 0;-10 0;8 0;-4 0;0 0;0 0\" keyTimes=\"0;0.5;0.53;0.56;0.59;0.62;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M810 860V640l80.0 -60l80.0 60V860z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><rect x=\"828.0\" y=\"670\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"916.0\" y=\"670\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"828.0\" y=\"740\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"916.0\" y=\"740\" width=\"36\" height=\"40\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/></g><g font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\"><path d=\"M720 300v560\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"12 10\"/><path d=\"M706 300h28M706 860h28\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"760\" y=\"250\" text-anchor=\"start\">15 m</text></g><rect x=\"346\" y=\"306\" width=\"308\" height=\"550\" fill=\"{I}\" opacity=\".85\"><animate attributeName=\"y\" values=\"306;306;856;856;306\" keyTimes=\"0;0.5;0.58;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"height\" values=\"550;550;0;0;550\" keyTimes=\"0;0.5;0.58;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/></rect><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 340 860;0 340 860;-24 340 860;-24 340 860;0 340 860\" keyTimes=\"0;0.45;0.52;0.88;1\" dur=\"6s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/><rect x=\"340\" y=\"300\" width=\"160\" height=\"560\" fill=\"{L}\"/><path d=\"M340 350H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 426H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 502H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 578H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 654H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 730H500\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M340 806H500\" stroke=\"{I}\" stroke-width=\"4\"/><circle cx=\"360\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"360\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"396\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"432\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"468\" cy=\"786\" r=\"6\" fill=\"{I}\"/><path d=\"M340 300H500V860H340z\" fill=\"none\" stroke=\"{I}\" stroke-width=\"9\"/></g><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 660 860;0 660 860;24 660 860;24 660 860;0 660 860\" keyTimes=\"0;0.45;0.52;0.88;1\" dur=\"6s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/><rect x=\"500\" y=\"300\" width=\"160\" height=\"560\" fill=\"{M}\"/><path d=\"M500 350H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 426H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 502H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 578H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 654H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 730H660\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M500 806H660\" stroke=\"{I}\" stroke-width=\"4\"/><circle cx=\"520\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"330\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"406\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"482\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"558\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"634\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"710\" r=\"6\" fill=\"{I}\"/><circle cx=\"520\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"556\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"592\" cy=\"786\" r=\"6\" fill=\"{I}\"/><circle cx=\"628\" cy=\"786\" r=\"6\" fill=\"{I}\"/><path d=\"M500 300H660V860H500z\" fill=\"none\" stroke=\"{I}\" stroke-width=\"9\"/></g><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 0;0 -160;0 -160;0 0\" keyTimes=\"0;0.45;0.52;0.88;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.5;0.56;0.9;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M330 300Q500 230 670 300z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M490 262h20v-22h-20z\" fill=\"{I}\"/></g><circle cx=\"420\" cy=\"560\" r=\"9\" fill=\"{I}\"><animate attributeName=\"cy\" values=\"560;860\" dur=\"1.2s\" begin=\"0s\" repeatCount=\"3\"/><animate attributeName=\"opacity\" values=\"1;1;0\" keyTimes=\"0;0.85;1\" dur=\"1.2s\" begin=\"0s\" repeatCount=\"3\"/></circle><circle cx=\"580\" cy=\"640\" r=\"9\" fill=\"{I}\"><animate attributeName=\"cy\" values=\"640;860\" dur=\"1.2s\" begin=\"0.4s\" repeatCount=\"3\"/><animate attributeName=\"opacity\" values=\"1;1;0\" keyTimes=\"0;0.85;1\" dur=\"1.2s\" begin=\"0.4s\" repeatCount=\"3\"/></circle><circle cx=\"470\" cy=\"720\" r=\"9\" fill=\"{I}\"><animate attributeName=\"cy\" values=\"720;860\" dur=\"1.2s\" begin=\"0.8s\" repeatCount=\"3\"/><animate attributeName=\"opacity\" values=\"1;1;0\" keyTimes=\"0;0.85;1\" dur=\"1.2s\" begin=\"0.8s\" repeatCount=\"3\"/></circle><path d=\"M500 860L486 760L512 680L490 590L514 500L496 410L506 320\" fill=\"none\" stroke=\"{A}\" stroke-width=\"12\" stroke-linejoin=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.38;0.42;0.5;0.52;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><circle cx=\"500\" cy=\"380\" r=\"11\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"4\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.42;0.55;0.58;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cx\" values=\"500;500;300\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"380;380;260\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"480\" r=\"11\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"4\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.42;0.55;0.58;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cx\" values=\"500;500;720\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"480;480;360\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"580\" r=\"11\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"4\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.42;0.55;0.58;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cx\" values=\"500;500;240\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"580;580;460\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"680\" r=\"11\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"4\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.42;0.55;0.58;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cx\" values=\"500;500;740\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"680;680;560\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"780\" r=\"11\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"4\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.42;0.55;0.58;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cx\" values=\"500;500;320\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"780;780;660\" keyTimes=\"0;0.41;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.47;0.5;0.86;0.94;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path fill=\"{I}\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\"><animate attributeName=\"d\" dur=\"6s\" repeatCount=\"indefinite\" keyTimes=\"0;0.48;0.56;0.7;1\" values=\"M500 860C500 860 500 860 500 860C500 860 500 860 500 860Z;M500 860C500 860 500 860 500 860C500 860 500 860 500 860Z;M140 860C200 700 330 640 500 640C670 640 800 700 860 860Z;M-20 860C40 790 200 760 500 760C800 760 960 790 1020 860Z;M-40 860C20 830 200 820 500 820C800 820 980 830 1040 860Z\"/></path><circle cx=\"500\" cy=\"700\" r=\"16\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;300\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;560\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"700\" r=\"14\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;700\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;540\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"700\" r=\"12\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;220\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;680\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"700\" r=\"18\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;790\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;650\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"700\" r=\"10\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;420\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;480\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"700\" r=\"12\" fill=\"{I}\"><animate attributeName=\"cx\" values=\"500;500;600\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"700;700;470\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\"/></circle></g>",
+      "voice": "Le pareti erano troppo sottili e i rivetti difettosi. Il serbatoio si squarcia, e tutta la melassa cade insieme da quindici metri."
+    },
+    {
+      "kind": "compare",
+      "title": "Più veloce di Bolt",
+      "highlight": "Bolt",
+      "left": {
+        "label": "Onda di melassa",
+        "value": "56 km/h",
+        "icon": "bolt"
+      },
+      "right": {
+        "label": "Bolt nei 100 m",
+        "value": "37 km/h",
+        "icon": "people"
+      },
+      "voice": "L'onda corre per le strade a circa cinquantasei chilometri orari. Più veloce di Usain Bolt nei cento metri."
+    },
+    {
+      "kind": "figure",
+      "title": "La trappola del freddo",
+      "highlight": "freddo",
+      "caption": "Più si raffredda, più diventa colla",
+      "viewBox": "0 0 1000 990",
+      "svg": "<rect x=\"0\" y=\"760\" width=\"1000\" height=\"230\" fill=\"{L}\"/><path d=\"M0 760H1000\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M60 790C160 730 560 720 700 760C760 800 700 880 520 890C300 900 80 880 60 790Z\" fill=\"{I}\"/><path d=\"M160 800q60 -20 120 -6M420 840q60 -14 110 0\" stroke=\"{M}\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"322\" y=\"780\" width=\"16\" height=\"20\" fill=\"{I}\"><animate attributeName=\"y\" values=\"780;668;698;780;780\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"height\" values=\"20;132;102;20;20\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><rect x=\"392\" y=\"780\" width=\"16\" height=\"20\" fill=\"{I}\"><animate attributeName=\"y\" values=\"780;668;698;780;780\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"height\" values=\"20;132;102;20;20\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><rect x=\"462\" y=\"780\" width=\"16\" height=\"20\" fill=\"{I}\"><animate attributeName=\"y\" values=\"780;668;698;780;780\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"height\" values=\"20;132;102;20;20\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><rect x=\"532\" y=\"780\" width=\"16\" height=\"20\" fill=\"{I}\"><animate attributeName=\"y\" values=\"780;668;698;780;780\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/><animate attributeName=\"height\" values=\"20;132;102;20;20\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -150;0 -120;0 0;0 0\" keyTimes=\"0;0.35;0.5;0.7;1\" dur=\"4s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/><path d=\"M300 380h120v330q0 20 20 24l120 20q30 6 30 40v26H300z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M300 440h120M300 500h120\" stroke=\"{M}\" stroke-width=\"10\"/><path d=\"M300 790h290\" stroke=\"{I}\" stroke-width=\"14\"/><circle cx=\"335\" cy=\"410\" r=\"7\" fill=\"{I}\"/><circle cx=\"385\" cy=\"410\" r=\"7\" fill=\"{I}\"/></g><rect x=\"770\" y=\"140\" width=\"80\" height=\"520\" rx=\"40\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"10\"/><circle cx=\"810\" cy=\"680\" r=\"70\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"10\"/><path d=\"M850 200h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 255h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 310h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 365h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 420h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 475h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 530h-26\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M850 585h-26\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"792\" width=\"36\" rx=\"18\" fill=\"{A}\"><animate attributeName=\"y\" values=\"200;200;470;470;200\" keyTimes=\"0;0.1;0.6;0.9;1\" dur=\"4s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/><animate attributeName=\"height\" values=\"460;460;190;190;460\" keyTimes=\"0;0.1;0.6;0.9;1\" dur=\"4s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/></rect><g font-family=\"W\" font-weight=\"900\" font-size=\"46\" fill=\"{I}\"><text x=\"880\" y=\"500\" opacity=\"0\">−10°<animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.4;0.55;0.88;0.95;1\" dur=\"4s\" repeatCount=\"indefinite\"/></text></g>",
+      "voice": "Poi arriva la trappola. Uscita all'aperto, la melassa si raffredda e diventa sempre più densa. Chi ci finisce dentro non riesce più a muoversi."
+    },
+    {
+      "kind": "number",
+      "number": "10×",
+      "label": "più densa con soli 10 °C in meno (studio del 2016)",
+      "icon": "snow",
+      "voice": "Bastano dieci gradi in meno: la melassa diventa oltre dieci volte più densa."
+    },
+    {
+      "kind": "number",
+      "number": "21",
+      "label": "morti e circa 150 feriti",
+      "icon": "people",
+      "voice": "Il bilancio è tragico: ventuno morti e circa centocinquanta feriti. Le squadre di soccorso cercano superstiti per giorni."
+    },
+    {
+      "kind": "timeline",
+      "title": "Di chi era la colpa?",
+      "highlight": "colpa?",
+      "events": [
+        {
+          "year": "1915",
+          "text": "Serbatoio fatto in fretta"
+        },
+        {
+          "year": "1919",
+          "text": "Il disastro"
+        },
+        {
+          "year": "1925",
+          "text": "Colpa dei proprietari"
+        }
+      ],
+      "voice": "La società accusò gli anarchici. Ma nel millenovecentoventicinque il verdetto fu chiaro: colpa dei proprietari."
+    },
+    {
+      "kind": "steps",
+      "title": "Cosa è cambiato",
+      "highlight": "cambiato",
+      "steps": [
+        {
+          "icon": "doc",
+          "text": "Progetti firmati da ingegneri"
+        },
+        {
+          "icon": "search",
+          "text": "Ispettori sui cantieri"
+        },
+        {
+          "icon": "house",
+          "text": "Costruzioni più sicure"
+        }
+      ],
+      "voice": "Da allora i progetti vanno firmati da un ingegnere, e gli ispettori controllano i cantieri."
+    },
+    {
+      "kind": "end",
+      "title": "Assurdo ma vero",
+      "highlight": "vero",
+      "body": "Mandalo a chi pensa che la storia sia noiosa",
+      "voice": "Mandalo a chi pensa che la storia sia noiosa. Ogni sabato, una storia assurda ma vera."
+    }
+  ]
+}

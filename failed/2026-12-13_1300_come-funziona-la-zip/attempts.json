@@ -1,0 +1,14 @@
+[
+  {
+    "error": "POST 17841451973917960/media_publish: 403 Application request limit reached",
+    "at": "2026-12-13T12:03:49.221985+00:00"
+  },
+  {
+    "error": "POST 17841451973917960/media_publish: 403 Application request limit reached",
+    "at": "2026-12-13T12:04:37.299102+00:00"
+  },
+  {
+    "error": "POST 17841451973917960/media_publish: 403 Application request limit reached",
+    "at": "2026-12-13T12:05:24.194171+00:00"
+  }
+]

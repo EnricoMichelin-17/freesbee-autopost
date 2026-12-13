@@ -1,0 +1,116 @@
+{
+  "id": "2026-12-13_1300_come-funziona-la-zip",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-13T13:00:00+01:00",
+  "caption": "La usi ogni giorno, ma sai come fa la zip a chiudersi? 🤐\nOgni dentino ha una sporgenza da una parte e un incavo dall'altra. Da soli non si tengono: devono entrare uno nell'altro inclinati.\nIl cursore ha dentro un canale a forma di Y: salendo spinge i denti delle due file uno dentro l'altro, uno alla volta; scendendo, la parte centrale li separa.\nUna volta dritti, tirando di lato non si staccano: per questo la zip tiene.\nLa prima versione la brevettò Whitcomb Judson nel 1893; Gideon Sundback la rese moderna nel 1913; il nome «zipper» arrivò nel 1923 con gli stivali di gomma di B.F. Goodrich.\nFonte: Lemelson-MIT, Wikipedia (brevetti USA 504.038 e 1.219.881).\n\n#freesbee #spiegatofacile #comefunziona #zip #invenzioni #curiosità #scienza",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Come fa la zip a chiudersi?",
+      "highlight": "zip",
+      "icon": "lock",
+      "subtitle": "Dentro c'è un trucco a forma di Y"
+    },
+    {
+      "kind": "text",
+      "title": "Due file di dentini",
+      "highlight": "dentini",
+      "icon": "search",
+      "body": "Ogni dente ha una sporgenza da un lato e un incavo dall'altro. Da soli non si tengono."
+    },
+    {
+      "kind": "figure",
+      "title": "Il segreto è il cursore",
+      "highlight": "cursore",
+      "caption": "Salendo, il canale a Y unisce le due file",
+      "viewBox": "0 0 1000 800",
+      "still": 600,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><path d=\"M350 -10V420L170 800H30L210 420V0Z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M650 -10V420L830 800H970L790 420V0Z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M350 -10V420L170 800\" fill=\"none\" stroke=\"{L}\" stroke-width=\"2\"/><path d=\"M250 0V420L90 800M750 0V420L910 800\" fill=\"none\" stroke=\"{M}\" stroke-width=\"6\" stroke-dasharray=\"20 14\"/><g transform=\"translate(480 10)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 42) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 74)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 106) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 138)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 170) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 202)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 234) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 266)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 298) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 330)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(520 362) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(480 394)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(457.5 477.5)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(435.0 525.0)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(412.5 572.5)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(390.0 620.0)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(367.5 667.5)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(345.0 715.0)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(322.5 762.5)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(542.5 477.5) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(565.0 525.0) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(587.5 572.5) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(610.0 620.0) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(632.5 667.5) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(655.0 715.0) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g transform=\"translate(677.5 762.5) scale(-1 1)\"><path d=\"M-130 -16h140a16 16 0 0 1 0 32h-140z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"10\" cy=\"0\" r=\"7\" fill=\"{M}\"/></g><g style=\"transform-box:view-box;transform-origin:0 0\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 18;0 0\" dur=\"2.4s\" repeatCount=\"indefinite\"/><path d=\"M380 290h240l-40 230h-160z\" fill=\"{I}\" transform=\"translate(8 10)\"/><path d=\"M380 290h240l-40 230h-160z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M500 360V410M500 410L450 490M500 410L550 490\" stroke=\"{B}\" stroke-width=\"16\" stroke-linecap=\"round\"/><circle cx=\"410\" cy=\"316\" r=\"8\" fill=\"{I}\"/><circle cx=\"590\" cy=\"316\" r=\"8\" fill=\"{I}\"/><rect x=\"466\" y=\"410\" width=\"68\" height=\"200\" rx=\"30\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"486\" y=\"530\" width=\"28\" height=\"56\" rx=\"14\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"478\" y=\"380\" width=\"44\" height=\"46\" rx=\"8\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/></g><text x=\"20\" y=\"120\" font-family=\"W\" font-weight=\"900\" font-size=\"36\" fill=\"{I}\">CHIUSA</text><text x=\"990\" y=\"300\" text-anchor=\"end\" font-family=\"W\" font-weight=\"900\" font-size=\"36\" fill=\"{I}\">CANALE</text><text x=\"990\" y=\"342\" text-anchor=\"end\" font-family=\"W\" font-weight=\"900\" font-size=\"36\" fill=\"{I}\">A Y</text><text x=\"500\" y=\"785\" text-anchor=\"middle\" font-family=\"W\" font-weight=\"900\" font-size=\"36\" fill=\"{I}\">APERTA</text>"
+    },
+    {
+      "kind": "steps",
+      "title": "Cosa succede quando sali",
+      "highlight": "sali",
+      "steps": [
+        {
+          "icon": "search",
+          "text": "Le due file entrano nella Y"
+        },
+        {
+          "icon": "lock",
+          "text": "Il canale le stringe inclinate"
+        },
+        {
+          "icon": "check",
+          "text": "Ogni sporgenza entra nell'incavo"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "Perché tiene?",
+      "highlight": "tiene?",
+      "icon": "lock",
+      "body": "I denti si agganciano solo arrivando di sbieco. Una volta in fila, tirando di lato restano incastrati."
+    },
+    {
+      "kind": "text",
+      "title": "E quando scendi",
+      "highlight": "scendi",
+      "icon": "bolt",
+      "body": "La punta centrale della Y fa da cuneo: allarga i denti e li sgancia uno a uno."
+    },
+    {
+      "kind": "timeline",
+      "title": "Chi l'ha inventata",
+      "highlight": "inventata",
+      "events": [
+        {
+          "year": "1893",
+          "text": "Judson: il «clasp locker» per scarpe"
+        },
+        {
+          "year": "1913",
+          "text": "Sundback: la zip moderna"
+        },
+        {
+          "year": "1923",
+          "text": "Nasce il nome «zipper»"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "title": "Ganci contro denti",
+      "highlight": "denti",
+      "left": {
+        "label": "Judson, 1893",
+        "value": "Ganci",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "Sundback, 1913",
+        "value": "Denti",
+        "icon": "check"
+      }
+    },
+    {
+      "kind": "list",
+      "title": "Perché a volte si blocca",
+      "highlight": "blocca",
+      "icon": "question",
+      "items": [
+        "Un dente storto rompe la fila",
+        "Il cursore allargato non stringe più",
+        "La stoffa finisce nel canale"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Ora la vedi diversa",
+      "highlight": "diversa",
+      "body": "Mandalo a chi si incastra sempre la zip"
+    }
+  ]
+}

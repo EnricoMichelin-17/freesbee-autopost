@@ -1,0 +1,17 @@
+{
+  "type": "carousel",
+  "caption": "Ogni giorno lo passi in cassa decine di volte, ma sai cosa c'è scritto nel codice a barre? 🛒\nSotto le barre ci sono 13 cifre: le prime dicono in quale ente GS1 è registrata l'azienda, poi vengono il produttore, il prodotto e una cifra di controllo.\nLo scanner illumina le barre: il nero assorbe la luce, il bianco la riflette. Così legge una fila di 1 e 0 (95 colonne sottili, 7 per ogni cifra) e capisce il numero in un attimo.\nAttenzione: un codice che inizia con 800–839 vuol dire che l'azienda è iscritta a GS1 Italy, non che il prodotto è fatto in Italia. Per l'origine conta l'etichetta.\nFonte: GS1 Italy, Focus, Geopop, Wikipedia (International Article Number).\n\n#freesbee #spiegatofacile #codiceabarre #supermercato #tecnologia #curiosità #madeinitaly",
+  "media": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "publish_after": "2026-12-14T13:00:00+01:00"
+}

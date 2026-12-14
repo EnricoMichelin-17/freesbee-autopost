@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-14_0800_toast-lato-burro",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "publish_after": "2026-12-14T08:00:00+01:00",
+  "caption": "Ti è caduta la fetta di pane col burro e, come sempre, sul lato sbagliato? Non è sfortuna: è fisica 🍞\nQuando la fetta scivola oltre il bordo del tavolo, il bordo stesso la fa iniziare a girare. Da un tavolo normale (circa 75 cm) cade troppo in fretta: fa solo mezzo giro e tocca terra con il burro in basso.\nIl burro c'entra poco: pesa troppo poco per cambiare le cose. Conta l'altezza del tavolo: ne servirebbe uno di circa 3 metri per farle fare il giro completo.\nIl fisico Robert Matthews l'ha dimostrato nel 1995 e ha vinto l'Ig Nobel per la fisica nel 1996. Nel 2001, con oltre mille scolari e 21.000 lanci, la fetta è caduta a faccia in giù quasi 2 volte su 3.\nFonte: European Journal of Physics (Matthews, 1995), BBC Science Focus, Deseret News (AP, 1996).\n\n#freesbee #losapevi #fisica #colazione #curiosità #scienza #murphy",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Il toast cade sempre dal lato sbagliato",
+      "highlight": "lato sbagliato",
+      "icon": "question",
+      "subtitle": "Non è sfortuna: è fisica",
+      "voice": "La fetta col burro cade sempre dal lato sbagliato? Non è sfortuna. È fisica, e te lo spiego."
+    },
+    {
+      "kind": "text",
+      "title": "Qualcuno l'ha studiato",
+      "highlight": "studiato",
+      "icon": "book",
+      "body": "Nel 1995 un fisico inglese ha fatto i conti sul serio.",
+      "voice": "Nel millenovecentonovantacinque il fisico Robert Matthews ha deciso di fare i conti. Sul serio."
+    },
+    {
+      "kind": "figure",
+      "title": "Il bordo la fa girare",
+      "highlight": "girare",
+      "caption": "Da 75 cm fa solo mezzo giro: burro in basso",
+      "viewBox": "0 0 1000 990",
+      "still": 2800,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"420\" cy=\"918\" rx=\"420\" ry=\"20\" fill=\"{M}\" opacity=\".45\"/><path d=\"M20 900H980\" stroke=\"{I}\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M80 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M220 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M360 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M500 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M640 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M780 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><path d=\"M920 906l-30 40\" stroke=\"{M}\" stroke-width=\"6\"/><rect x=\"90\" y=\"446\" width=\"34\" height=\"454\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><rect x=\"490\" y=\"446\" width=\"34\" height=\"454\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><rect x=\"60\" y=\"420\" width=\"500\" height=\"34\" rx=\"6\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><path d=\"M80 466H540\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"107\" cy=\"480\" r=\"5\" fill=\"{I}\"/><circle cx=\"507\" cy=\"480\" r=\"5\" fill=\"{I}\"/><path d=\"M150 420h90l-8 -70h-74z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M240 365q34 0 30 26q-4 18 -30 18\" fill=\"none\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M880 420V900\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"14 10\"/><path d=\"M860 420h40M860 900h40\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M880 468h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 516h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 564h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 612h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 660h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 708h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 756h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 804h14\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M880 852h14\" stroke=\"{I}\" stroke-width=\"5\"/><text x=\"862\" y=\"672\" font-family=\"W\" font-weight=\"900\" font-size=\"38\" fill=\"{I}\" text-anchor=\"end\">75 CM</text><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"300.0 405.0;300.0 405.0;315.0 405.0;353.5 405.0;406.3 405.0;463.7 405.0;516.5 405.0;555.0 405.0;570.0 405.0;577.5 406.8;585.0 412.0;592.5 420.8;600.0 433.0;611.0 437.5;622.0 451.0;633.0 473.5;644.0 505.0;655.0 545.5;666.0 595.0;677.0 653.5;688.0 721.0;699.0 797.5;710.0 883.0;710.0 883.0;710.0 883.0;300.0 405.0\" keyTimes=\"0.0000;0.0800;0.1114;0.1429;0.1743;0.2057;0.2371;0.2686;0.3000;0.3200;0.3400;0.3600;0.3800;0.4120;0.4440;0.4760;0.5080;0.5400;0.5720;0.6040;0.6360;0.6680;0.7000;0.7000;0.9700;1.0000\" dur=\"4.0s\" repeatCount=\"indefinite\"/><g><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;2.5;10.0;22.5;40.0;54.0;68.0;82.0;96.0;110.0;124.0;138.0;152.0;166.0;180.0;180.0;180.0;0.0\" keyTimes=\"0.0000;0.0800;0.1114;0.1429;0.1743;0.2057;0.2371;0.2686;0.3000;0.3200;0.3400;0.3600;0.3800;0.4120;0.4440;0.4760;0.5080;0.5400;0.5720;0.6040;0.6360;0.6680;0.7000;0.7000;0.9700;1.0000\" dur=\"4.0s\" repeatCount=\"indefinite\"/><rect x=\"-120\" y=\"-15\" width=\"240\" height=\"30\" rx=\"12\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><rect x=\"-104\" y=\"-5\" width=\"208\" height=\"14\" rx=\"5\" fill=\"{L}\"/><circle cx=\"-80\" cy=\"2\" r=\"3\" fill=\"{M}\"/><circle cx=\"-40\" cy=\"2\" r=\"3\" fill=\"{M}\"/><circle cx=\"-5\" cy=\"2\" r=\"3\" fill=\"{M}\"/><circle cx=\"30\" cy=\"2\" r=\"3\" fill=\"{M}\"/><circle cx=\"70\" cy=\"2\" r=\"3\" fill=\"{M}\"/><path d=\"M-110 -15q20 -14 40 -6q24 -12 50 -2q22 -12 48 -4q26 -10 52 -2q20 -8 30 6z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;0.7;0.74;0.96;1\" dur=\"4.0s\" repeatCount=\"indefinite\"/><rect x=\"170\" y=\"560\" width=\"250\" height=\"74\" rx=\"14\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"8\"/><text x=\"295\" y=\"610\" font-family=\"W\" font-weight=\"900\" font-size=\"38\" fill=\"{B}\" text-anchor=\"middle\">½ GIRO</text></g><path d=\"M600 500a120 120 0 0 1 120 150\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"12 12\" opacity=\".6\"/>",
+      "voice": "Quando la fetta supera il bordo, il bordo la fa ruotare. Ma il tavolo è basso: tocca terra dopo appena mezzo giro. E il burro finisce sotto."
+    },
+    {
+      "kind": "number",
+      "number": "½ giro",
+      "label": "quanto gira una fetta che cade da un tavolo normale",
+      "icon": "clock",
+      "voice": "Da un tavolo alto circa settantacinque centimetri, la fetta fa più o meno mezzo giro. Né di più, né di meno."
+    },
+    {
+      "kind": "compare",
+      "title": "Di chi è la colpa?",
+      "highlight": "colpa",
+      "left": {
+        "label": "Il burro",
+        "value": "Pesa troppo poco",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "Il tavolo",
+        "value": "È troppo basso",
+        "icon": "check"
+      },
+      "voice": "E il burro? Pesa troppo poco per cambiare qualcosa. Il vero colpevole è l'altezza del tavolo."
+    },
+    {
+      "kind": "steps",
+      "title": "Cosa succede in un secondo",
+      "highlight": "secondo",
+      "steps": [
+        {
+          "icon": "pin",
+          "text": "La fetta sporge oltre il bordo"
+        },
+        {
+          "icon": "clock",
+          "text": "Il bordo la fa ruotare"
+        },
+        {
+          "icon": "chart-down",
+          "text": "Tocca terra a metà giro"
+        }
+      ],
+      "voice": "Riassunto: la fetta sporge, il bordo la fa ruotare, e lei arriva a terra a metà giro. Sempre."
+    },
+    {
+      "kind": "ratio",
+      "title": "La prova con 21.000 lanci",
+      "highlight": "21.000",
+      "value": 2,
+      "of": 3,
+      "label": "fette cadute col burro in basso",
+      "icon": "people",
+      "voice": "Nel duemilauno più di mille scolari hanno fatto ventunomila lanci. Quasi due fette su tre sono cadute col burro in basso."
+    },
+    {
+      "kind": "timeline",
+      "title": "Una ricerca premiata",
+      "highlight": "premiata",
+      "events": [
+        {
+          "year": "1995",
+          "text": "Lo studio di Matthews"
+        },
+        {
+          "year": "1996",
+          "text": "Vince l'Ig Nobel per la fisica"
+        },
+        {
+          "year": "2001",
+          "text": "La prova con mille scolari"
+        }
+      ],
+      "voice": "Lo studio ha vinto perfino un premio: l'Ig Nobel per la fisica, quello per le ricerche che prima fanno ridere e poi pensare."
+    },
+    {
+      "kind": "number",
+      "number": "3 metri",
+      "label": "l'altezza di un tavolo per farle fare il giro completo",
+      "icon": "mountain",
+      "voice": "Per farla atterrare dal lato giusto servirebbe un tavolo alto circa tre metri. Poco pratico."
+    },
+    {
+      "kind": "text",
+      "title": "Il trucco per salvarla",
+      "highlight": "salvarla",
+      "icon": "check",
+      "body": "Se la spingi via veloce, gira meno e arriva dritta.",
+      "voice": "Il trucco? Se la fetta parte veloce, ha meno tempo per girare. Ma meglio non lanciare la colazione."
+    },
+    {
+      "kind": "end",
+      "title": "Lo sapevi?",
+      "highlight": "sapevi?",
+      "body": "Mandalo a chi fa colazione sempre di corsa",
+      "voice": "Mandalo a chi fa colazione sempre di corsa. E seguici per una curiosità ogni mattina."
+    }
+  ]
+}

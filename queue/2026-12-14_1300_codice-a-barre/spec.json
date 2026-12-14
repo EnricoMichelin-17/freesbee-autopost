@@ -1,0 +1,124 @@
+{
+  "id": "2026-12-14_1300_codice-a-barre",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-14T13:00:00+01:00",
+  "caption": "Ogni giorno lo passi in cassa decine di volte, ma sai cosa c'è scritto nel codice a barre? 🛒\nSotto le barre ci sono 13 cifre: le prime dicono in quale ente GS1 è registrata l'azienda, poi vengono il produttore, il prodotto e una cifra di controllo.\nLo scanner illumina le barre: il nero assorbe la luce, il bianco la riflette. Così legge una fila di 1 e 0 (95 colonne sottili, 7 per ogni cifra) e capisce il numero in un attimo.\nAttenzione: un codice che inizia con 800–839 vuol dire che l'azienda è iscritta a GS1 Italy, non che il prodotto è fatto in Italia. Per l'origine conta l'etichetta.\nFonte: GS1 Italy, Focus, Geopop, Wikipedia (International Article Number).\n\n#freesbee #spiegatofacile #codiceabarre #supermercato #tecnologia #curiosità #madeinitaly",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cosa c'è scritto nel codice a barre",
+      "highlight": "codice a barre",
+      "icon": "cart",
+      "subtitle": "E perché 80 non vuol dire Made in Italy"
+    },
+    {
+      "kind": "text",
+      "title": "Un numero per le macchine",
+      "highlight": "macchine",
+      "icon": "search",
+      "body": "Le barre sono 13 cifre scritte in modo che la cassa le legga in un attimo, senza digitarle."
+    },
+    {
+      "kind": "steps",
+      "title": "Le 13 cifre, in ordine",
+      "highlight": "13 cifre",
+      "steps": [
+        {
+          "icon": "globe",
+          "text": "Prefisso: l'ente GS1 dove l'azienda è iscritta"
+        },
+        {
+          "icon": "bank",
+          "text": "Il codice dell'azienda"
+        },
+        {
+          "icon": "gift",
+          "text": "Il codice del prodotto"
+        },
+        {
+          "icon": "check",
+          "text": "L'ultima: la cifra di controllo"
+        }
+      ]
+    },
+    {
+      "kind": "figure",
+      "title": "Come lo legge la cassa",
+      "highlight": "legge",
+      "caption": "La luce scorre: il nero non la riflette, il bianco sì",
+      "viewBox": "0 0 1000 800",
+      "still": 900,
+      "svg": "<style>@keyframes sw{0%{transform:translateX(0)}50%{transform:translateX(700px)}100%{transform:translateX(0)}}.las{animation:sw 3s ease-in-out infinite}@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}.led{animation:bl .6s infinite}</style><ellipse cx=\"500\" cy=\"618\" rx=\"400\" ry=\"14\" fill=\"{M}\" opacity=\".5\"/><rect x=\"110\" y=\"196\" width=\"780\" height=\"410\" rx=\"24\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"130\" y=\"214\" width=\"740\" height=\"374\" rx=\"16\" fill=\"{B}\"/><rect x=\"167.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><rect x=\"181.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><rect x=\"209.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"216.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"230.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"244.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"265.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"272.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"279.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"300.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"307.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"328.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"349.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"356.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"370.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"377.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"391.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"426.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"440.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"468.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"475.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"489.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><rect x=\"503.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><rect x=\"517.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"538.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"545.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"552.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"566.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"580.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"615.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"643.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"664.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"685.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"713.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"720.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"727.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"741.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"762.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"790.5\" y=\"250\" width=\"7\" height=\"240\" fill=\"{I}\"/><rect x=\"811.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><rect x=\"825.5\" y=\"250\" width=\"7\" height=\"268\" fill=\"{I}\"/><text x=\"138\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{A}\" text-anchor=\"middle\">8</text><text x=\"213\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{A}\" text-anchor=\"middle\">0</text><text x=\"262\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{A}\" text-anchor=\"middle\">0</text><text x=\"311\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">1</text><text x=\"360\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">2</text><text x=\"409\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">3</text><text x=\"458\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">4</text><text x=\"542\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">5</text><text x=\"591\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">6</text><text x=\"640\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">7</text><text x=\"689\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">8</text><text x=\"738\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">9</text><text x=\"787\" y=\"560\" font-family=\"W\" font-weight=\"900\" font-size=\"44\" fill=\"{I}\" text-anchor=\"middle\">7</text><path d=\"M330 10h340q30 0 30 30v50q0 30 -30 30h-110l-24 46h-92l-24-46h-90q-30 0 -30-30v-50q0-30 30-30z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><rect x=\"360\" y=\"38\" width=\"200\" height=\"34\" rx=\"8\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><circle class=\"led\" cx=\"630\" cy=\"55\" r=\"14\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\"/><circle cx=\"350\" cy=\"100\" r=\"5\" fill=\"{I}\"/><circle cx=\"650\" cy=\"100\" r=\"5\" fill=\"{I}\"/><path d=\"M500 166L150 380H850Z\" fill=\"{A}\" opacity=\".12\"/><path d=\"M150 380H850\" stroke=\"{A}\" stroke-width=\"5\" opacity=\".5\"/><line x1=\"500\" y1=\"166\" x2=\"150\" y2=\"380\" stroke=\"{A}\" stroke-width=\"5\"><animate attributeName=\"x2\" values=\"150;850;150\" dur=\"3s\" calcMode=\"spline\" keyTimes=\"0;0.5;1\" keySplines=\".45 0 .55 1;.45 0 .55 1\" repeatCount=\"indefinite\"/></line><circle cx=\"150\" cy=\"380\" r=\"16\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\"><animate attributeName=\"cx\" values=\"150;850;150\" dur=\"3s\" calcMode=\"spline\" keyTimes=\"0;0.5;1\" keySplines=\".45 0 .55 1;.45 0 .55 1\" repeatCount=\"indefinite\"/></circle><rect x=\"130\" y=\"630\" width=\"740\" height=\"90\" rx=\"14\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M150.0 650 L157.4 650 L157.4 700 L164.7 700 L164.7 650 L172.1 650 L172.1 700 L179.5 700 L179.5 700 L186.8 700 L186.8 700 L194.2 700 L194.2 650 L201.6 650 L201.6 650 L208.9 650 L208.9 700 L216.3 700 L216.3 650 L223.7 650 L223.7 700 L231.1 700 L231.1 650 L238.4 650 L238.4 700 L245.8 700 L245.8 700 L253.2 700 L253.2 650 L260.5 650 L260.5 650 L267.9 650 L267.9 650 L275.3 650 L275.3 700 L282.6 700 L282.6 700 L290.0 700 L290.0 650 L297.4 650 L297.4 650 L304.7 650 L304.7 700 L312.1 700 L312.1 700 L319.5 700 L319.5 650 L326.8 650 L326.8 700 L334.2 700 L334.2 700 L341.6 700 L341.6 650 L348.9 650 L348.9 650 L356.3 650 L356.3 700 L363.7 700 L363.7 650 L371.1 650 L371.1 650 L378.4 650 L378.4 700 L385.8 700 L385.8 650 L393.2 650 L393.2 700 L400.5 700 L400.5 700 L407.9 700 L407.9 700 L415.3 700 L415.3 700 L422.6 700 L422.6 650 L430.0 650 L430.0 700 L437.4 700 L437.4 650 L444.7 650 L444.7 700 L452.1 700 L452.1 700 L459.5 700 L459.5 700 L466.8 700 L466.8 650 L474.2 650 L474.2 650 L481.6 650 L481.6 700 L488.9 700 L488.9 650 L496.3 650 L496.3 700 L503.7 700 L503.7 650 L511.1 650 L511.1 700 L518.4 700 L518.4 650 L525.8 650 L525.8 700 L533.2 700 L533.2 700 L540.5 700 L540.5 650 L547.9 650 L547.9 650 L555.3 650 L555.3 650 L562.6 650 L562.6 700 L570.0 700 L570.0 650 L577.4 650 L577.4 700 L584.7 700 L584.7 650 L592.1 650 L592.1 700 L599.5 700 L599.5 700 L606.8 700 L606.8 700 L614.2 700 L614.2 700 L621.6 700 L621.6 650 L628.9 650 L628.9 700 L636.3 700 L636.3 700 L643.7 700 L643.7 700 L651.1 700 L651.1 650 L658.4 650 L658.4 700 L665.8 700 L665.8 700 L673.2 700 L673.2 650 L680.5 650 L680.5 700 L687.9 700 L687.9 700 L695.3 700 L695.3 650 L702.6 650 L702.6 700 L710.0 700 L710.0 700 L717.4 700 L717.4 700 L724.7 700 L724.7 650 L732.1 650 L732.1 650 L739.5 650 L739.5 650 L746.8 650 L746.8 700 L754.2 700 L754.2 650 L761.6 650 L761.6 700 L768.9 700 L768.9 700 L776.3 700 L776.3 650 L783.7 650 L783.7 700 L791.1 700 L791.1 700 L798.4 700 L798.4 700 L805.8 700 L805.8 650 L813.2 650 L813.2 700 L820.5 700 L820.5 700 L827.9 700 L827.9 650 L835.3 650 L835.3 700 L842.6 700 L842.6 650 L850.0 650\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\"/><text x=\"150\" y=\"760\" font-family=\"W\" font-weight=\"900\" font-size=\"28\" fill=\"{I}\">NERO = 1</text><text x=\"850\" y=\"760\" font-family=\"W\" font-weight=\"900\" font-size=\"28\" fill=\"{I}\" text-anchor=\"end\">BIANCO = 0</text>"
+    },
+    {
+      "kind": "list",
+      "title": "Luce, 1 e 0",
+      "highlight": "1 e 0",
+      "icon": "eye",
+      "items": [
+        "Barra nera: assorbe la luce → 1",
+        "Spazio bianco: la riflette → 0",
+        "95 colonne sottili, 7 per ogni cifra",
+        "Barre lunghe ai lati e al centro: inizio, metà, fine"
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "L'ultima cifra fa la guardia",
+      "highlight": "guardia",
+      "icon": "check",
+      "body": "È calcolata dalle altre 12 (una sì e una no moltiplicata per 3). Se la lettura non torna con il conto, la cassa la scarta e rilegge."
+    },
+    {
+      "kind": "compare",
+      "title": "80 non vuol dire Italia",
+      "highlight": "Italia",
+      "left": {
+        "label": "Fatto in Italia",
+        "value": "Cosa pensi",
+        "icon": "italy"
+      },
+      "right": {
+        "label": "Azienda iscritta in Italia",
+        "value": "Cosa vuol dire",
+        "icon": "doc"
+      }
+    },
+    {
+      "kind": "number",
+      "number": "30,2 miliardi",
+      "label": "le volte in un anno che un prodotto passa in cassa in Italia",
+      "icon": "cart"
+    },
+    {
+      "kind": "timeline",
+      "title": "Da un'idea al supermercato",
+      "highlight": "supermercato",
+      "events": [
+        {
+          "year": "1949",
+          "text": "Woodland e Silver inventano il codice"
+        },
+        {
+          "year": "1952",
+          "text": "Arriva il brevetto"
+        },
+        {
+          "year": "1974",
+          "text": "Primo acquisto: un pacchetto di gomme in Ohio"
+        },
+        {
+          "year": "1978",
+          "text": "Nasce l'ente italiano (oggi GS1 Italy)"
+        }
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Spiegato facile",
+      "highlight": "facile",
+      "body": "Mandalo a chi guarda sempre il «made in» sul codice"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "2026-12-15_1900_garanzia-legale-due-anni",
+  "rubrica": "Soldi in tasca",
+  "type": "reel",
+  "publish_after": "2026-12-15T19:00:00+01:00",
+  "caption": "«Si è rotto? Chiami il produttore.» No: per 2 anni risponde il negozio 🧾\nTutto ciò che compri nuovo da un venditore professionale, in negozio o online, ha la garanzia legale di conformità: 2 anni dalla consegna, per legge (Codice del Consumo).\nRisponde il venditore, non il produttore. Se il difetto compare entro il primo anno si presume che ci fosse già alla consegna: non devi dimostrarlo tu. Nel secondo anno la garanzia c'è ancora, ma la prova tocca a te.\nHai diritto a riparazione o sostituzione gratis; se non sono possibili, a uno sconto sul prezzo o al rimborso. Per l'usato si può ridurre, ma non sotto 1 anno. La garanzia commerciale del produttore è un extra e non sostituisce quella legale.\nVale per i difetti di conformità, non per i danni causati da un uso sbagliato. Conserva lo scontrino (meglio fotografarlo).\nFonte: Ministero delle Imprese e del Made in Italy (MIMIT), Your Europe (UE).\n\nMandalo a chi si è sentito dire «chiami l'assistenza» 👇\n#freesbee #soldiintasca #garanzia #consumatori #diritti #risparmio #regalidinatale",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Si è rotto? Tocca al negozio",
+      "highlight": "negozio",
+      "icon": "cart",
+      "subtitle": "Soldi in tasca #3 · La garanzia di 2 anni",
+      "voice": "Il regalo si rompe dopo qualche mese, e il negozio ti dice: chiami il produttore. Sbagliato. Tocca a lui."
+    },
+    {
+      "kind": "text",
+      "title": "Si chiama garanzia legale",
+      "highlight": "legale",
+      "icon": "doc",
+      "body": "È nel Codice del Consumo. Ce l'hai per legge, anche se nessuno te la nomina.",
+      "voice": "Si chiama garanzia legale di conformità. È scritta nel Codice del Consumo, e ce l'hai per legge."
+    },
+    {
+      "kind": "number",
+      "number": "2 anni",
+      "label": "dalla consegna, per ogni prodotto nuovo",
+      "icon": "calendar",
+      "voice": "Dura due anni dal giorno in cui ricevi il prodotto. Che tu l'abbia comprato in negozio o online."
+    },
+    {
+      "kind": "compare",
+      "title": "Chi deve risponderti",
+      "highlight": "risponderti",
+      "left": {
+        "label": "Produttore",
+        "value": "Non tocca a lui",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "Venditore",
+        "value": "Risponde lui",
+        "icon": "check"
+      },
+      "voice": "E risponde il venditore: il negozio o il sito dove hai comprato. Non può rimbalzarti dal produttore."
+    },
+    {
+      "kind": "figure",
+      "title": "Il difetto c'era già",
+      "highlight": "già",
+      "caption": "Primo anno: tocca al negozio provare il contrario",
+      "viewBox": "0 0 1000 1000",
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><path d=\"M504.5 475.0 L505.8 415.1 A275 275 0 0 1 565.6 422.9 L551.3 481.2 A215 215 0 0 0 504.5 475.0Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.000;0.025;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M560.0 483.5 L576.7 425.9 A275 275 0 0 1 632.5 449.0 L603.6 501.6 A215 215 0 0 0 560.0 483.5Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.042;0.067;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M611.4 506.1 L642.5 454.8 A275 275 0 0 1 690.3 491.5 L648.8 534.8 A215 215 0 0 0 611.4 506.1Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.083;0.108;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M655.2 541.2 L698.5 499.7 A275 275 0 0 1 735.2 547.5 L683.9 578.6 A215 215 0 0 0 655.2 541.2Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.125;0.150;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M688.4 586.4 L741.0 557.5 A275 275 0 0 1 764.1 613.3 L706.5 630.0 A215 215 0 0 0 688.4 586.4Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.167;0.192;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M708.8 638.7 L767.1 624.4 A275 275 0 0 1 774.9 684.2 L715.0 685.5 A215 215 0 0 0 708.8 638.7Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.208;0.233;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M715.0 694.5 L774.9 695.8 A275 275 0 0 1 767.1 755.6 L708.8 741.3 A215 215 0 0 0 715.0 694.5Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.250;0.275;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M706.5 750.0 L764.1 766.7 A275 275 0 0 1 741.0 822.5 L688.4 793.6 A215 215 0 0 0 706.5 750.0Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.292;0.317;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M683.9 801.4 L735.2 832.5 A275 275 0 0 1 698.5 880.3 L655.2 838.8 A215 215 0 0 0 683.9 801.4Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.333;0.358;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M648.8 845.2 L690.3 888.5 A275 275 0 0 1 642.5 925.2 L611.4 873.9 A215 215 0 0 0 648.8 845.2Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.375;0.400;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M603.6 878.4 L632.5 931.0 A275 275 0 0 1 576.7 954.1 L560.0 896.5 A215 215 0 0 0 603.6 878.4Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.417;0.442;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M551.3 898.8 L565.6 957.1 A275 275 0 0 1 505.8 964.9 L504.5 905.0 A215 215 0 0 0 551.3 898.8Z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.458;0.483;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M495.5 905.0 L494.2 964.9 A275 275 0 0 1 434.4 957.1 L448.7 898.8 A215 215 0 0 0 495.5 905.0Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.500;0.525;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M440.0 896.5 L423.3 954.1 A275 275 0 0 1 367.5 931.0 L396.4 878.4 A215 215 0 0 0 440.0 896.5Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.542;0.567;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M388.6 873.9 L357.5 925.2 A275 275 0 0 1 309.7 888.5 L351.2 845.2 A215 215 0 0 0 388.6 873.9Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.583;0.608;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M344.8 838.8 L301.5 880.3 A275 275 0 0 1 264.8 832.5 L316.1 801.4 A215 215 0 0 0 344.8 838.8Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.625;0.650;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M311.6 793.6 L259.0 822.5 A275 275 0 0 1 235.9 766.7 L293.5 750.0 A215 215 0 0 0 311.6 793.6Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.667;0.692;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M291.2 741.3 L232.9 755.6 A275 275 0 0 1 225.1 695.8 L285.0 694.5 A215 215 0 0 0 291.2 741.3Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.708;0.733;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M285.0 685.5 L225.1 684.2 A275 275 0 0 1 232.9 624.4 L291.2 638.7 A215 215 0 0 0 285.0 685.5Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.750;0.775;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M293.5 630.0 L235.9 613.3 A275 275 0 0 1 259.0 557.5 L311.6 586.4 A215 215 0 0 0 293.5 630.0Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.792;0.817;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M316.1 578.6 L264.8 547.5 A275 275 0 0 1 301.5 499.7 L344.8 541.2 A215 215 0 0 0 316.1 578.6Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.833;0.858;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M351.2 534.8 L309.7 491.5 A275 275 0 0 1 357.5 454.8 L388.6 506.1 A215 215 0 0 0 351.2 534.8Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.875;0.900;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M396.4 501.6 L367.5 449.0 A275 275 0 0 1 423.3 425.9 L440.0 483.5 A215 215 0 0 0 396.4 501.6Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.917;0.942;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><path d=\"M448.7 481.2 L434.4 422.9 A275 275 0 0 1 494.2 415.1 L495.5 475.0 A215 215 0 0 0 448.7 481.2Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".35\"><animate attributeName=\"opacity\" values=\".35;.35;1;1\" keyTimes=\"0;0.958;0.983;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><text x=\"855\" y=\"470\" text-anchor=\"middle\" font-family=\"Archivo, sans-serif\" font-weight=\"900\" font-size=\"34\" fill=\"{I}\">1° ANNO</text><text x=\"145\" y=\"470\" text-anchor=\"middle\" font-family=\"Archivo, sans-serif\" font-weight=\"900\" font-size=\"34\" fill=\"{I}\">2° ANNO</text><g><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 500 690;360 500 690\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M500 387 l-18 -30 h36 z\" fill=\"{I}\"/></g><ellipse cx=\"500\" cy=\"812\" rx=\"150\" ry=\"14\" fill=\"{M}\" opacity=\".6\"/><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 0;0 -70;0 -70;0 0\" keyTimes=\"0;0.3;0.38;0.8;1\" dur=\"3s\" repeatCount=\"indefinite\"/><path d=\"M430 690 V640 q0 -26 25 -26 q25 0 25 26 V690 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/></g><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 0;0 -70;0 -70;0 0\" keyTimes=\"0;0.3;0.38;0.8;1\" dur=\"3s\" repeatCount=\"indefinite\"/><path d=\"M520 690 V640 q0 -26 25 -26 q25 0 25 26 V690 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/></g><rect x=\"370\" y=\"660\" width=\"260\" height=\"145\" rx=\"40\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"420\" y=\"652\" width=\"70\" height=\"16\" rx=\"6\" fill=\"{I}\"/><rect x=\"510\" y=\"652\" width=\"70\" height=\"16\" rx=\"6\" fill=\"{I}\"/><path d=\"M400 700 H600\" stroke=\"{B}\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"630\" y=\"700\" width=\"26\" height=\"60\" rx=\"8\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"430\" cy=\"770\" r=\"10\" fill=\"{I}\"/><circle cx=\"570\" cy=\"770\" r=\"10\" fill=\"{I}\"/><path d=\"M640 600 l-30 46 h22 l-12 40 l40 -54 h-22 z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;1;0;0\" keyTimes=\"0;0.36;0.4;0.44;0.48;0.52;1\" dur=\"3s\" repeatCount=\"indefinite\"/></path><circle cx=\"450\" cy=\"600\" r=\"14\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\"0\"><animate attributeName=\"cy\" values=\"610;610;530\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"r\" values=\"8;8;24\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0\" keyTimes=\"0;0.4;0.6;1\" dur=\"3s\" begin=\"0.0s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" cy=\"600\" r=\"14\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\"0\"><animate attributeName=\"cy\" values=\"610;610;530\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.15s\" repeatCount=\"indefinite\"/><animate attributeName=\"r\" values=\"8;8;24\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.15s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0\" keyTimes=\"0;0.4;0.6;1\" dur=\"3s\" begin=\"0.15s\" repeatCount=\"indefinite\"/></circle><circle cx=\"550\" cy=\"600\" r=\"14\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\" opacity=\"0\"><animate attributeName=\"cy\" values=\"610;610;530\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.3s\" repeatCount=\"indefinite\"/><animate attributeName=\"r\" values=\"8;8;24\" keyTimes=\"0;0.4;1\" dur=\"3s\" begin=\"0.3s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0\" keyTimes=\"0;0.4;0.6;1\" dur=\"3s\" begin=\"0.3s\" repeatCount=\"indefinite\"/></circle>",
+      "voice": "Se il guasto spunta entro il primo anno, la legge presume che il difetto ci fosse già alla consegna. Non devi dimostrare niente tu."
+    },
+    {
+      "kind": "text",
+      "title": "E nel secondo anno?",
+      "highlight": "secondo",
+      "icon": "question",
+      "body": "La garanzia c'è ancora, ma il difetto lo devi provare tu.",
+      "voice": "Nel secondo anno la garanzia vale ancora, ma cambia una cosa: tocca a te dimostrare che il difetto c'era dall'inizio."
+    },
+    {
+      "kind": "steps",
+      "title": "Cosa puoi chiedere",
+      "highlight": "chiedere",
+      "steps": [
+        {
+          "icon": "check",
+          "text": "Riparazione gratis"
+        },
+        {
+          "icon": "gift",
+          "text": "Oppure sostituzione"
+        },
+        {
+          "icon": "coin",
+          "text": "Se non si può: sconto o rimborso"
+        }
+      ],
+      "voice": "Prima chiedi riparazione o sostituzione, senza pagare niente. Se nessuna delle due è possibile, uno sconto o i soldi indietro."
+    },
+    {
+      "kind": "figure",
+      "title": "Tieni la prova d'acquisto",
+      "highlight": "prova",
+      "caption": "La carta dello scontrino sbiadisce: fotografalo",
+      "viewBox": "0 0 1000 1000",
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"500\" cy=\"965\" rx=\"420\" ry=\"18\" fill=\"{M}\" opacity=\".5\"/><clipPath id=\"rcC2\"><rect x=\"0\" y=\"470\" width=\"1000\" height=\"530\"/></clipPath><g clip-path=\"url(#rcC2)\"><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -420;0 0;0 0;0 -420\" keyTimes=\"0;0.25;0.95;1\" dur=\"4s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1\"/><path d=\"M230 470 H470 V920 L460 935 L450 920 L440 935 L430 920 L420 935 L410 920 L400 935 L390 920 L380 935 L370 920 L360 935 L350 920 L340 935 L330 920 L320 935 L310 920 L300 935 L290 920 L280 935 L270 920 L260 935 L250 920 L240 935 L230 920 Z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g><animate attributeName=\"opacity\" values=\"1;1;0.12;0.12\" keyTimes=\"0;0.55;0.9;1\" dur=\"4s\" repeatCount=\"indefinite\"/><rect x=\"290\" y=\"500\" width=\"120\" height=\"18\" rx=\"4\" fill=\"{I}\"/><rect x=\"260\" y=\"545\" width=\"130\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"545\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"260\" y=\"587\" width=\"90\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"587\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"260\" y=\"629\" width=\"110\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"629\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"260\" y=\"671\" width=\"70\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"671\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"260\" y=\"713\" width=\"120\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"713\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"260\" y=\"755\" width=\"80\" height=\"12\" rx=\"4\" fill=\"{M}\"/><rect x=\"410\" y=\"755\" width=\"30\" height=\"12\" rx=\"4\" fill=\"{M}\"/><path d=\"M260 805 H440\" stroke=\"{I}\" stroke-width=\"4\" stroke-dasharray=\"10 8\"/><rect x=\"260\" y=\"825\" width=\"180\" height=\"30\" rx=\"6\" fill=\"{A}\"/><rect x=\"290\" y=\"872\" width=\"120\" height=\"12\" rx=\"4\" fill=\"{M}\"/></g></g></g><rect x=\"160\" y=\"320\" width=\"380\" height=\"160\" rx=\"26\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"200\" y=\"350\" width=\"170\" height=\"70\" rx=\"10\" fill=\"{I}\"/><rect x=\"215\" y=\"365\" width=\"100\" height=\"18\" rx=\"4\" fill=\"{B}\"/><rect x=\"395\" y=\"350\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"395\" y=\"390\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"439\" y=\"350\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"439\" y=\"390\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"483\" y=\"350\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"483\" y=\"390\" width=\"32\" height=\"28\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"210\" y=\"458\" width=\"280\" height=\"14\" rx=\"7\" fill=\"{I}\"/><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -16;0 0\" dur=\"2s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0.45 0 0.55 1;0.45 0 0.55 1\"/><rect x=\"620\" y=\"500\" width=\"250\" height=\"440\" rx=\"36\" fill=\"{I}\"/><rect x=\"640\" y=\"545\" width=\"210\" height=\"350\" rx=\"14\" fill=\"{B}\"/><rect x=\"715\" y=\"515\" width=\"60\" height=\"12\" rx=\"6\" fill=\"{M}\"/><circle cx=\"745\" cy=\"915\" r=\"12\" fill=\"{M}\"/><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;0.4;0.45;0.95;1\" dur=\"4s\" repeatCount=\"indefinite\"/><rect x=\"690\" y=\"570\" width=\"110\" height=\"290\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"705\" y=\"600\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"630\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"660\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"690\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"720\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"750\" width=\"80\" height=\"9\" rx=\"3\" fill=\"{M}\"/><rect x=\"705\" y=\"790\" width=\"80\" height=\"20\" rx=\"4\" fill=\"{I}\"/><path d=\"M820 600 l12 12 l22 -26\" fill=\"none\" stroke=\"{I}\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"745\" cy=\"720\" r=\"150\" fill=\"{B}\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;0.95;0;0\" keyTimes=\"0;0.36;0.4;0.47;1\" dur=\"4s\" repeatCount=\"indefinite\"/></circle><path d=\"M745 470 v-40\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;0.36;0.4;0.5;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M640 480 l-24 -30\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;0.36;0.4;0.5;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path><path d=\"M850 480 l24 -30\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;0.36;0.4;0.5;1\" dur=\"4s\" repeatCount=\"indefinite\"/></path></g>",
+      "voice": "Ti serve la prova di quando hai comprato, cioè lo scontrino. Fagli una foto: la carta termica col tempo sbiadisce."
+    },
+    {
+      "kind": "number",
+      "number": "1 anno",
+      "label": "minimo per l'usato comprato da un negozio",
+      "icon": "car",
+      "voice": "Anche l'usato comprato da un venditore professionale ha la garanzia. Si può accorciare, ma mai sotto un anno."
+    },
+    {
+      "kind": "compare",
+      "title": "Due garanzie diverse",
+      "highlight": "diverse",
+      "left": {
+        "label": "Legale",
+        "value": "Per legge",
+        "icon": "doc"
+      },
+      "right": {
+        "label": "Commerciale",
+        "value": "Un extra",
+        "icon": "gift"
+      },
+      "voice": "Poi c'è la garanzia commerciale, quella del produttore o quella che ti propongono in cassa. È un extra: non sostituisce mai quella legale."
+    },
+    {
+      "kind": "list",
+      "title": "Ricapitolando",
+      "highlight": "Ricapitolando",
+      "icon": "check",
+      "items": [
+        "2 anni dalla consegna",
+        "Risponde il venditore",
+        "Primo anno: niente prove",
+        "Conserva lo scontrino"
+      ],
+      "voice": "Ricapitolando: due anni, risponde chi te l'ha venduto, e nel primo anno non devi provare niente. Salva questo video."
+    },
+    {
+      "kind": "end",
+      "title": "Soldi in tasca",
+      "highlight": "in tasca",
+      "body": "Mandalo a chi deve far valere la garanzia",
+      "voice": "Mandalo a chi si è sentito dire: chiami il produttore. E seguici: ogni martedì un consiglio per i tuoi soldi."
+    }
+  ]
+}

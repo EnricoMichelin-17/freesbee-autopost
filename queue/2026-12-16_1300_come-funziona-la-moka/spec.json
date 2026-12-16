@@ -1,0 +1,121 @@
+{
+  "id": "2026-12-16_1300_come-funziona-la-moka",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-16T13:00:00+01:00",
+  "caption": "Ogni mattina accendi sotto una piccola caldaia a pressione. Si chiama moka ☕\nNella parte bassa c'è l'acqua, in mezzo l'imbuto con il filtro pieno di caffè, sopra il raccoglitore. Quando l'acqua si scalda, aria e vapore chiusi nella caldaia fanno salire la pressione: spingono l'acqua giù, dentro l'imbuto, su attraverso il caffè e fuori dal camino in alto.\nLa pressione arriva a circa 1,5 bar, contro i 9 bar di una macchina da espresso: per questo la moka fa un caffè diverso, non un vero espresso.\nLa sporgenza sulla caldaia è la valvola di sicurezza: se la pressione sale troppo, sfiata. Mai riempire l'acqua oltre la valvola.\nLa Moka Express è di Alfonso Bialetti (1933); l'omino coi baffi arriva nel 1952. Ne sono state vendute oltre 300 milioni.\nFonte: MoMA, Wikipedia (Moka pot), How It Works.\n\nMandalo a chi non può vivere senza moka 👇\n#freesbee #spiegatofacile #moka #caffè #comefunziona #scienza #italia",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Nella moka c'è una caldaia",
+      "highlight": "caldaia",
+      "icon": "fire",
+      "subtitle": "Spiegato facile · Come funziona la moka"
+    },
+    {
+      "kind": "text",
+      "title": "Tre pezzi, un trucco",
+      "highlight": "trucco",
+      "icon": "drop",
+      "body": "Sotto l'acqua, in mezzo l'imbuto con il caffè, sopra il raccoglitore. Il trucco è la pressione."
+    },
+    {
+      "kind": "figure",
+      "title": "Il vapore spinge l'acqua",
+      "highlight": "spinge",
+      "caption": "La pressione spinge l'acqua su per l'imbuto e attraverso il caffè",
+      "viewBox": "0 0 1000 800",
+      "still": 2500,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"500\" cy=\"780\" rx=\"330\" ry=\"16\" fill=\"{M}\" opacity=\".5\"/><rect x=\"300\" y=\"735\" width=\"400\" height=\"34\" rx=\"10\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M340 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.70s\" repeatCount=\"indefinite\"/></path><path d=\"M400 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.55s\" repeatCount=\"indefinite\"/></path><path d=\"M460 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.75s\" repeatCount=\"indefinite\"/></path><path d=\"M520 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.60s\" repeatCount=\"indefinite\"/></path><path d=\"M580 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.80s\" repeatCount=\"indefinite\"/></path><path d=\"M640 735 q14 -40 0 -62 q30 26 22 62z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 -6;0 0\" dur=\"0.65s\" repeatCount=\"indefinite\"/></path><path d=\"M290 700 h420 M330 700 v30 M670 700 v30\" stroke=\"{I}\" stroke-width=\"10\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M330 690 L370 470 H630 L670 690 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M352 678 L388 484 H612 L648 678 Z\" fill=\"{B}\"/><clipPath id=\"boil\"><path d=\"M352 678 L388 484 H612 L648 678 Z\"/></clipPath><g clip-path=\"url(#boil)\"><rect x=\"340\" y=\"560\" width=\"320\" height=\"140\" fill=\"{I}\"><animate attributeName=\"y\" values=\"560;640;560\" keyTimes=\"0;0.85;1\" dur=\"6s\" repeatCount=\"indefinite\"/></rect><path d=\"M340 560 L346 562.9 L352 564.8 L358 564.8 L364 562.9 L370 560 L376 557.1 L382 555.2 L388 555.2 L394 557.1 L400 560 L406 562.9 L412 564.8 L418 564.8 L424 562.9 L430 560 L436 557.1 L442 555.2 L448 555.2 L454 557.1 L460 560 L466 562.9 L472 564.8 L478 564.8 L484 562.9 L490 560 L496 557.1 L502 555.2 L508 555.2 L514 557.1 L520 560 L526 562.9 L532 564.8 L538 564.8 L544 562.9 L550 560 L556 557.1 L562 555.2 L568 555.2 L574 557.1 L580 560 L586 562.9 L592 564.8 L598 564.8 L604 562.9 L610 560 L616 557.1 L622 555.2 L628 555.2 L634 557.1 L640 560 L646 562.9 L652 564.8 L658 564.8\" fill=\"none\" stroke=\"{A}\" stroke-width=\"6\"><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 80;0 0\" keyTimes=\"0;0.85;1\" dur=\"6s\" repeatCount=\"indefinite\"/></path><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 80;0 0\" keyTimes=\"0;0.85;1\" dur=\"6s\" repeatCount=\"indefinite\"/><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -6;0 6;0 -6\" dur=\"0.8s\" repeatCount=\"indefinite\"/><path d=\"M410 498 v34 M394 520 l16 18 l16 -18\" fill=\"none\" stroke=\"{A}\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 80;0 0\" keyTimes=\"0;0.85;1\" dur=\"6s\" repeatCount=\"indefinite\"/><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -6;0 6;0 -6\" dur=\"0.8s\" repeatCount=\"indefinite\"/><path d=\"M590 498 v34 M574 520 l16 18 l16 -18\" fill=\"none\" stroke=\"{A}\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g><circle cx=\"400\" cy=\"670\" r=\"7\" fill=\"{I}\" stroke=\"{A}\" stroke-width=\"3\"><animate attributeName=\"cy\" values=\"672;630\" dur=\"1.1s\" repeatCount=\"indefinite\"/></circle><circle cx=\"450\" cy=\"670\" r=\"7\" fill=\"{I}\" stroke=\"{A}\" stroke-width=\"3\"><animate attributeName=\"cy\" values=\"672;630\" dur=\"1.3s\" repeatCount=\"indefinite\"/></circle><circle cx=\"560\" cy=\"670\" r=\"7\" fill=\"{I}\" stroke=\"{A}\" stroke-width=\"3\"><animate attributeName=\"cy\" values=\"672;630\" dur=\"1.5s\" repeatCount=\"indefinite\"/></circle><circle cx=\"610\" cy=\"670\" r=\"7\" fill=\"{I}\" stroke=\"{A}\" stroke-width=\"3\"><animate attributeName=\"cy\" values=\"672;630\" dur=\"1.7s\" repeatCount=\"indefinite\"/></circle></g><rect x=\"630\" y=\"520\" width=\"30\" height=\"34\" rx=\"5\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/><circle cx=\"672\" cy=\"537\" r=\"12\" fill=\"{I}\"/><text x=\"700\" y=\"548\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"30\" fill=\"{I}\">VALVOLA</text><text x=\"300\" y=\"652\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{I}\" text-anchor=\"end\">ACQUA</text><path d=\"M310 642 h70\" stroke=\"{I}\" stroke-width=\"5\"/><text x=\"320\" y=\"530\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{A}\" text-anchor=\"end\">VAPORE</text><path d=\"M330 520 h60\" stroke=\"{A}\" stroke-width=\"6\"/><rect x=\"484\" y=\"470\" width=\"32\" height=\"200\" fill=\"{I}\" stroke=\"{A}\" stroke-width=\"7\"/><circle cx=\"500\" r=\"6\" fill=\"{A}\"><animate attributeName=\"cy\" values=\"660;480\" dur=\"1s\" begin=\"0.0s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" r=\"6\" fill=\"{A}\"><animate attributeName=\"cy\" values=\"660;480\" dur=\"1s\" begin=\"0.25s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" r=\"6\" fill=\"{A}\"><animate attributeName=\"cy\" values=\"660;480\" dur=\"1s\" begin=\"0.5s\" repeatCount=\"indefinite\"/></circle><circle cx=\"500\" r=\"6\" fill=\"{A}\"><animate attributeName=\"cy\" values=\"660;480\" dur=\"1s\" begin=\"0.75s\" repeatCount=\"indefinite\"/></circle><path d=\"M395 440 H605 L590 480 H410 Z\" fill=\"{I}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><circle cx=\"415\" cy=\"450\" r=\"4\" fill=\"{M}\"/><circle cx=\"452\" cy=\"463\" r=\"4\" fill=\"{M}\"/><circle cx=\"489\" cy=\"452\" r=\"4\" fill=\"{M}\"/><circle cx=\"526\" cy=\"465\" r=\"4\" fill=\"{M}\"/><circle cx=\"563\" cy=\"454\" r=\"4\" fill=\"{M}\"/><circle cx=\"425\" cy=\"467\" r=\"4\" fill=\"{M}\"/><circle cx=\"462\" cy=\"456\" r=\"4\" fill=\"{M}\"/><circle cx=\"499\" cy=\"469\" r=\"4\" fill=\"{M}\"/><circle cx=\"536\" cy=\"458\" r=\"4\" fill=\"{M}\"/><circle cx=\"573\" cy=\"471\" r=\"4\" fill=\"{M}\"/><circle cx=\"435\" cy=\"460\" r=\"4\" fill=\"{M}\"/><circle cx=\"472\" cy=\"473\" r=\"4\" fill=\"{M}\"/><circle cx=\"509\" cy=\"462\" r=\"4\" fill=\"{M}\"/><circle cx=\"546\" cy=\"451\" r=\"4\" fill=\"{M}\"/><circle cx=\"583\" cy=\"464\" r=\"4\" fill=\"{M}\"/><circle cx=\"445\" cy=\"453\" r=\"4\" fill=\"{M}\"/><circle cx=\"482\" cy=\"466\" r=\"4\" fill=\"{M}\"/><circle cx=\"519\" cy=\"455\" r=\"4\" fill=\"{M}\"/><rect x=\"362\" y=\"426\" width=\"276\" height=\"16\" rx=\"4\" fill=\"{I}\"/><path d=\"M380 428 L352 170 H648 L620 428 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M398 414 L373 186 H627 L602 414 Z\" fill=\"{B}\"/><clipPath id=\"up\"><path d=\"M398 414 L373 186 H627 L602 414 Z\"/></clipPath><g clip-path=\"url(#up)\"><rect x=\"360\" y=\"400\" width=\"280\" height=\"40\" fill=\"{M}\"><animate attributeName=\"y\" values=\"404;320;404\" keyTimes=\"0;0.85;1\" dur=\"6s\" repeatCount=\"indefinite\"/></rect></g><rect x=\"486\" y=\"270\" width=\"28\" height=\"150\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;540;570\" dur=\"1.2s\" begin=\"0.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"0.0s\" repeatCount=\"indefinite\"/></circle><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;460;430\" dur=\"1.2s\" begin=\"0.2s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"0.2s\" repeatCount=\"indefinite\"/></circle><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;540;570\" dur=\"1.2s\" begin=\"0.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"0.4s\" repeatCount=\"indefinite\"/></circle><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;460;430\" dur=\"1.2s\" begin=\"0.6s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"0.6s\" repeatCount=\"indefinite\"/></circle><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;540;570\" dur=\"1.2s\" begin=\"0.8s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"0.8s\" repeatCount=\"indefinite\"/></circle><circle r=\"9\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"3\" cx=\"500\" cy=\"268\"><animate attributeName=\"cx\" values=\"500;460;430\" dur=\"1.2s\" begin=\"1.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"cy\" values=\"268;236;330\" dur=\"1.2s\" begin=\"1.0s\" repeatCount=\"indefinite\"/></circle><text x=\"330\" y=\"372\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{I}\" text-anchor=\"end\">CAFFÈ</text><path d=\"M340 362 h70\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M345 172 Q500 110 655 172 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"10\" stroke-linejoin=\"round\"/><rect x=\"480\" y=\"112\" width=\"40\" height=\"26\" rx=\"8\" fill=\"{I}\"/><path d=\"M352 200 L300 168 L350 176 Z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M648 210 H740 Q770 210 768 250 L752 380 Q748 404 722 404 H632\" fill=\"none\" stroke=\"{I}\" stroke-width=\"30\" stroke-linejoin=\"round\"/><circle cx=\"752\" cy=\"260\" r=\"4\" fill=\"{M}\"/><circle cx=\"752\" cy=\"300\" r=\"4\" fill=\"{M}\"/><circle cx=\"752\" cy=\"340\" r=\"4\" fill=\"{M}\"/>"
+    },
+    {
+      "kind": "steps",
+      "title": "Cosa succede, in ordine",
+      "highlight": "in ordine",
+      "steps": [
+        {
+          "icon": "fire",
+          "text": "Il fuoco scalda l'acqua chiusa sotto"
+        },
+        {
+          "icon": "thermo",
+          "text": "Aria e vapore fanno salire la pressione"
+        },
+        {
+          "icon": "drop",
+          "text": "L'acqua sale nell'imbuto e passa nel caffè"
+        },
+        {
+          "icon": "check",
+          "text": "Il caffè esce dal camino in alto"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "title": "Moka o espresso?",
+      "highlight": "espresso",
+      "left": {
+        "label": "Moka",
+        "value": "1,5 bar",
+        "icon": "fire"
+      },
+      "right": {
+        "label": "Espresso",
+        "value": "9 bar",
+        "icon": "bolt"
+      }
+    },
+    {
+      "kind": "text",
+      "title": "Non è un espresso",
+      "highlight": "Non",
+      "icon": "search",
+      "body": "Con sei volte meno pressione il caffè si estrae in modo diverso: per questo la moka non fa un vero espresso."
+    },
+    {
+      "kind": "text",
+      "title": "La valvola che salva",
+      "highlight": "valvola",
+      "icon": "lock",
+      "body": "Se la pressione sale troppo, la valvola sulla caldaia sfiata. Mai riempire l'acqua oltre la valvola."
+    },
+    {
+      "kind": "timeline",
+      "title": "Una storia italiana",
+      "highlight": "italiana",
+      "events": [
+        {
+          "year": "1933",
+          "text": "Alfonso Bialetti lancia la Moka Express"
+        },
+        {
+          "year": "1952",
+          "text": "Arriva l'omino coi baffi"
+        },
+        {
+          "year": "Oggi",
+          "text": "Oltre 300 milioni vendute nel mondo"
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "title": "Per farla bene",
+      "highlight": "bene",
+      "icon": "check",
+      "items": [
+        "Acqua sotto la valvola",
+        "Caffè nel filtro, senza pressarlo",
+        "Fuoco basso",
+        "Spegni quando inizia a gorgogliare"
+      ]
+    },
+    {
+      "kind": "end",
+      "title": "Ora la guardi diversamente",
+      "highlight": "diversamente",
+      "body": "Mandalo a chi non può vivere senza moka"
+    }
+  ]
+}

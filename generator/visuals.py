@@ -13,7 +13,9 @@
      "viewBox": "0 0 1000 1000", "still": 1500, "svg": "<style>…</style><g>…</g>"}
   "svg" è il contenuto di un <svg> (senza il tag <svg> esterno) disegnato apposta per il post.
   Colori SOLO con i segnaposto {I} tratto, {A} accento, {B} sfondo, {L} ombra chiara, {M} ombra media
-  (cambiano con il colore della slide). Movimento con @keyframes CSS dentro <style> (o <animate> SMIL):
+  (cambiano con il colore della slide), più colori fissi solo per le figure: {BLU} {AZZURRO} {VERDE}
+  {GIALLO} {ARANCIO} {MARRONE} {VIOLA} {ROSA} {GRIGIO} {PELLE} e le versioni chiare {BLU_C}, {VERDE_C}…
+  Movimento con @keyframes CSS dentro <style> (o <animate> SMIL):
   nei reel il tempo parte da 0 all'inizio della scena; nei caroselli la figura è fotografata a "still" ms.
   Ogni elemento ha già transform-box:fill-box, quindi transform-origin:center ruota un pezzo sul suo centro.
   Vietati <script>, <foreignObject>, immagini esterne. Area: reel ~960×950 px, carosello ~960×770 px (viewBox con le stesse proporzioni).
@@ -159,14 +161,24 @@ ALIASES = {"euro": "coin", "soldi": "moneybag", "money": "moneybag", "idea": "bu
            "italia": "italy"}
 
 
+# Icone con il loro colore vero (deciso da Enrico: nelle animazioni si possono usare altri colori).
+# I valori sono in EXTRA più sotto; qui i codici per non dipendere dall'ordine nel file.
+ICON_COLORS = {
+    "sun": "#FFC81A", "bulb": "#FFC81A", "coin": "#FFC81A", "moneybag": "#FFC81A", "star": "#FFC81A",
+    "moon": "#FFE08A", "tree": "#1FA34A", "fire": "#FF7A1A", "globe": "#1E6FD9", "drop": "#5EC8F2",
+    "snow": "#5EC8F2", "plane": "#9AA3AD", "battery": "#1FA34A",
+}
+
+
 def icon_svg(name: str, size: int, bg: str, anim: bool, delay: float = 0.0) -> str:
     name = ALIASES.get(name, name)
     if name not in ICONS:
         return ""
     ink, acc = {R: (W, K), K: (W, R), W: (K, R)}[bg]
+    acc = ICON_COLORS.get(name, acc)   # colori veri per gli oggetti che li hanno (sole giallo, albero verde…)
     body, motion = ICONS[name]
     body = (body.replace("{I}", ink).replace("{A}", acc).replace("{B}", bg)
-            .replace("{WATER}", W).replace("{WEDGE}", W if bg == K else K).replace("{WSHINE}", K))
+            .replace("{WATER}", "#5EC8F2").replace("{WEDGE}", W if bg == K else K).replace("{WSHINE}", K))
     cls = f"ico m-{motion}" if anim else "ico"
     st = f"animation:pop .7s cubic-bezier(.2,1.4,.4,1) {delay:.2f}s both;" if anim else ""
     return (f'<svg class="{cls}" style="{st}--d:{delay:.2f}s" width="{size}" height="{size}" viewBox="0 0 200 200" '
@@ -284,10 +296,23 @@ def _mix(a: str, b: str, t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(pa, pb))
 
 
+# Colori in più, SOLO per le figure animate (la grafica del post resta rosso/bianco/nero):
+# servono a far capire le cose (acqua blu, foglie verdi, luce gialla, metallo grigio…).
+# Ogni colore ha la versione chiara ({BLU_C}) per ombre e riflessi. Toni pieni e piatti,
+# sempre con il contorno {I}, così stanno bene su sfondo rosso, nero e bianco.
+EXTRA = {
+    "BLU": "#1E6FD9", "AZZURRO": "#5EC8F2", "VERDE": "#1FA34A", "GIALLO": "#FFC81A",
+    "ARANCIO": "#FF7A1A", "MARRONE": "#8A5A2B", "VIOLA": "#7B4FD6", "ROSA": "#FF8FB1",
+    "GRIGIO": "#9AA3AD", "PELLE": "#F2C9A0",
+}
+EXTRA.update({f"{k}_C": _mix(v, W, .45) for k, v in list(EXTRA.items())})
+
+
 def figure_colors(bg: str) -> dict[str, str]:
-    """Segnaposto colore per le figure: {I} tratto, {A} accento, {B} sfondo, {L}/{M} ombre (25%/50%)."""
+    """Segnaposto colore per le figure: {I} tratto, {A} accento, {B} sfondo, {L}/{M} ombre (25%/50%),
+    più i colori di EXTRA ({BLU}, {VERDE}, … e le versioni chiare {BLU_C}, {VERDE_C}, …)."""
     ink, acc = {R: (W, K), K: (W, R), W: (K, R)}[bg]
-    return {"I": ink, "A": acc, "B": bg, "L": _mix(bg, ink, .25), "M": _mix(bg, ink, .5)}
+    return {"I": ink, "A": acc, "B": bg, "L": _mix(bg, ink, .25), "M": _mix(bg, ink, .5), **EXTRA}
 
 
 def figure_svg(s: dict, bg: str) -> tuple[str, str]:

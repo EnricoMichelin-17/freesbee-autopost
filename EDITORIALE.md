@@ -104,6 +104,15 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 - **Ombre a toni**: facce in `{B}`, `{L}`, `{M}` con contorni `{I}` spessi 6–10; **una sola parte
   in `{A}`**, quella da guardare. Prospettiva frontale, in sezione o isometrica (30°), come rende
   più chiaro il meccanismo.
+- **Colori veri nelle figure animate** (deciso da Enrico): nei disegni che spiegano si possono usare
+  altri colori oltre a rosso/bianco/nero, quando aiutano a capire. Segnaposto: `{BLU}` acqua,
+  `{AZZURRO}` cielo e ghiaccio, `{VERDE}` piante, `{GIALLO}` luce e sole, `{ARANCIO}` fuoco e calore,
+  `{MARRONE}` legno e terra, `{GRIGIO}` metallo, `{PELLE}` pelle, `{VIOLA}`, `{ROSA}`; versione chiara
+  con `_C` (`{BLU_C}`) per ombre e riflessi. Toni piatti, sempre con contorno `{I}`, 2–4 colori
+  per figura. **Usali sempre quando l'oggetto ha un colore vero** (cielo, acqua, piante, luce,
+  metallo, legno, pelle): i disegni diventano più vivi e si capiscono prima. Anche alcune icone
+  hanno già il loro colore (sole e lampadina gialli, albero verde, goccia azzurra, fuoco arancio…).
+  Titoli, sfondi, sottotitoli e logo restano solo rosso/bianco/nero.
 - **Movimento calmo e vero**: cicli che si ripetono (2–4 s), ease-in-out, parti collegate che si
   muovono insieme (per bielle, leve e ingranaggi calcola i valori con Python e usa `<animate>` con
   `keyTimes`). I numeri e il ritmo devono essere veri.
@@ -127,7 +136,7 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
   `compare`, `ratio`, `timeline`) e figure animate a scene di solo testo con un'icona ferma:
   **al massimo 2 scene `text` di fila**.
 - **Colori con significato**: l'acqua (gocce, mare, pioggia, ghiaccio) **non è mai rossa**,
-  perché sembra sangue: nelle figure si disegna in `{B}`/`{L}` con contorno `{I}`. Il rosso `{A}`
+  perché sembra sangue: nelle figure si disegna in `{BLU}`/`{AZZURRO}` con contorno `{I}`. Il rosso `{A}`
   si usa per la parte da guardare quando non crea equivoci (sangue, fuoco, allarme sì; acqua no).
 - **Musica**: solo brani veri con licenza libera (CC0) in `generator/music/` (mp3/m4a, elenco e fonte in `LEGGIMI.md`);
   se la cartella è vuota i reel escono senza musica. `"music": false` nello spec per un reel senza musica.
@@ -135,7 +144,8 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 
 ## Grafica
 
-Piatta, solo **rosso #E3170A, bianco e nero**, nessuna sfumatura. Font Archivo largo
+Piatta, solo **rosso #E3170A, bianco e nero**, nessuna sfumatura (eccezione: le figure
+animate, che possono usare i colori in più descritti sopra). Font Archivo largo
 in maiuscolo per i titoli. Logo: il frisbee in volo. I colori vanno **sempre misti**,
 mai a blocchi (3 rossi, poi 3 neri, poi 3 bianchi): la copertina di ogni post ha un colore
 diverso da quelle dei 2 post precedenti, così la griglia del profilo è varia, e dentro il post

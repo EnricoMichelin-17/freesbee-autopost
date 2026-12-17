@@ -1,0 +1,155 @@
+{
+  "id": "2026-12-17_1900_touchscreen-guanti",
+  "rubrica": "Tech e internet",
+  "type": "reel",
+  "publish_after": "2026-12-17T19:00:00+01:00",
+  "caption": "Coi guanti il telefono fa finta di niente. Non è rotto: è fatto così 🧤📱\nLo schermo dei telefoni è capacitivo: sotto il vetro c'è una griglia di fili trasparenti (ossido di indio-stagno) con una piccola carica elettrica. Il dito conduce l'elettricità e, quando si avvicina, cambia la carica proprio in quell'incrocio. Un chip controlla tutta la griglia e calcola dove hai toccato.\nLana e pelle dei guanti sono isolanti: per lo schermo è come se non ci fossi. I guanti \"touch\" hanno fili conduttivi sulla punta delle dita.\nNell'inverno gelido del 2010, in Corea del Sud, si usavano perfino gli snack di salsiccia come pennino: un'azienda vide le vendite salire del 40%.\nI vecchi schermi resistivi invece sentivano la pressione: andavano coi guanti, ma un tocco alla volta.\nFonte: ScienceAlert, TED-Ed (\"Why a sausage can do what your gloves cannot\").\n\nMandalo a chi smanetta coi guanti 👇\n#freesbee #techeinternet #touchscreen #smartphone #tecnologia #curiosità #inverno",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Coi guanti lo schermo non ti sente",
+      "highlight": "guanti",
+      "icon": "phone",
+      "subtitle": "Tech e internet #1 · Il touchscreen",
+      "voice": "D'inverno, coi guanti, il telefono fa finta di niente. Non è rotto: è fatto apposta così."
+    },
+    {
+      "kind": "compare",
+      "title": "Cosa sente lo schermo?",
+      "highlight": "sente",
+      "left": {
+        "label": "Non sente",
+        "value": "Quanto premi",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "Sente",
+        "value": "L'elettricità",
+        "icon": "bolt"
+      },
+      "voice": "Lo schermo del telefono non misura quanto premi. Sente se lo tocchi con qualcosa che conduce l'elettricità."
+    },
+    {
+      "kind": "figure",
+      "title": "Il dito ruba la carica",
+      "highlight": "carica",
+      "caption": "Il dito cambia la carica proprio nel punto che tocchi",
+      "viewBox": "0 0 1000 1000",
+      "still": 1300,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"500\" cy=\"940\" rx=\"430\" ry=\"18\" fill=\"{M}\" opacity=\".6\"/><rect x=\"60\" y=\"760\" width=\"880\" height=\"150\" rx=\"40\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"100\" y=\"790\" width=\"380\" height=\"60\" rx=\"10\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\"/><text x=\"290\" y=\"832\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"middle\">BATTERIA</text><rect x=\"510\" y=\"790\" width=\"180\" height=\"60\" rx=\"8\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"5\"/><text x=\"600\" y=\"832\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"middle\">CHIP</text><path d=\"M520 790 v-10 M520 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M540 790 v-10 M540 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M560 790 v-10 M560 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M580 790 v-10 M580 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M600 790 v-10 M600 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M620 790 v-10 M620 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M640 790 v-10 M640 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M660 790 v-10 M660 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M680 790 v-10 M680 850 v10\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"60\" y=\"690\" width=\"880\" height=\"60\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/><text x=\"80\" y=\"732\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"24\" fill=\"{B}\" text-anchor=\"start\">DISPLAY</text><rect x=\"260\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"286\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"312\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"338\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"364\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"390\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"416\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"442\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"468\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"494\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"520\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"546\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"572\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"598\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"624\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"650\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"676\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"702\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"728\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"754\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"780\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"806\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"832\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"858\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"884\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"910\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"936\" y=\"704\" width=\"16\" height=\"32\" fill=\"{L}\" opacity=\".7\"/><rect x=\"60\" y=\"640\" width=\"880\" height=\"44\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"84\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{I}\"/><rect x=\"174\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{M}\"/><rect x=\"264\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{I}\"/><rect x=\"354\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{M}\"/><rect x=\"444\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{I}\"/><rect x=\"534\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{M}\"/><rect x=\"624\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{I}\"/><rect x=\"714\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{M}\"/><rect x=\"804\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{I}\"/><rect x=\"444\" y=\"650\" width=\"52\" height=\"24\" rx=\"5\" fill=\"{A}\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;1;1;0;0\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\"/></rect><path d=\"M110 648 Q155.0 520 200 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><path d=\"M200 648 Q245.0 520 290 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><path d=\"M290 648 Q335.0 520 380 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><path d=\"M380 648 Q425.0 520 470 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\"><animate attributeName=\"d\" values=\"M380 648 Q425.0 520 470 648;M380 648 Q452 470 470 648;M380 648 Q452 470 470 648;M380 648 Q425.0 520 470 648;M380 648 Q425.0 520 470 648\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\"/></path><path d=\"M470 648 Q515.0 520 560 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\"><animate attributeName=\"d\" values=\"M470 648 Q515.0 520 560 648;M470 648 Q488 470 560 648;M470 648 Q488 470 560 648;M470 648 Q515.0 520 560 648;M470 648 Q515.0 520 560 648\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\"/></path><path d=\"M560 648 Q605.0 520 650 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><path d=\"M650 648 Q695.0 520 740 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><path d=\"M740 648 Q785.0 520 830 648\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"10 8\" opacity=\".7\"/><rect x=\"60\" y=\"560\" width=\"880\" height=\"80\" rx=\"8\" fill=\"{B}\" fill-opacity=\".55\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M100 580 l40 0 M160 580 l14 0\" stroke=\"{I}\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\"/><text x=\"900\" y=\"610\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"end\">VETRO</text><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -230;0 0;0 0;0 -230;0 -230\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1\"/><path d=\"M380 0 V420 Q380 556 470 556 Q560 556 560 420 V0Z\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M420 300 Q420 250 470 250 Q520 250 520 300 V400 Q470 420 420 400Z\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M400 160 q70 22 140 0 M405 190 q65 14 130 0\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" opacity=\".6\"/><path d=\"M420 520 q50 18 100 0\" fill=\"none\" stroke=\"{M}\" stroke-width=\"5\"/></g><rect x=\"720\" y=\"90\" width=\"210\" height=\"300\" rx=\"20\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"7\"/><text x=\"825\" y=\"140\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{I}\" text-anchor=\"middle\">CARICA</text><rect x=\"790\" y=\"160\" width=\"70\" height=\"200\" rx=\"8\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"796\" y=\"166\" width=\"58\" height=\"188\" rx=\"5\" fill=\"{I}\"><animate attributeName=\"height\" values=\"188;70;70;188;188\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\"/><animate attributeName=\"y\" values=\"166;284;284;166;166\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\"/></rect><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;1;1;0;0\" keyTimes=\"0;0.3;0.5;0.8;1\" dur=\"3.2s\" repeatCount=\"indefinite\"/><path d=\"M752 240 l20 30 l20 -30\" fill=\"none\" stroke=\"{A}\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"110\" y=\"110\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"34\" fill=\"{A}\" text-anchor=\"start\">TOCCO!</text></g>",
+      "voice": "Sotto il vetro c'è una griglia di fili trasparenti con una piccola carica elettrica. Quando il dito si avvicina, si porta via un po' di carica, proprio in quel punto."
+    },
+    {
+      "kind": "text",
+      "title": "Perché proprio il dito?",
+      "highlight": "dito",
+      "icon": "drop",
+      "body": "Il corpo è pieno d'acqua e sali minerali: conduce l'elettricità.",
+      "voice": "Funziona perché il tuo corpo è pieno d'acqua e sali minerali, e quindi conduce l'elettricità."
+    },
+    {
+      "kind": "figure",
+      "title": "Una riga alla volta",
+      "highlight": "riga",
+      "caption": "Il chip controlla tutti gli incroci, di continuo",
+      "viewBox": "0 0 1000 1000",
+      "still": 1600,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"500\" cy=\"955\" rx=\"260\" ry=\"20\" fill=\"{M}\" opacity=\".6\"/><rect x=\"270\" y=\"40\" width=\"460\" height=\"920\" rx=\"60\" fill=\"{I}\"/><rect x=\"730\" y=\"220\" width=\"12\" height=\"90\" rx=\"4\" fill=\"{I}\"/><rect x=\"258\" y=\"200\" width=\"12\" height=\"60\" rx=\"4\" fill=\"{I}\"/><rect x=\"258\" y=\"280\" width=\"12\" height=\"60\" rx=\"4\" fill=\"{I}\"/><rect x=\"300\" y=\"90\" width=\"400\" height=\"820\" rx=\"34\" fill=\"{L}\"/><rect x=\"455\" y=\"104\" width=\"90\" height=\"26\" rx=\"13\" fill=\"{I}\"/><circle cx=\"525\" cy=\"117\" r=\"6\" fill=\"{M}\"/><path d=\"M350 150 V880\" stroke=\"{M}\" stroke-width=\"7\"/><path d=\"M420 150 V880\" stroke=\"{M}\" stroke-width=\"7\"/><path d=\"M490 150 V880\" stroke=\"{M}\" stroke-width=\"7\"/><path d=\"M560 150 V880\" stroke=\"{M}\" stroke-width=\"7\"/><path d=\"M630 150 V880\" stroke=\"{M}\" stroke-width=\"7\"/><path d=\"M320 170 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 255 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 340 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 425 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 510 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 595 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 680 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 765 H680\" stroke=\"{B}\" stroke-width=\"7\"/><path d=\"M320 850 H680\" stroke=\"{B}\" stroke-width=\"7\"/><circle cx=\"350\" cy=\"170\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"255\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"340\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"425\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"510\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"595\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"680\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"765\" r=\"7\" fill=\"{I}\"/><circle cx=\"350\" cy=\"850\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"170\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"255\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"340\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"425\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"510\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"595\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"680\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"765\" r=\"7\" fill=\"{I}\"/><circle cx=\"420\" cy=\"850\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"170\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"255\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"340\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"425\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"510\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"595\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"680\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"765\" r=\"7\" fill=\"{I}\"/><circle cx=\"490\" cy=\"850\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"170\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"255\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"340\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"425\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"510\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"595\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"680\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"765\" r=\"7\" fill=\"{I}\"/><circle cx=\"560\" cy=\"850\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"170\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"255\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"340\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"425\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"510\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"595\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"680\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"765\" r=\"7\" fill=\"{I}\"/><circle cx=\"630\" cy=\"850\" r=\"7\" fill=\"{I}\"/><rect x=\"306\" y=\"148\" width=\"388\" height=\"44\" rx=\"10\" fill=\"{B}\" fill-opacity=\".55\" stroke=\"{I}\" stroke-width=\"5\"><animate attributeName=\"y\" values=\"148;233;318;403;488;573;658;743;828;828\" keyTimes=\"0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1\" calcMode=\"discrete\" dur=\"2.7s\" repeatCount=\"indefinite\"/></rect><ellipse cx=\"560\" cy=\"595\" rx=\"56\" ry=\"70\" fill=\"{M}\" opacity=\".55\"/><ellipse cx=\"560\" cy=\"595\" rx=\"13\" ry=\"16\" fill=\"none\" stroke=\"{I}\" stroke-width=\"3\" opacity=\".45\"/><ellipse cx=\"560\" cy=\"595\" rx=\"22\" ry=\"28\" fill=\"none\" stroke=\"{I}\" stroke-width=\"3\" opacity=\".45\"/><ellipse cx=\"560\" cy=\"595\" rx=\"32\" ry=\"40\" fill=\"none\" stroke=\"{I}\" stroke-width=\"3\" opacity=\".45\"/><ellipse cx=\"560\" cy=\"595\" rx=\"42\" ry=\"52\" fill=\"none\" stroke=\"{I}\" stroke-width=\"3\" opacity=\".45\"/><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;0;0;0;1;0;0;0;0\" keyTimes=\"0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1\" calcMode=\"discrete\" dur=\"2.7s\" repeatCount=\"indefinite\"/><path d=\"M560 150 V880 M320 595 H680\" stroke=\"{A}\" stroke-width=\"9\"/><circle cx=\"560\" cy=\"595\" r=\"24\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\"/></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;0;0;0;1;1;1;1;1\" keyTimes=\"0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1\" calcMode=\"discrete\" dur=\"2.7s\" repeatCount=\"indefinite\"/><circle cx=\"560\" cy=\"595\" r=\"40\" fill=\"none\" stroke=\"{A}\" stroke-width=\"7\"/><rect x=\"725\" y=\"547\" width=\"230\" height=\"96\" rx=\"16\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"840\" y=\"587\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{I}\" text-anchor=\"middle\">TROVATO</text><text x=\"840\" y=\"627\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{A}\" text-anchor=\"middle\">RIGA 6</text></g><text x=\"150\" y=\"180\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"middle\">CONTROLLA</text><text x=\"150\" y=\"216\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"middle\">RIGA</text><text x=\"150\" y=\"252\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"26\" fill=\"{I}\" text-anchor=\"middle\">PER RIGA</text><path d=\"M150 280 V400\" stroke=\"{I}\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M128 375 L150 402 L172 375\" fill=\"none\" stroke=\"{I}\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+      "voice": "Il telefono controlla gli incroci della griglia, una riga dopo l'altra, moltissime volte al secondo. Dove la carica cala, lì c'è il tuo dito."
+    },
+    {
+      "kind": "steps",
+      "title": "Dal tocco all'app",
+      "highlight": "app",
+      "steps": [
+        {
+          "icon": "phone",
+          "text": "Il dito sfiora il vetro"
+        },
+        {
+          "icon": "chip",
+          "text": "Il chip trova l'incrocio"
+        },
+        {
+          "icon": "check",
+          "text": "L'app riceve il tocco"
+        }
+      ],
+      "voice": "Un chip calcola la posizione esatta e la passa all'app. Tutto in una frazione di secondo."
+    },
+    {
+      "kind": "compare",
+      "title": "Perché i guanti no",
+      "highlight": "guanti",
+      "left": {
+        "label": "Dito",
+        "value": "Conduce",
+        "icon": "check"
+      },
+      "right": {
+        "label": "Guanto",
+        "value": "Isola",
+        "icon": "cross"
+      },
+      "voice": "Lana e pelle invece sono isolanti: la carica resta dov'è. Per lo schermo è come se non ci fossi."
+    },
+    {
+      "kind": "text",
+      "title": "I guanti touch",
+      "highlight": "touch",
+      "icon": "bolt",
+      "body": "Sulla punta delle dita hanno fili che conducono: fanno da ponte tra te e il vetro.",
+      "voice": "I guanti touch hanno fili conduttivi cuciti sulla punta delle dita. Fanno da ponte tra il tuo dito e il vetro."
+    },
+    {
+      "kind": "text",
+      "title": "Funziona anche una salsiccia",
+      "highlight": "salsiccia",
+      "icon": "question",
+      "body": "È umida e salata come un dito: per lo schermo è uguale.",
+      "voice": "La prova più strana? Funziona anche una salsiccia, perché è umida e salata proprio come un dito."
+    },
+    {
+      "kind": "number",
+      "number": "40%",
+      "label": "di vendite in più per un'azienda di salsicce in Corea del Sud",
+      "icon": "cart",
+      "voice": "Nell'inverno gelido del duemiladieci, in Corea del Sud, la usavano come pennino. Un'azienda vide le vendite salire del quaranta per cento."
+    },
+    {
+      "kind": "compare",
+      "title": "I vecchi schermi",
+      "highlight": "vecchi",
+      "left": {
+        "label": "Resistivo",
+        "value": "Due strati premuti",
+        "icon": "lock"
+      },
+      "right": {
+        "label": "Capacitivo",
+        "value": "Sente il dito",
+        "icon": "phone"
+      },
+      "voice": "I vecchi schermi resistivi erano diversi: due strati che si toccano quando premi. Andavano coi guanti, ma un tocco alla volta."
+    },
+    {
+      "kind": "list",
+      "title": "In breve",
+      "highlight": "breve",
+      "icon": "check",
+      "items": [
+        "Sente la carica, non la pressione",
+        "Il dito conduce, il guanto no",
+        "Serve un guanto touch"
+      ],
+      "voice": "Quindi: lo schermo sente la carica, non la pressione. Il dito conduce, il guanto no."
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi smanetta coi guanti",
+      "voice": "Mandalo a chi d'inverno smanetta coi guanti. E seguici per la prossima puntata di Tech e internet!"
+    }
+  ]
+}

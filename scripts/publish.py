@@ -135,6 +135,23 @@ def find_music(ig_id: str, token: str, query: str) -> str | None:
     return None
 
 
+def _norm(text: str) -> str:
+    return " ".join((text or "").split())[:150]
+
+
+def find_published(ig_id: str, token: str, caption: str) -> dict | None:
+    """Cerca tra gli ultimi post dell'account uno con la stessa didascalia.
+    Serve a non ripubblicare un post che Instagram ha già messo online.
+    Solleva PublishError se non riesce a controllare."""
+    data = api("GET", f"{ig_id}/media", token, fields="id,caption,permalink,timestamp",
+               limit="20").get("data", [])
+    key = _norm(caption)
+    for m in data:
+        if key and _norm(m.get("caption", "")) == key:
+            return {"media_id": m["id"], "permalink": m.get("permalink")}
+    return None
+
+
 def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
             ai_label: bool) -> dict:
     url = lambda name: f"{base_url}/queue/{folder.name}/{name}"  # noqa: E731
@@ -174,7 +191,21 @@ def publish(folder: Path, post: dict, base_url: str, ig_id: str, token: str,
                                children=",".join(children), caption=caption)
 
     wait_ready(cid, token)
-    media_id = api("POST", f"{ig_id}/media_publish", token, creation_id=cid)["id"]
+    try:
+        media_id = api("POST", f"{ig_id}/media_publish", token, creation_id=cid)["id"]
+    except (PublishError, requests.RequestException) as exc:
+        # Instagram a volte pubblica davvero e risponde lo stesso con un errore
+        # (es. "Application request limit reached"): prima di dire che è fallito, controlla.
+        print(f"[avviso] media_publish ha risposto con un errore, controllo se il post è uscito: {exc}")
+        time.sleep(30)
+        try:
+            found = find_published(ig_id, token, caption)
+        except (PublishError, requests.RequestException):
+            found = None
+        if found:
+            print("Il post era uscito davvero: nessun nuovo tentativo.")
+            return found
+        raise
     try:
         permalink = api("GET", media_id, token, fields="permalink").get("permalink")
     except PublishError:
@@ -265,10 +296,31 @@ def main(argv: list[str]) -> int:
     base_url = os.environ.get("MEDIA_BASE_URL") or f"https://raw.githubusercontent.com/{repo}/{branch}"
     ai_label = os.environ.get("AI_LABEL", "true").lower() == "true"
 
+    attempts_file = folder / "attempts.json"
+    if attempts_file.exists():
+        # C'è già stato un tentativo: se il post è comunque uscito non va ripubblicato.
+        try:
+            found = find_published(ig_id, token, post.get("caption", ""))
+        except (PublishError, requests.RequestException) as exc:
+            # Senza conferma non si ripubblica (rischio doppione): conta come tentativo e si riprova dopo.
+            attempts = json.loads(attempts_file.read_text())
+            attempts.append({"error": f"controllo doppioni: {exc}", "at": now.isoformat()})
+            record(folder, "attempts.json", attempts)
+            print(f"[avviso] non riesco a controllare se il post è già uscito ({exc}): riprovo al prossimo giro")
+            if len(attempts) >= MAX_ATTEMPTS:
+                move(folder, FAILED)
+            return 1
+        if found:
+            found["published_at"] = now.isoformat()
+            found["note"] = "trovato già online dopo un errore di Instagram"
+            record(folder, "published.json", found)
+            move(folder, PUBLISHED)
+            print(f"Già pubblicato: {found.get('permalink') or found['media_id']}")
+            return 0
+
     try:
         result = publish(folder, post, base_url.rstrip("/"), ig_id, token, ai_label)
     except (PublishError, requests.RequestException) as exc:
-        attempts_file = folder / "attempts.json"
         attempts = json.loads(attempts_file.read_text()) if attempts_file.exists() else []
         attempts.append({"error": str(exc), "at": now.isoformat()})
         record(folder, "attempts.json", attempts)

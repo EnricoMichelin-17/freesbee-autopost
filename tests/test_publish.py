@@ -102,6 +102,37 @@ class PublishTest(unittest.TestCase):
             self.assertEqual(self.run_main(FakeAPI(fail=True)), 1)
         self.assertTrue((publish.FAILED / "p" / "attempts.json").exists())
 
+    def test_publish_error_but_post_is_online(self):
+        """Instagram risponde con errore a media_publish ma il post è uscito: niente doppioni."""
+        self.add("p", "carousel", ["01.jpg", "02.jpg"])
+        fake = FakeAPI()
+        orig = fake.__call__
+
+        def flaky(method, path, token, **params):
+            if path.endswith("/media_publish"):
+                fake.calls.append((method, path, params))
+                raise publish.PublishError("403 Application request limit reached")
+            if method == "GET" and path == "42/media":
+                return {"data": [{"id": "m9", "caption": "ciao  #freesbee", "permalink": "u"}]}
+            return orig(method, path, token, **params)
+
+        self.assertEqual(self.run_main(flaky), 0)
+        self.assertEqual(len([c for c in fake.calls if c[1].endswith("/media_publish")]), 1)
+        info = json.loads((publish.PUBLISHED / "p" / "published.json").read_text())
+        self.assertEqual(info["media_id"], "m9")
+
+    def test_retry_skips_if_already_online(self):
+        folder = self.add("p", "image", ["a.jpg"])
+        (folder / "attempts.json").write_text(json.dumps([{"error": "x"}]))
+
+        def online(method, path, token, **params):
+            if method == "GET" and path == "42/media":
+                return {"data": [{"id": "m5", "caption": "ciao #freesbee"}]}
+            raise AssertionError(f"chiamata inattesa {method} {path}")
+
+        self.assertEqual(self.run_main(online), 0)
+        self.assertTrue((publish.PUBLISHED / "p" / "published.json").exists())
+
     def test_invalid_post_goes_to_failed(self):
         self.add("p", "carousel", ["solo-uno.jpg"])
         self.assertEqual(self.run_main(FakeAPI()), 1)

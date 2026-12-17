@@ -328,8 +328,87 @@ window.setT(0);
 """
 
 
-def doc(inner: str, anim: bool = False) -> str:
-    js = f"<script>{COUNT_JS}</script>" if anim else ""
+# ------------------------------------------------------------------ reel: testo cinetico
+# Il contenuto della scena sta nei primi KIN_H pixel; sotto, sottotitoli grandi che
+# saltano fuori parola per parola insieme alla voce. Zoom a scatto a ogni gruppo di parole,
+# sfondo a puntini che scorre e barra di avanzamento in alto: niente più slide ferme.
+KIN_H = 1440
+
+KIN_CSS = """
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden}
+.frame .s{background:transparent !important;overflow:visible;transform-origin:50% 45%}
+.frame .tr{height:1920px}
+.frame .tr.up,.frame .tr.down{height:2112px}
+.frame .tr.down{top:-192px}
+.frame .p.big{display:none}
+.pat{position:absolute;inset:-240px;opacity:.09;background-image:radial-gradient(currentColor 4px,transparent 4.5px);
+ background-size:64px 64px;animation:pat 3s linear infinite}
+@keyframes pat{from{transform:translate(0,0)}to{transform:translate(64px,128px)}}
+.prog{position:absolute;left:0;top:0;height:12px;z-index:20}
+.cap{position:absolute;left:50px;right:50px;top:1460px;height:240px;z-index:5;display:flex;align-items:center;
+ justify-content:center;font-family:W;font-weight:900;font-stretch:125%}
+.cap .chip{display:inline-block;padding:18px 34px 22px;border-radius:26px;font-size:80px;line-height:1.02;
+ text-transform:uppercase;letter-spacing:-1px;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.cap .w{display:inline-block;margin:0 .14em;opacity:.35}
+.cap .w.on{opacity:1}
+"""
+
+KIN_JS = """
+window.CAPS = CAPS_DATA;
+const capEl = document.querySelector('.cap'), sEl = document.querySelector('.frame .s'),
+      prog = document.querySelector('.prog');
+let lastG = -2;
+const back = p => { const c = 2.2; p = Math.min(1, Math.max(0, p)) - 1; return 1 + (c + 1) * p * p * p + c * p * p; };
+const oldSetT = window.setT;
+window.setT = (ms) => {
+  oldSetT(ms);
+  const v = ms - LEAD_MS;
+  let g = -1;
+  for (let i = 0; i < CAPS.length; i++) if (v >= CAPS[i].s) g = i;
+  if (g !== lastG) {
+    capEl.innerHTML = g < 0 ? '' : '<span class="chip">' + CAPS[g].w.map(
+      (w, n) => '<span class="w" data-n="' + n + '">' + w.t.replace(/[<>&]/g, '') + '</span>').join(' ') + '</span>';
+    lastG = g;
+  }
+  if (g >= 0) {
+    const G = CAPS[g], p = (v - G.s) / 170;
+    const chip = capEl.firstChild;
+    chip.style.transform = 'scale(' + (0.55 + 0.45 * back(p)) + ') rotate(' + ((g % 2 ? 1 : -1) * 2 * (1 - Math.min(1, p))) + 'deg)';
+    chip.querySelectorAll('.w').forEach(el => {
+      const w = G.w[+el.dataset.n]; el.classList.toggle('on', v >= w.s - 40);
+      el.style.color = (v >= w.s - 40 && v < w.s + 330) ? 'HOT' : '';
+    });
+    const q = Math.min(1, (v - G.s) / 260);
+    sEl.style.transform = 'scale(' + (1 + 0.035 * (1 - q) * (1 - q)) + ')';
+  } else sEl.style.transform = '';
+  prog.style.width = ((OFFSET_MS + ms) / TOTAL_MS * 100).toFixed(2) + '%';
+};
+window.setT(0);
+"""
+
+
+CSS += KIN_CSS
+
+
+def kinetic_scene(inner: str, bg: str, groups: list[dict], lead: float, offset: float,
+                  total: float) -> tuple[str, str]:
+    fg, ac = PAL[bg]
+    chip_bg, chip_fg = (W, K) if bg == K else (K, W)
+    hot = R   # parola detta in questo momento: rosso Freesbee
+    prog_c = W if bg == R else R
+    js = (KIN_JS.replace("CAPS_DATA", json.dumps(groups, ensure_ascii=False))
+          .replace("LEAD_MS", str(int(lead * 1000))).replace("OFFSET_MS", str(int(offset * 1000)))
+          .replace("TOTAL_MS", str(int(total * 1000))).replace("HOT", hot))
+    html_ = (f'<div class="frame" style="background:{bg};color:{fg}">'
+             f'<div class="pat"></div>{inner}'
+             f'<div class="cap" style="--chip:{chip_bg}"></div>'
+             f'<div class="prog" style="background:{prog_c}"></div></div>'
+             f'<style>.cap .chip{{background:{chip_bg};color:{chip_fg}}}</style>')
+    return html_, js
+
+
+def doc(inner: str, anim: bool = False, extra_js: str = "") -> str:
+    js = f"<script>{COUNT_JS}{extra_js}</script>" if anim else ""
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}{js}</body></html>'
 
 
@@ -348,9 +427,12 @@ def load(page, html_text: str) -> None:
 
 REF_VOICE = GEN / "voce_riferimento.wav"   # 10–20 s di voce italiana: tutti i reel useranno questa voce
 _TTS = None
+_KOKORO = None
 # Impostazioni della voce (exaggeration = espressività, cfg_weight = ritmo/aderenza, temperature = varietà)
-VOICE = {"engine": "chatterbox", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.85,
-         "kokoro_voice": "im_nicola"}   # engine "kokoro" = voce Kokoro (im_nicola uomo, if_sara donna)
+# Senza voce_riferimento.wav Chatterbox parla con la sua voce predefinita (accento inglese):
+# per questo la voce di default è Kokoro, che ha voci italiane vere.
+VOICE = {"engine": "kokoro", "exaggeration": 0.75, "cfg_weight": 0.35, "temperature": 0.85,
+         "kokoro_voice": "im_nicola", "speed": 1.12}   # im_nicola uomo, if_sara donna
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
@@ -362,8 +444,11 @@ def _kokoro(text: str, out: Path) -> float:
     for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):   # modelli scaricati la prima volta (non nel repo)
         if not (models / name).exists():
             subprocess.run(["curl", "-sSLf", "-o", str(models / name), KOKORO_URL + name], check=True)
-    k = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
-    samples, sr = k.create(text, voice=VOICE["kokoro_voice"], speed=1.05, lang="it")
+    global _KOKORO
+    if _KOKORO is None:
+        _KOKORO = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    k = _KOKORO
+    samples, sr = k.create(text, voice=VOICE["kokoro_voice"], speed=VOICE.get("speed", 1.05), lang="it")
     sf.write(str(out), samples, sr)
     return len(samples) / sr
 
@@ -381,7 +466,9 @@ def speak(text: str, out: Path) -> float:
     """Voce dei reel: Chatterbox (open source, licenza MIT) con voce di riferimento fissa
     e seme fisso, così ogni post ha la stessa voce. Se Chatterbox non è disponibile
     usa Kokoro (voce "im_nicola")."""
-    if VOICE["engine"] == "kokoro":
+    # Con la voce di Enrico (generator/voce_riferimento.wav) si usa Chatterbox che la imita;
+    # finché il file non c'è, Kokoro (Chatterbox senza riferimento ha l'accento inglese).
+    if VOICE["engine"] == "kokoro" and not REF_VOICE.exists():
         return _kokoro(text, out)
     try:
         import torch
@@ -416,6 +503,54 @@ def speak(text: str, out: Path) -> float:
         return wav.shape[-1] / tts.sr
     except ImportError:
         return _kokoro(text, out)
+
+
+def speak_timed(text: str, out: Path) -> tuple[float, list[dict]]:
+    """Voce frase per frase, così si sa quando inizia ogni frase; dentro la frase i tempi
+    delle parole si stimano dalla lunghezza. Restituisce durata e gruppi di sottotitoli
+    [{"s": ms, "w": [{"t": parola, "s": ms}, ...]}] (tempi dall'inizio della voce)."""
+    import numpy as np
+    import soundfile as sf
+    sents = [p for p in re.split(r"(?<=[.!?:;])\s+", text.strip()) if p] or [text]
+    audio, sr, t, groups = [], None, 0.0, []
+    for n, sent in enumerate(sents):
+        part = out.with_name(f"{out.stem}_{n}.wav")
+        speak(sent, part)
+        data, rate = sf.read(str(part), dtype="float32", always_2d=True)
+        data = data.mean(axis=1)
+        part.unlink()
+        if sr is None:
+            sr = rate
+        elif rate != sr:
+            raise RuntimeError("frequenze audio diverse tra le frasi")
+        # toglie il silenzio all'inizio e alla fine della frase
+        loud = np.where(np.abs(data) > 0.01)[0]
+        if len(loud):
+            data = data[max(0, loud[0] - int(sr * .03)):loud[-1] + int(sr * .08)]
+        dur = len(data) / sr
+        words = sent.split()
+        weights = [len(w) + 3 for w in words]
+        total, acc, group = sum(weights), 0.0, []
+        for w, wt in zip(words, weights):
+            start = t + dur * acc / total
+            acc += wt
+            if group and (len(group) >= 3 or sum(len(x["t"]) for x in group) + len(w) > 16):
+                groups.append({"s": round(group[0]["s"]), "w": group})
+                group = []
+            group.append({"t": w, "s": start * 1000})
+            if re.search(r"[,.!?:;]$", w):
+                groups.append({"s": round(group[0]["s"]), "w": group})
+                group = []
+        if group:
+            groups.append({"s": round(group[0]["s"]), "w": group})
+        gap = 0.14 if n < len(sents) - 1 else 0.0
+        audio += [data, np.zeros(int(sr * gap), dtype="float32")]
+        t += dur + gap
+    sf.write(str(out), np.concatenate(audio), sr)
+    for g in groups:
+        for w in g["w"]:
+            w["s"] = round(w["s"])
+    return t, groups
 
 
 def voice_text(s: dict) -> str:
@@ -489,27 +624,42 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
     """Disegna il reel fotogramma per fotogramma (30 fps): niente scatti né fotogrammi neri."""
     slides, bgs = spec["slides"], backgrounds(spec)
     tmp = Path(tempfile.mkdtemp())
-    fps, lead = 30, 0.45  # la voce parte quando la transizione è quasi finita
+    fps, lead = 30, 0.35  # la voce parte quando la transizione è quasi finita
     clips = []
-    browser = pw.chromium.launch()
-    page = browser.new_page(viewport={"width": 1080, "height": 1920})
+    # 1) tutte le voci prima, così si conosce la durata totale (barra di avanzamento)
+    voices = []
     for i, s in enumerate(slides):
         wav = tmp / f"a{i}.wav"
-        vdur = speak(voice_text(s), wav)
-        secs = max(read_seconds(s) * 0.8, lead + vdur + 0.5)
+        vdur, groups = speak_timed(voice_text(s), wav)
+        secs = max(read_seconds(s) * 0.7, lead + vdur + 0.35)
         limit = 13 if s["kind"] == "figure" else 8
         if vdur > limit:
             print(f"[attenzione] scena {i + 1} ({s['kind']}): voce di {vdur:.1f}s, oltre {limit}s: "
                   f"accorcia il testo o dividila in due scene, se no il video si ferma troppo su un punto")
-        html_scene = slide_html(s, i, len(slides), spec["rubrica"], bgs[i], bgs[i - 1] if i else None,
-                                1080, 1920, True, TRANSITIONS[i % len(TRANSITIONS)], pace=vdur)
-        load(page, doc(html_scene, anim=True))
+        voices.append((wav, vdur, groups, secs))
+    total = sum(v[3] for v in voices)
+    # "whoosh" a ogni cambio scena
+    whoosh = tmp / "whoosh.wav"
+    ff("-f", "lavfi", "-i", "anoisesrc=d=0.45:c=pink:a=0.6:r=44100", "-af",
+       "highpass=f=500,lowpass=f=5000,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.25,volume=0.35", str(whoosh))
+    browser = pw.chromium.launch()
+    page = browser.new_page(viewport={"width": 1080, "height": 1920})
+    offset = 0.0
+    for i, s in enumerate(slides):
+        wav, vdur, groups, secs = voices[i]
+        inner = slide_html(s, i, len(slides), spec["rubrica"], bgs[i], bgs[i - 1] if i else None,
+                           1080, KIN_H, True, TRANSITIONS[i % len(TRANSITIONS)], pace=vdur)
+        html_scene, js = kinetic_scene(inner, bgs[i], groups, lead, offset, total)
+        offset += secs
+        load(page, doc(html_scene, anim=True, extra_js=js))
         page.wait_for_timeout(150)
         clip = tmp / f"c{i}.mp4"
+        wh = f"[2:a]aresample=44100,volume={0 if i == 0 else 1}[wh];"
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
-             "-i", str(wav), "-filter_complex",
+             "-i", str(wav), "-i", str(whoosh), "-filter_complex",
              f"[0:v]format=yuv420p[v];[1:a]adelay={int(lead * 1000)}|{int(lead * 1000)},aresample=44100,"
+             f"aformat=channel_layouts=mono[vo];{wh}[vo][wh]amix=inputs=2:duration=longest:normalize=0,"
              f"apad,atrim=0:{secs:.3f}[a]", "-map", "[v]", "-map", "[a]", "-t", f"{secs:.3f}",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps),
              "-c:a", "aac", "-b:a", "128k", "-ac", "2", str(clip)], stdin=subprocess.PIPE)

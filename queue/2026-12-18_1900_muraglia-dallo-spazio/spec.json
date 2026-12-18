@@ -1,0 +1,137 @@
+{
+  "id": "2026-12-18_1900_muraglia-dallo-spazio",
+  "rubrica": "Vero o falso?",
+  "type": "reel",
+  "publish_after": "2026-12-18T19:00:00+01:00",
+  "caption": "«La Muraglia cinese è l'unica opera umana che si vede dallo spazio». Falso 🚀🧱\nLa Grande Muraglia è lunghissima (oltre 20.000 km con tutti i rami), ma larga pochi metri. Dalla Stazione spaziale, a circa 400 km, è come cercare uno spaghetto a 100 metri di distanza.\nIn più è fatta di pietra e terra dello stesso colore delle colline intorno, e serpeggia lungo le creste. Gli astronauti vedono invece piste d'aeroporto, grandi strade e dighe, dritte e in contrasto col terreno, e di notte le luci delle città.\nNel 2003 il primo astronauta cinese, Yang Liwei, disse di non averla vista. Nel 2004 Leroy Chiao ne fotografò un tratto dalla Stazione spaziale con un teleobiettivo, ma a occhio non l'aveva vista. Dalla Luna, come ha detto l'astronauta Alan Bean, non si vede nessuna opera umana.\nFonte: NASA, Scientific American, Al Jazeera (2003).\n\nMandalo a chi ci crede ancora 👇\n#freesbee #veroofalso #muragliacinese #spazio #astronauti #miti #curiosità",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Muraglia si vede dallo spazio?",
+      "highlight": "spazio",
+      "icon": "globe",
+      "subtitle": "Vero o falso? #2",
+      "voice": "Si dice che la Grande Muraglia cinese sia l'unica opera umana visibile dallo spazio. Vero o falso?"
+    },
+    {
+      "kind": "text",
+      "title": "Risposta: falso",
+      "highlight": "falso",
+      "icon": "cross",
+      "body": "A occhio nudo, dall'orbita, gli astronauti non la vedono.",
+      "voice": "Falso. A occhio nudo, dall'orbita, gli astronauti non riescono a vederla. Ecco perché."
+    },
+    {
+      "kind": "compare",
+      "title": "Lunghissima, ma stretta",
+      "highlight": "stretta",
+      "left": {
+        "label": "Lunghezza",
+        "value": "Oltre 20.000 km",
+        "icon": "train"
+      },
+      "right": {
+        "label": "Larghezza",
+        "value": "Pochi metri",
+        "icon": "search"
+      },
+      "voice": "È lunghissima: oltre ventimila chilometri, contando tutti i rami. Ma è larga solo pochi metri."
+    },
+    {
+      "kind": "number",
+      "number": "400 km",
+      "label": "l'altezza a cui vola la Stazione spaziale",
+      "icon": "satellite",
+      "voice": "La Stazione spaziale internazionale vola a circa quattrocento chilometri d'altezza."
+    },
+    {
+      "kind": "figure",
+      "title": "Uno spaghetto a 100 metri",
+      "highlight": "spaghetto",
+      "caption": "Pochi metri visti da 400 km: troppo sottile per l'occhio",
+      "viewBox": "0 0 1000 1000",
+      "still": 1500,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><circle cx=\"80\" cy=\"60\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"240\" cy=\"150\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"420\" cy=\"40\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"900\" cy=\"80\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"690\" cy=\"190\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"130\" cy=\"330\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><circle cx=\"950\" cy=\"300\" r=\"5\" fill=\"{I}\" opacity=\".6\"/><clipPath id=\"vb\"><rect x=\"-40\" y=\"0\" width=\"1080\" height=\"1000\"/></clipPath><g clip-path=\"url(#vb)\"><circle cx=\"500\" cy=\"2240\" r=\"1500\" fill=\"{AZZURRO_C}\" stroke=\"{I}\" stroke-width=\"8\"/><circle cx=\"500\" cy=\"2260\" r=\"1470\" fill=\"{MARRONE_C}\" stroke=\"{I}\" stroke-width=\"7\"/><clipPath id=\"ec\"><circle cx=\"500\" cy=\"2260\" r=\"1466\"/></clipPath><path clip-path=\"url(#ec)\" d=\"M-60 900 Q120 820 200 870 T360 850 T520 830 T680 860 T860 830 L1060 880 L1060 1000 L-60 1000Z\" fill=\"{MARRONE}\" opacity=\".55\"/><path d=\"M120 860 Q200 840 260 868 T400 846 T540 834\" fill=\"none\" stroke=\"{MARRONE}\" stroke-width=\"3\"/></g><circle cx=\"400\" cy=\"846\" r=\"10\" fill=\"none\" stroke=\"{A}\" stroke-width=\"5\"/><path d=\"M110 300 V760\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"14 10\"/><path d=\"M92 320 L110 296 L128 320 M92 740 L110 764 L128 740\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"135\" y=\"545\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"40\" fill=\"{I}\">400 KM</text><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"-120 10;120 -10;-120 10\" keyTimes=\"0;0.5;1\" dur=\"6s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1\"/><path d=\"M410 210 L400 820\" stroke=\"{I}\" stroke-width=\"4\" stroke-dasharray=\"6 10\" opacity=\".7\"/><rect x=\"250\" y=\"160\" width=\"52\" height=\"110\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M250 197 h52 M250 233 h52 M276 160 v110\" stroke=\"{BLU_C}\" stroke-width=\"3\"/><rect x=\"314\" y=\"160\" width=\"52\" height=\"110\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M314 197 h52 M314 233 h52 M340 160 v110\" stroke=\"{BLU_C}\" stroke-width=\"3\"/><rect x=\"506\" y=\"160\" width=\"52\" height=\"110\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M506 197 h52 M506 233 h52 M532 160 v110\" stroke=\"{BLU_C}\" stroke-width=\"3\"/><rect x=\"570\" y=\"160\" width=\"52\" height=\"110\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M570 197 h52 M570 233 h52 M596 160 v110\" stroke=\"{BLU_C}\" stroke-width=\"3\"/><rect x=\"250\" y=\"208\" width=\"372\" height=\"14\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"378\" y=\"188\" width=\"116\" height=\"54\" rx=\"20\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"412\" cy=\"215\" r=\"9\" fill=\"{I}\"/><circle cx=\"440\" cy=\"215\" r=\"6\" fill=\"{I}\"/><rect x=\"425\" y=\"242\" width=\"22\" height=\"26\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"5\"/></g><clipPath id=\"lp\"><circle cx=\"770\" cy=\"560\" r=\"165\"/></clipPath><circle cx=\"770\" cy=\"560\" r=\"170\" fill=\"{MARRONE_C}\"/><g clip-path=\"url(#lp)\"><path d=\"M612 600 Q680 530 760 580 T930 560 L930 760 L612 760Z\" fill=\"{MARRONE}\" opacity=\".45\"/><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;0.45;0.5;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M620 610 Q700 540 770 590 T925 570\" fill=\"none\" stroke=\"{MARRONE}\" stroke-width=\"26\" stroke-linecap=\"round\"/><path d=\"M620 610 Q700 540 770 590 T925 570\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-dasharray=\"12 10\" transform=\"translate(0 -15)\"/><rect x=\"756\" y=\"548\" width=\"28\" height=\"40\" fill=\"{MARRONE}\" stroke=\"{I}\" stroke-width=\"4\"/></g><g><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.45;0.5;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/><path d=\"M620 610 Q700 540 770 590 T925 570\" fill=\"none\" stroke=\"{MARRONE}\" stroke-width=\"2\" opacity=\".5\"/></g></g><circle cx=\"770\" cy=\"560\" r=\"170\" fill=\"none\" stroke=\"{I}\" stroke-width=\"10\"/><path d=\"M890 690 L960 770\" stroke=\"{I}\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect x=\"600\" y=\"326\" width=\"340\" height=\"62\" rx=\"12\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><g><animate attributeName=\"opacity\" values=\"1;1;0;0;1\" keyTimes=\"0;0.45;0.5;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/><text x=\"770\" y=\"370\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{I}\" text-anchor=\"middle\">OCCHIO NUDO</text></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0\" keyTimes=\"0;0.45;0.5;0.95;1\" dur=\"6s\" repeatCount=\"indefinite\"/><text x=\"770\" y=\"370\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"28\" fill=\"{A}\" text-anchor=\"middle\">TELEOBIETTIVO</text></g>",
+      "voice": "Da lassù, cercare un muro largo pochi metri è come cercare uno spaghetto a cento metri di distanza. Solo un teleobiettivo lo fa comparire."
+    },
+    {
+      "kind": "text",
+      "title": "Si mimetizza",
+      "highlight": "mimetizza",
+      "icon": "mountain",
+      "body": "Pietra e terra dello stesso colore delle colline, e curve lungo le creste.",
+      "voice": "In più è fatta di pietra e terra dello stesso colore delle colline intorno. E serpeggia sulle creste, senza linee dritte."
+    },
+    {
+      "kind": "compare",
+      "title": "Cosa si vede invece",
+      "highlight": "invece",
+      "left": {
+        "label": "Sì",
+        "value": "Piste e città",
+        "icon": "check"
+      },
+      "right": {
+        "label": "No",
+        "value": "La Muraglia",
+        "icon": "cross"
+      },
+      "voice": "Gli astronauti vedono piste d'aeroporto e grandi strade, perché sono dritte e contrastano col terreno. E di notte le luci delle città."
+    },
+    {
+      "kind": "timeline",
+      "title": "Chi l'ha cercata",
+      "highlight": "cercata",
+      "events": [
+        {
+          "year": "1938",
+          "text": "Il mito circola già"
+        },
+        {
+          "year": "2003",
+          "text": "Yang Liwei: «Non ho visto la Muraglia»"
+        },
+        {
+          "year": "2004",
+          "text": "Leroy Chiao la fotografa con un teleobiettivo"
+        }
+      ],
+      "voice": "Il mito gira da quasi novant'anni. Nel duemilatre Yang Liwei, il primo astronauta cinese, disse: non l'ho vista."
+    },
+    {
+      "kind": "text",
+      "title": "La foto della prova",
+      "highlight": "prova",
+      "icon": "search",
+      "body": "Nel 2004 Leroy Chiao ne fotografò un tratto con un obiettivo da 180 mm. A occhio non l'aveva vista.",
+      "voice": "Nel duemilaquattro l'astronauta Leroy Chiao ne fotografò un pezzetto con un teleobiettivo. Ma a occhio nudo non l'aveva vista."
+    },
+    {
+      "kind": "text",
+      "title": "E dalla Luna?",
+      "highlight": "Luna",
+      "icon": "moon",
+      "body": "Ancora peggio: da lì non si vede nessuna opera umana.",
+      "voice": "E dalla Luna? Ancora peggio. L'astronauta Alan Bean, che ci è stato, ha detto che da lì non si vede nessuna opera umana."
+    },
+    {
+      "kind": "list",
+      "title": "In breve",
+      "highlight": "breve",
+      "icon": "check",
+      "items": [
+        "Falso a occhio nudo",
+        "Troppo stretta e color terra",
+        "Si vede solo in foto"
+      ],
+      "voice": "Quindi: falso. È troppo stretta e dello stesso colore del terreno. Si vede solo in foto, con un teleobiettivo."
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi ci crede ancora",
+      "voice": "Mandalo a chi ci crede ancora. E venerdì prossimo, un altro vero o falso!"
+    }
+  ]
+}

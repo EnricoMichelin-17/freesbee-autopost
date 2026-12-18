@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-18_1300_come-funziona-il-contactless",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "publish_after": "2026-12-18T13:00:00+01:00",
+  "caption": "Avvicini la carta, bip, pagato. Ma una carta non ha batteria: come fa a «parlare» col POS? 💳\nLungo il bordo della carta c'è un'antenna: una bobina di filo sottile collegata al chip. Il POS crea un campo magnetico che oscilla 13,56 milioni di volte al secondo (13,56 MHz, la frequenza dell'NFC): avvicinando la carta, il campo fa nascere una piccola corrente nella bobina e accende il chip.\nIl chip risponde con un codice nuovo per ogni pagamento: anche se qualcuno lo copiasse, non servirebbe per un secondo acquisto. Con il telefono si usa un «token», un numero sostitutivo al posto di quello vero della carta.\nIl campo si spegne in pochi centimetri: per questo bisogna avvicinare la carta a circa 4 cm. In Italia oltre 50 € di solito serve il PIN.\nLa prima carta di credito contactless su larga scala? Barclaycard, Regno Unito, 2007.\nFonte: Agenda Digitale, SumUp, Money.it.\n\nMandalo a chi paga ancora solo in contanti 👇\n#freesbee #spiegatofacile #contactless #nfc #pagamenti #tecnologia #comefunziona",
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Paghi senza toccare niente",
+      "highlight": "toccare",
+      "icon": "phone",
+      "subtitle": "Spiegato facile · Il contactless"
+    },
+    {
+      "kind": "text",
+      "title": "La carta non ha batteria",
+      "highlight": "batteria",
+      "icon": "battery",
+      "body": "Eppure dentro c'è un chip che calcola e parla col POS. Da dove prende l'energia?"
+    },
+    {
+      "kind": "figure",
+      "title": "Il POS accende la carta",
+      "highlight": "accende",
+      "caption": "Il campo del POS fa nascere corrente nella bobina della carta",
+      "viewBox": "0 0 1000 800",
+      "still": 2300,
+      "svg": "<style>*{transform-box:view-box !important;transform-origin:0 0 !important}</style><ellipse cx=\"500\" cy=\"780\" rx=\"300\" ry=\"16\" fill=\"{M}\" opacity=\".6\"/><ellipse cx=\"500\" cy=\"470\" rx=\"120\" ry=\"34\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"18 12\"><animate attributeName=\"rx\" values=\"140;420\" dur=\"1.8s\" begin=\"-0.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"40;150\" dur=\"1.8s\" begin=\"-0.0s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".9;0\" dur=\"1.8s\" begin=\"-0.0s\" repeatCount=\"indefinite\"/></ellipse><ellipse cx=\"500\" cy=\"470\" rx=\"120\" ry=\"34\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"18 12\"><animate attributeName=\"rx\" values=\"140;420\" dur=\"1.8s\" begin=\"-0.6s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"40;150\" dur=\"1.8s\" begin=\"-0.6s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".9;0\" dur=\"1.8s\" begin=\"-0.6s\" repeatCount=\"indefinite\"/></ellipse><ellipse cx=\"500\" cy=\"470\" rx=\"120\" ry=\"34\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-dasharray=\"18 12\"><animate attributeName=\"rx\" values=\"140;420\" dur=\"1.8s\" begin=\"-1.2s\" repeatCount=\"indefinite\"/><animate attributeName=\"ry\" values=\"40;150\" dur=\"1.8s\" begin=\"-1.2s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".9;0\" dur=\"1.8s\" begin=\"-1.2s\" repeatCount=\"indefinite\"/></ellipse><rect x=\"330\" y=\"450\" width=\"340\" height=\"320\" rx=\"34\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"372\" y=\"482\" width=\"256\" height=\"104\" rx=\"12\" fill=\"{AZZURRO_C}\" stroke=\"{I}\" stroke-width=\"6\"/><g><animate attributeName=\"opacity\" values=\"1;1;0;0;1;1\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><text x=\"500\" y=\"548\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"30\" fill=\"#0B0B0B\" text-anchor=\"middle\">AVVICINA</text></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><text x=\"500\" y=\"548\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"34\" fill=\"#0B0B0B\" text-anchor=\"middle\">PAGATO ✓</text></g><rect x=\"392\" y=\"606\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"470\" y=\"606\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"548\" y=\"606\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"392\" y=\"646\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"470\" y=\"646\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"548\" y=\"646\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"392\" y=\"686\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"470\" y=\"686\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"548\" y=\"686\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"392\" y=\"726\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"470\" y=\"726\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"548\" y=\"726\" width=\"60\" height=\"28\" rx=\"8\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"4\"/><path d=\"M405 470 h190\" stroke=\"{I}\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".5\"/><g><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 -70;0 40;0 40;0 -70\" keyTimes=\"0;0.35;0.75;1\" dur=\"4s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1;.45 0 .55 1\"/><rect x=\"290\" y=\"110\" width=\"420\" height=\"262\" rx=\"26\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"312\" y=\"132\" width=\"376\" height=\"218\" rx=\"20\" fill=\"none\" stroke=\"{ARANCIO}\" stroke-width=\"6\"/><rect x=\"326\" y=\"146\" width=\"348\" height=\"190\" rx=\"15\" fill=\"none\" stroke=\"{ARANCIO}\" stroke-width=\"6\"/><rect x=\"340\" y=\"160\" width=\"320\" height=\"162\" rx=\"10\" fill=\"none\" stroke=\"{ARANCIO}\" stroke-width=\"6\"/><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><circle r=\"9\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"3\"><animateMotion path=\"M312 132 H688 V350 H312 Z\" dur=\"1.2s\" begin=\"-0.00s\" repeatCount=\"indefinite\"/></circle></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><circle r=\"9\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"3\"><animateMotion path=\"M312 132 H688 V350 H312 Z\" dur=\"1.2s\" begin=\"-0.24s\" repeatCount=\"indefinite\"/></circle></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><circle r=\"9\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"3\"><animateMotion path=\"M312 132 H688 V350 H312 Z\" dur=\"1.2s\" begin=\"-0.48s\" repeatCount=\"indefinite\"/></circle></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><circle r=\"9\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"3\"><animateMotion path=\"M312 132 H688 V350 H312 Z\" dur=\"1.2s\" begin=\"-0.72s\" repeatCount=\"indefinite\"/></circle></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><circle r=\"9\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"3\"><animateMotion path=\"M312 132 H688 V350 H312 Z\" dur=\"1.2s\" begin=\"-0.96s\" repeatCount=\"indefinite\"/></circle></g><rect x=\"370\" y=\"196\" width=\"86\" height=\"68\" rx=\"10\" fill=\"{GIALLO}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M370 218 h86 M370 242 h86 M413 196 v68\" stroke=\"{I}\" stroke-width=\"4\"/><rect x=\"370\" y=\"196\" width=\"86\" height=\"68\" rx=\"10\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\" opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/></rect><path d=\"M482 300 h150 M482 326 h90\" stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".7\"/><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><path d=\"M380 396 Q413 416 446 396\" fill=\"none\" stroke=\"{A}\" stroke-width=\"8\" stroke-linecap=\"round\"/></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><path d=\"M350 418 Q413 444 476 418\" fill=\"none\" stroke=\"{A}\" stroke-width=\"8\" stroke-linecap=\"round\"/></g></g><g opacity=\"0\"><animate attributeName=\"opacity\" values=\"0;0;1;1;0;0\" keyTimes=\"0;0.33;0.4;0.72;0.78;1\" dur=\"4s\" repeatCount=\"indefinite\"/><path d=\"M760 412 V450 M745 412 h30 M745 450 h30\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"790\" y=\"446\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"40\" fill=\"{I}\">~4 CM</text></g><text x=\"770\" y=\"130\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"30\" fill=\"{I}\">BOBINA</text><path d=\"M800 145 L716 190\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"70\" y=\"120\" font-family=\"W\" font-weight=\"900\" font-stretch=\"125%\" font-size=\"30\" fill=\"{I}\">CHIP</text><path d=\"M120 135 L280 190\" stroke=\"{I}\" stroke-width=\"6\" stroke-linecap=\"round\"/>"
+    },
+    {
+      "kind": "number",
+      "number": "13,56 MHz",
+      "label": "il campo del POS oscilla 13,56 milioni di volte al secondo",
+      "icon": "wifi"
+    },
+    {
+      "kind": "steps",
+      "title": "In meno di un secondo",
+      "highlight": "secondo",
+      "steps": [
+        {
+          "icon": "wifi",
+          "text": "Il POS crea il campo"
+        },
+        {
+          "icon": "bolt",
+          "text": "La bobina accende il chip"
+        },
+        {
+          "icon": "check",
+          "text": "Il chip manda un codice"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "title": "Perché è sicuro",
+      "highlight": "sicuro",
+      "left": {
+        "label": "Banda magnetica",
+        "value": "Dati fissi",
+        "icon": "cross"
+      },
+      "right": {
+        "label": "Chip",
+        "value": "Codice usa e getta",
+        "icon": "lock"
+      }
+    },
+    {
+      "kind": "text",
+      "title": "Funziona solo da vicino",
+      "highlight": "vicino",
+      "icon": "pin",
+      "body": "Il campo si indebolisce in fretta: la carta va avvicinata a circa 4 centimetri."
+    },
+    {
+      "kind": "text",
+      "title": "E col telefono?",
+      "highlight": "telefono",
+      "icon": "phone",
+      "body": "Paga con un «token»: un numero sostitutivo al posto di quello vero della carta."
+    },
+    {
+      "kind": "number",
+      "number": "50 €",
+      "label": "in Italia, oltre questa cifra di solito serve il PIN",
+      "icon": "coin"
+    },
+    {
+      "kind": "end",
+      "title": "Ora lo sai",
+      "highlight": "sai",
+      "body": "Mandalo a chi paga ancora solo in contanti"
+    }
+  ]
+}

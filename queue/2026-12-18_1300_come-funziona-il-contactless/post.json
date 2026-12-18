@@ -1,0 +1,17 @@
+{
+  "type": "carousel",
+  "caption": "Avvicini la carta, bip, pagato. Ma una carta non ha batteria: come fa a «parlare» col POS? 💳\nLungo il bordo della carta c'è un'antenna: una bobina di filo sottile collegata al chip. Il POS crea un campo magnetico che oscilla 13,56 milioni di volte al secondo (13,56 MHz, la frequenza dell'NFC): avvicinando la carta, il campo fa nascere una piccola corrente nella bobina e accende il chip.\nIl chip risponde con un codice nuovo per ogni pagamento: anche se qualcuno lo copiasse, non servirebbe per un secondo acquisto. Con il telefono si usa un «token», un numero sostitutivo al posto di quello vero della carta.\nIl campo si spegne in pochi centimetri: per questo bisogna avvicinare la carta a circa 4 cm. In Italia oltre 50 € di solito serve il PIN.\nLa prima carta di credito contactless su larga scala? Barclaycard, Regno Unito, 2007.\nFonte: Agenda Digitale, SumUp, Money.it.\n\nMandalo a chi paga ancora solo in contanti 👇\n#freesbee #spiegatofacile #contactless #nfc #pagamenti #tecnologia #comefunziona",
+  "media": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg",
+    "07.jpg",
+    "08.jpg",
+    "09.jpg",
+    "10.jpg"
+  ],
+  "publish_after": "2026-12-18T13:00:00+01:00"
+}

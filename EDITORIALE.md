@@ -129,15 +129,30 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
 La copertina decide se uno si ferma: deve far venire voglia di sapere, non solo dire l'argomento.
 Il generatore la impagina da solo **in modo diverso per ogni rubrica**, così nella griglia del
 profilo i post non sembrano tutti uguali:
-- **Vero o falso?** → timbro "VERO O FALSO?" inclinato e sotto l'affermazione da verificare
-  (il titolo è la domanda, mai la risposta);
+- **Vero o falso?** → la figura in grande con il timbro "VERO O FALSO?" appoggiato sopra, e sotto
+  l'affermazione da verificare (il titolo è la domanda, mai la risposta); senza figura, solo il timbro grande;
 - **Quiz** → punto interrogativo gigante e la domanda;
 - copertina con `"number"` (es. `"number": "200 €"`, adatto a **Soldi in tasca**) → cifra enorme;
 - **tutte le altre** → **la figura animata del post in grande**, con il titolo sotto. Per questo la
   figura va disegnata pensando che sia anche la copertina: la cosa più strana o più bella del post,
   riconoscibile anche in piccolo. `"art": "icon"` nella copertina per usare l'icona invece della figura.
+- La copertina può avere **una figura tutta sua**: `"figure": {"viewBox", "still", "svg"}` dentro la slide
+  `cover` (es. la Muraglia che si disegna sui monti), se no usa la prima figura del post.
 - Titolo della copertina: **massimo 6–7 parole**, una domanda o un'affermazione che sorprende.
   Niente `"subtitle"`: l'etichetta della rubrica è già in alto.
+
+## Si deve VEDERE la cosa (deciso da Enrico il 18/12: "voglio animazioni")
+
+Se il post parla di una cosa, **quella cosa si vede, disegnata e animata**: un post sulla Muraglia
+mostra la Muraglia sui monti, uno sulle renne mostra la renna, uno sul GPS i satelliti in orbita.
+- Nei reel **almeno metà delle scene sono figure animate su misura** (`figure`), non testo con
+  un'icona ferma; nei caroselli almeno 3 slide `figure`. Ogni figura mostra un pezzo diverso della
+  spiegazione (il posto, la misura, il confronto, il perché), mai la stessa due volte.
+- Le scene `number` e `text` diventano figure quando si può: "400 km d'altezza" = la Stazione spaziale
+  che orbita sopra la Terra con la freccia dei 400 km, non solo il numero grande.
+- Paesaggi e scene con un fondo (cielo, prato, spazio) vanno dentro una **cornice arrotondata** con
+  contorno `{I}`, mai tagliati di netto ai bordi.
+- Movimento sempre: cose che si disegnano, girano, orbitano, cambiano colore, lenti che cercano.
 
 ## Testi a schermo
 

@@ -177,6 +177,8 @@ def cover_figure(spec: dict) -> dict | None:
     non chiede altro ("art": "icon" per tenere l'icona)."""
     if spec["slides"][0].get("art") == "icon":
         return None
+    if isinstance(spec["slides"][0].get("figure"), dict):   # figura fatta apposta per la copertina
+        return spec["slides"][0]["figure"]
     return next((x for x in spec["slides"] if x["kind"] == "figure"), None)
 
 
@@ -212,6 +214,23 @@ def cover_html(s: dict, rubrica: str, bg: str, w: int, h: int, anim: bool, D: fl
     top_free = 250 if tall else 230                       # sotto logo ed etichetta
     deco = ""
 
+    if key == "veroofalso" and fig:
+        # la cosa di cui si parla in grande, con il timbro "VERO O FALSO?" appoggiato sopra
+        size = fit(s["title"], 124 if tall else 112, 2.0, 70)
+        vb, svg = visuals.figure_svg(fig, bg)
+        freeze = ""
+        if not anim:
+            ms = float(fig.get("still", 1500))
+            freeze = (f"<script>document.getAnimations().forEach(a=>{{a.pause();a.currentTime={ms:.0f};}});"
+                      f"document.querySelectorAll('svg.fig').forEach(v=>{{v.pauseAnimations();v.setCurrentTime({ms / 1000:.3f});}});</script>")
+        stamp_c = ac if bg != R else W
+        deco = (f'<div class="stamp small" style="top:{top_free - 90}px;color:{stamp_c};border-color:{stamp_c};background:{bg}">'
+                f'VERO O FALSO?</div>')
+        body = (f'<div class="cv-col" style="top:{top_free + 90}px;bottom:{tbottom}px">'
+                f'<div class="cv-fig"><svg class="fig" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" '
+                f'overflow="visible">{svg}</svg></div>'
+                f'<div class="t cv-t" style="font-size:{size}px">{title}</div></div>{freeze}')
+        return deco, body  # il timbro fa già da etichetta della rubrica
     if key == "veroofalso":
         size = fit(s["title"], 128 if tall else 116, 2.0, 74)
         stamp_c = ac if bg != R else W
@@ -358,6 +377,7 @@ body{{margin:0;background:#000}}
 .cv-fig svg.fig *{{transform-box:fill-box}}
 .t.cv-t{{position:static;margin:0 10px 0 16px}}
 .bigq{{position:absolute;left:0;right:0;text-align:center;line-height:1;font-stretch:125%}}
+.stamp.small{{left:auto;right:56px;font-size:46px;border-width:8px;border-radius:18px;padding:14px 22px 12px;z-index:3}}
 @keyframes stamp{{from{{opacity:0;transform:scale(2.2) rotate(-14deg)}}to{{opacity:1;transform:rotate(-6deg)}}}}
 .t{{position:absolute;left:76px;right:70px;line-height:.9;letter-spacing:-1px;text-transform:uppercase}}
 .c{{text-align:center}} .t.c{{left:50px;right:50px}}

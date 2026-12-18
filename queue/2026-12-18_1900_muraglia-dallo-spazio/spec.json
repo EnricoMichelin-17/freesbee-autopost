@@ -11,7 +11,7 @@
       "highlight": "spazio",
       "icon": "globe",
       "subtitle": "Vero o falso? #2",
-      "voice": "Si dice che la Grande Muraglia cinese sia l'unica opera umana visibile dallo spazio. Vero o falso?"
+      "voice": "La Grande Muraglia è l'unica opera umana visibile dallo spazio? Vero o falso?"
     },
     {
       "kind": "text",
@@ -60,23 +60,7 @@
       "highlight": "mimetizza",
       "icon": "mountain",
       "body": "Pietra e terra dello stesso colore delle colline, e curve lungo le creste.",
-      "voice": "In più è fatta di pietra e terra dello stesso colore delle colline intorno. E serpeggia sulle creste, senza linee dritte."
-    },
-    {
-      "kind": "compare",
-      "title": "Cosa si vede invece",
-      "highlight": "invece",
-      "left": {
-        "label": "Sì",
-        "value": "Piste e città",
-        "icon": "check"
-      },
-      "right": {
-        "label": "No",
-        "value": "La Muraglia",
-        "icon": "cross"
-      },
-      "voice": "Gli astronauti vedono piste d'aeroporto e grandi strade, perché sono dritte e contrastano col terreno. E di notte le luci delle città."
+      "voice": "In più è dello stesso colore delle colline intorno, e serpeggia senza linee dritte."
     },
     {
       "kind": "timeline",
@@ -96,15 +80,7 @@
           "text": "Leroy Chiao la fotografa con un teleobiettivo"
         }
       ],
-      "voice": "Il mito gira da quasi novant'anni. Nel duemilatre Yang Liwei, il primo astronauta cinese, disse: non l'ho vista."
-    },
-    {
-      "kind": "text",
-      "title": "La foto della prova",
-      "highlight": "prova",
-      "icon": "search",
-      "body": "Nel 2004 Leroy Chiao ne fotografò un tratto con un obiettivo da 180 mm. A occhio non l'aveva vista.",
-      "voice": "Nel duemilaquattro l'astronauta Leroy Chiao ne fotografò un pezzetto con un teleobiettivo. Ma a occhio nudo non l'aveva vista."
+      "voice": "Nel duemilatre il primo astronauta cinese, Yang Liwei, disse: non l'ho vista."
     },
     {
       "kind": "text",
@@ -115,23 +91,11 @@
       "voice": "E dalla Luna? Ancora peggio. L'astronauta Alan Bean, che ci è stato, ha detto che da lì non si vede nessuna opera umana."
     },
     {
-      "kind": "list",
-      "title": "In breve",
-      "highlight": "breve",
-      "icon": "check",
-      "items": [
-        "Falso a occhio nudo",
-        "Troppo stretta e color terra",
-        "Si vede solo in foto"
-      ],
-      "voice": "Quindi: falso. È troppo stretta e dello stesso colore del terreno. Si vede solo in foto, con un teleobiettivo."
-    },
-    {
       "kind": "end",
       "title": "Ora lo sai",
       "highlight": "sai",
       "body": "Mandalo a chi ci crede ancora",
-      "voice": "Mandalo a chi ci crede ancora. E venerdì prossimo, un altro vero o falso!"
+      "voice": "Mandalo a chi ci crede ancora!"
     }
   ]
 }

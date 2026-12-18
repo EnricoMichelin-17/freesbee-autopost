@@ -172,8 +172,93 @@ def paced(text: str, a, pace: float) -> str:
     return " ".join(f'<span style="display:inline-block;{a(.3 + n * step)}">{esc(x)}</span>' for n, x in enumerate(parts))
 
 
+def cover_figure(spec: dict) -> dict | None:
+    """La figura animata del post che va anche in copertina (la prima), se c'è e se la copertina
+    non chiede altro ("art": "icon" per tenere l'icona)."""
+    if spec["slides"][0].get("art") == "icon":
+        return None
+    return next((x for x in spec["slides"] if x["kind"] == "figure"), None)
+
+
+def rubric_key(rubrica: str) -> str:
+    return re.sub(r"[^a-z]", "", rubrica.lower().split("#")[0])
+
+
+def rubric_pill(rubrica: str, bg: str, a, top: int, tall: bool) -> str:
+    """Etichetta della rubrica ben visibile in copertina: si riconosce a colpo d'occhio nella griglia."""
+    pbg, pfg = {R: (K, W), K: (R, W), W: (R, W)}[bg]
+    return (f'<div class="rpill" style="top:{top}px;background:{pbg};color:{pfg};{"font-size:40px;" if tall else ""}{a(.05)}">'
+            f'{esc(rubrica.upper())}</div>')
+
+
+def cover_html(s: dict, rubrica: str, bg: str, w: int, h: int, anim: bool, D: float, a,
+               fig: dict | None) -> tuple[str, str]:
+    """Copertina con impaginazione diversa a seconda della rubrica:
+    - Vero o falso?  → timbro "VERO O FALSO?" inclinato + l'affermazione da verificare
+    - Quiz           → punto interrogativo gigante + la domanda
+    - "number" nella copertina → cifra enorme (es. Soldi in tasca: "200 €")
+    - tutte le altre → la figura animata del post in grande (se c'è), titolo sotto
+    Il titolo sta in basso e cresce verso l'alto, così non tocca mai il disegno."""
+    fg, ac = PAL[bg]
+    tall = h > 1500
+    key = rubric_key(rubrica)
+    # Il gancio deve essere leggibile dal primo fotogramma: in copertina niente entrate lente
+    # (la figura si muove comunque)
+    a = lambda d: ""  # noqa: E731
+    D = -10.0
+    title = title_html(s["title"], s.get("highlight"), ac, anim)
+    pill = rubric_pill(rubrica, bg, a, 160 if tall else 150, tall)
+    tbottom = 150 if tall else 110
+    top_free = 250 if tall else 230                       # sotto logo ed etichetta
+    deco = ""
+
+    if key == "veroofalso":
+        size = fit(s["title"], 128 if tall else 116, 2.0, 74)
+        stamp_c = ac if bg != R else W
+        rot = "animation:stamp .55s cubic-bezier(.2,1.5,.4,1) %.2fs both;" % (D + .1) if anim else ""
+        deco = (f'<div class="stamp" style="top:{int(h * .2)}px;color:{stamp_c};border-color:{stamp_c};{rot}">'
+                f'VERO<br>O FALSO?</div>')
+        body = f'<div class="t" style="bottom:{tbottom}px;font-size:{size}px;{a(.35)}">{title}</div>'
+    elif key == "quiz":
+        size = fit(s["title"], 124 if tall else 112, 2.0, 72)
+        qc = ac if bg != R else W
+        pop = f"animation:pop .7s cubic-bezier(.2,1.4,.4,1) {D + .1:.2f}s both;" if anim else ""
+        deco = (f'<div class="bigq" style="top:{top_free - 60}px;color:{qc};font-size:{760 if tall else 620}px;{pop}">?</div>')
+        body = f'<div class="t" style="bottom:{tbottom}px;font-size:{size}px;{a(.35)}">{title}</div>'
+    elif s.get("number"):
+        num = s["number"]
+        nsize = max(180, min(420 if tall else 360, int(1700 / max(1, len(num)))))
+        size = fit(s["title"], 112 if tall else 100, 1.8, 66)
+        body = (f'<div class="t num" style="top:{top_free + 30}px;font-size:{nsize}px;line-height:.82;'
+                f'color:{ac if bg != R else W};{a(.1)}">{esc(num)}</div>'
+                f'<div class="t" style="bottom:{tbottom}px;font-size:{size}px;{a(.35)}">{title}</div>')
+    elif fig:
+        size = fit(s["title"], 124 if tall else 112, 2.0, 70)
+        vb, svg = visuals.figure_svg(fig, bg)
+        freeze = ""
+        if not anim:
+            ms = float(fig.get("still", 1500))
+            freeze = (f"<script>document.getAnimations().forEach(a=>{{a.pause();a.currentTime={ms:.0f};}});"
+                      f"document.querySelectorAll('svg.fig').forEach(v=>{{v.pauseAnimations();v.setCurrentTime({ms / 1000:.3f});}});</script>")
+        # figura e titolo in colonna: la figura prende tutto lo spazio che il titolo lascia libero
+        deco = ""
+        body = (f'<div class="cv-col" style="top:{top_free + 10}px;bottom:{tbottom}px">'
+                f'<div class="cv-fig" style="{a(.1)}"><svg class="fig" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" '
+                f'overflow="visible">{svg}</svg></div>'
+                f'<div class="t cv-t" style="font-size:{size}px;{a(.3)}">{title}</div></div>{freeze}')
+    else:
+        size = fit(s["title"], 150 if tall else 132, 2.2, 78)
+        icon = s.get("icon")
+        lsz = 520 if tall else 440
+        art = visuals.icon_svg(icon, lsz, bg, anim, D + .2) if icon else logo_svg(lsz, bg, "top")
+        deco = f'<div class="deco" style="left:{(w - lsz) // 2}px;top:{top_free + 20}px">{art}</div>'
+        body = f'<div class="t" style="bottom:{tbottom}px;font-size:{size}px;{a(.3)}">{title}</div>'
+    return deco, pill + body
+
+
 def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str | None,
-               w: int, h: int, anim: bool, transition: str, pace: float = 0.0) -> str:
+               w: int, h: int, anim: bool, transition: str, pace: float = 0.0,
+               fig: dict | None = None) -> str:
     fg, ac = PAL[bg]
     tall = h > 1500
     top = 420 if tall else 220
@@ -181,7 +266,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
     a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d}s both;") if anim else (lambda d: "")
     deco = ""
     k = s["kind"]
-    isz = 420 if tall else 300
+    isz = 420 if h > 1400 else 300
     icon = s.get("icon")
     if k in visuals.DIAGRAMS:
         size = fit(s.get("title", ""), 100 if tall else 92, 1.6, 60)
@@ -189,15 +274,8 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
                 + visuals.diagram(s, bg, w, h, top, anim, D))
         icon = None
     elif k == "cover":
-        size = fit(s["title"], 150 if tall else 132, 2.2, 78)
-        fly = f"animation:fly .9s cubic-bezier(.2,.8,.2,1) {D}s both;" if anim else ""
-        lsz = 400 if tall else 330
-        art = visuals.icon_svg(icon, lsz, bg, anim, D + .2) if icon else logo_svg(lsz, bg, "top")
-        deco = f'<div class="deco" style="right:50px;top:{230 if tall else 150}px;{fly if not icon else ""}">{art}</div>'
+        deco, body = cover_html(s, rubrica, bg, w, h, anim, D, a, fig)
         icon = None
-        body = (f'<div class="t" style="top:{h*0.38:.0f}px;font-size:{size}px;{a(.15)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
-                f'<div class="bar" style="bottom:{h*0.24:.0f}px;background:{ac};{a(.35)}"></div>'
-                f'<div class="p" style="bottom:{h*0.12:.0f}px;{"font-size:58px;" if tall else ""}{a(.5)}">{esc(s.get("subtitle", ""))}</div>')
     elif k == "text":
         size = fit(s["title"], 104 if tall else 96, 1.6, 60)
         body = (f'<div class="t" style="top:{top}px;font-size:{size}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
@@ -216,7 +294,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
         step = max(.45, pace * .8 / max(1, len(its))) if pace else .45   # le voci entrano mentre la voce le legge
         items = "".join(f'<div style="{a(.35 + n * step)}">→ {esc(x)}</div>' for n, x in enumerate(its))
         body = (f'<div class="t" style="top:{top}px;font-size:{fit(s["title"], 110, 2, 70)}px;{a(.05)}">{title_html(s["title"], s.get("highlight"), ac, anim)}</div>'
-                f'<div class="box" style="top:{top + 300 + (100 if tall else 0)}px;{"font-size:52px;" if tall else ""}border-color:{K};background:{W if bg != W else K};color:{K if bg != W else W}">{items}</div>')
+                f'<div class="box" style="top:{top + 300 + (100 if tall else 0)}px;{"font-size:52px;" if h > 1400 else ""}border-color:{K};background:{W if bg != W else K};color:{K if bg != W else W}">{items}</div>')
     elif k == "end":
         spin = f"animation:pop .7s cubic-bezier(.2,1.4,.4,1) {D}s both;" if anim else ""
         deco = f'<div class="deco" style="left:{(w - 380) // 2}px;top:{h*0.12:.0f}px;{spin}">{logo_svg(380, bg)}</div>'
@@ -257,7 +335,7 @@ def slide_html(s: dict, i: int, total: int, rubrica: str, bg: str, prev_bg: str 
  <div class="cam{" go" + str(i % 3) if anim else ""}">
  {deco}
  <div class="logo" style="color:{logo_free}">FREES<span style="color:{logo_bee}">BEE</span></div>
- <div class="rub" style="color:{logo_free}">{esc(rubrica.upper())}</div>
+ {"" if k == "cover" else f'<div class="rub" style="color:{logo_free}">{esc(rubrica.upper())}</div>'}
  {body}
  </div>
  <div class="n" style="color:{fg};opacity:.6">{page}</div>
@@ -271,11 +349,20 @@ CSS = f"""
 body{{margin:0;background:#000}}
 .s{{position:relative;overflow:hidden;font-family:W;font-weight:900;font-stretch:125%}}
 .logo{{position:absolute;top:66px;left:76px;font-size:36px;letter-spacing:2px}}
-.rub{{position:absolute;top:116px;left:76px;font-size:24px;letter-spacing:3px;opacity:.75}}
+.rub{{position:absolute;top:116px;left:76px;font-size:28px;letter-spacing:3px;opacity:.8}}
+.rpill{{position:absolute;left:76px;padding:12px 28px 14px;border-radius:999px;font-size:34px;letter-spacing:2px;line-height:1}}
+.stamp{{position:absolute;left:76px;right:76px;text-align:center;font-size:150px;line-height:.92;letter-spacing:-2px;border:16px solid;border-radius:36px;padding:40px 10px 34px;transform:rotate(-6deg)}}
+.cv-col{{position:absolute;left:60px;right:60px;display:flex;flex-direction:column;gap:46px}}
+.cv-fig{{flex:1;min-height:0;line-height:0;overflow:hidden;padding-top:20px}}
+.cv-fig svg.fig{{width:100%;height:100%;display:block;overflow:visible}}
+.cv-fig svg.fig *{{transform-box:fill-box}}
+.t.cv-t{{position:static;margin:0 10px 0 16px}}
+.bigq{{position:absolute;left:0;right:0;text-align:center;line-height:1;font-stretch:125%}}
+@keyframes stamp{{from{{opacity:0;transform:scale(2.2) rotate(-14deg)}}to{{opacity:1;transform:rotate(-6deg)}}}}
 .t{{position:absolute;left:76px;right:70px;line-height:.9;letter-spacing:-1px;text-transform:uppercase}}
 .c{{text-align:center}} .t.c{{left:50px;right:50px}}
-.p{{position:absolute;left:76px;right:76px;font-weight:600;font-stretch:100%;font-size:44px;line-height:1.3}}
-.p.big{{font-size:52px;line-height:1.32}}
+.p{{position:absolute;left:76px;right:76px;font-weight:600;font-stretch:100%;font-size:48px;line-height:1.3}}
+.p.big{{font-size:56px;line-height:1.3}}
 .n{{position:absolute;bottom:60px;right:76px;font-size:26px;letter-spacing:3px}}
 .deco{{position:absolute;line-height:0}}
 .cam{{position:absolute;inset:0}}
@@ -286,7 +373,7 @@ body{{margin:0;background:#000}}
 @keyframes cam1{{from{{transform:scale(1.06) translateX(10px)}}to{{transform:scale(1) translateX(-6px)}}}}
 @keyframes cam2{{from{{transform:scale(1) rotate(0)}}to{{transform:scale(1.06) rotate(-.6deg)}}}}
 .bar{{position:absolute;left:76px;width:160px;height:14px}}
-.box{{position:absolute;left:76px;right:76px;border-radius:40px;border:6px solid;padding:44px 54px;font-weight:700;font-stretch:100%;font-size:44px;line-height:1.55}}
+.box{{position:absolute;left:76px;right:76px;border-radius:40px;border:6px solid;padding:44px 54px;font-weight:700;font-stretch:100%;font-size:48px;line-height:1.5}}
 .pill{{display:inline-block;padding:16px 40px;border-radius:999px;font-size:32px;letter-spacing:2px}}
 .hl{{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 96%;background-size:0 8px;animation:ul .5s ease-out 1.1s forwards}}
 .tr{{position:absolute;left:0;top:0;width:100%;height:100%;z-index:9;pointer-events:none}}
@@ -341,6 +428,7 @@ KIN_CSS = """
 .frame .tr.up,.frame .tr.down{height:2112px}
 .frame .tr.down{top:-192px}
 .frame .p.big{display:none}
+.frame .fig-c{display:none}
 .pat{position:absolute;inset:-240px;opacity:.09;background-image:radial-gradient(currentColor 4px,transparent 4.5px);
  background-size:64px 64px;animation:pat 3s linear infinite}
 @keyframes pat{from{transform:translate(0,0)}to{transform:translate(64px,128px)}}
@@ -574,8 +662,10 @@ def render_carousel(spec: dict, out: Path, pw) -> list[str]:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={"width": 1080, "height": 1350})
     names = []
+    fig = cover_figure(spec)
     for i, s in enumerate(slides):
-        load(page, doc(slide_html(s, i, len(slides), spec["rubrica"], bgs[i], None, 1080, 1350, False, "")))
+        load(page, doc(slide_html(s, i, len(slides), spec["rubrica"], bgs[i], None, 1080, 1350, False, "",
+                                  fig=fig if i == 0 else None)))
         page.wait_for_timeout(250)
         png = out / f"_{i}.png"
         page.screenshot(path=str(png))
@@ -638,6 +728,11 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
                   f"accorcia il testo o dividila in due scene, se no il video si ferma troppo su un punto")
         voices.append((wav, vdur, groups, secs))
     total = sum(v[3] for v in voices)
+    max_total = 40 if rubric_key(spec["rubrica"]) == "losapevi" else 60
+    if total > max_total:
+        print(f"[attenzione] reel di {total:.0f}s, oltre {max_total}s per «{spec['rubrica']}»: "
+              f"togli scene o accorcia le voci (chi non segue la pagina molla presto)")
+    fig = cover_figure(spec)
     # "whoosh" a ogni cambio scena
     whoosh = tmp / "whoosh.wav"
     ff("-f", "lavfi", "-i", "anoisesrc=d=0.45:c=pink:a=0.6:r=44100", "-af",
@@ -647,9 +742,12 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
     offset = 0.0
     for i, s in enumerate(slides):
         wav, vdur, groups, secs = voices[i]
+        # la copertina usa tutta l'altezza (non ha sottotitoli sotto)
         inner = slide_html(s, i, len(slides), spec["rubrica"], bgs[i], bgs[i - 1] if i else None,
-                           1080, KIN_H, True, TRANSITIONS[i % len(TRANSITIONS)], pace=vdur)
-        html_scene, js = kinetic_scene(inner, bgs[i], groups, lead, offset, total)
+                           1080, 1920 if i == 0 else KIN_H, True, TRANSITIONS[i % len(TRANSITIONS)], pace=vdur,
+                           fig=fig if i == 0 else None)
+        # In copertina il titolo è già il gancio: niente sottotitoli che ripetono le stesse parole
+        html_scene, js = kinetic_scene(inner, bgs[i], [] if i == 0 else groups, lead, offset, total)
         offset += secs
         load(page, doc(html_scene, anim=True, extra_js=js))
         page.wait_for_timeout(150)
@@ -671,7 +769,8 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
             raise RuntimeError(f"ffmpeg ha fallito sulla scena {i}")
         clips.append(clip)
         if i == 0:
-            load(page, doc(slide_html(s, 0, len(slides), spec["rubrica"], bgs[0], None, 1080, 1920, False, "")))
+            load(page, doc(slide_html(s, 0, len(slides), spec["rubrica"], bgs[0], None, 1080, 1920, False, "",
+                                      fig=fig)))
             page.wait_for_timeout(200)
             page.screenshot(path=str(tmp / "cover.png"))
     browser.close()

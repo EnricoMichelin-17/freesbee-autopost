@@ -198,6 +198,7 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
     """HTML della parte "schema" di una slide (sotto il titolo)."""
     fg, ac = {K: (W, R), R: (W, K), W: (K, R)}[bg]
     tall = h > 1500
+    big = h > 1400   # anche le scene dei reel (alte 1440 sopra i sottotitoli): testi grandi
     a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d:.2f}s both;") if anim else (lambda d: "")
     k = s["kind"]
     y0 = top + (330 if tall else 250)
@@ -213,7 +214,7 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             val = esc(c.get("value", ""))
             cols.append(f'''<div class="cmp" style="background:{card_bg};color:{card_fg};{a(.3 + n * .6)}">
  <div class="cmp-i">{ic}</div><div class="cmp-v" style="font-size:{min(120 if tall else 84, 540 // max(1, len(str(c.get("value", "")))))}px"{_count_attr(c.get("value", ""), anim)}>{val}</div>
- <div class="cmp-l" style="{"font-size:46px;" if tall else ""}">{esc(c.get("label", ""))}</div></div>''')
+ <div class="cmp-l" style="{"font-size:46px;" if big else ""}">{esc(c.get("label", ""))}</div></div>''')
         vs = f'<div class="vs" style="background:{fg};color:{bg};{a(.6)}">VS</div>'
         hh = 900 if tall else 600
         return f'<div class="cmpw" style="top:{y0}px;height:{hh}px">{cols[0]}{vs}{cols[1]}</div>'
@@ -230,8 +231,8 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             vtxt = f"{b.get('value')}{s.get('unit', '')}"
             rows.append(f'''<div class="br" style="{"margin-bottom:80px;" if tall else ""}{a(.2 + n * .3)}"><div class="br-l">{esc(b.get("label", ""))}</div>
  <div class="br-t"><div class="br-f" style="{"height:120px;" if tall else ""}width:{pct:.1f}%;background:{col};{grow}"></div>
- <div class="br-v" style="{"font-size:72px;" if tall else ""}"{_count_attr(vtxt, anim)}>{esc(vtxt)}</div></div></div>''')
-        return f'<div class="brw" style="top:{y0}px;{"font-size:46px;" if tall else ""}">{"".join(rows)}</div>'
+ <div class="br-v" style="{"font-size:72px;" if big else ""}"{_count_attr(vtxt, anim)}>{esc(vtxt)}</div></div></div>''')
+        return f'<div class="brw" style="top:{y0}px;{"font-size:46px;" if big else ""}">{"".join(rows)}</div>'
     if k == "steps":
         steps = s.get("steps", [])[:4]
         n = len(steps)
@@ -243,7 +244,7 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             d = D + .3 + j * .7
             ic = icon_svg(st.get("icon", ""), isz, bg, anim, d) or f'<div class="stn" style="background:{ac};color:{bg if bg != R else W}">{j + 1}</div>'
             out.append(f'''<div class="st" style="top:{y:.0f}px;{a(j * .7 + .2)}"><div class="st-i" style="width:{isz}px">{ic}</div>
- <div class="st-t" style="{"font-size:50px;" if tall else ""}">{esc(st.get("text", ""))}</div></div>''')
+ <div class="st-t" style="{"font-size:50px;" if big else ""}">{esc(st.get("text", ""))}</div></div>''')
             if j < n - 1:
                 draw = f"animation:dash .6s ease-out {d + .45:.2f}s both;" if anim else ""
                 out.append(f'<svg class="st-a" style="top:{y + isz + 6:.0f}px;left:{76 + isz / 2 - 20:.0f}px;{draw}" width="40" height="{max(10, gap - isz - 12):.0f}" '
@@ -260,7 +261,7 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             d = .3 + j * .6
             out.append(f'''<div class="tl-d" style="top:{y + 4:.0f}px;background:{ac};border-color:{fg};{('animation:pop .5s cubic-bezier(.2,1.4,.4,1) ' + f'{D + d:.2f}s both;') if anim else ''}"></div>
  <div class="tl-e" style="top:{y - 14:.0f}px;{a(d)}"><div class="tl-y" style="color:{ac if bg != R else W}">{esc(e.get("year", ""))}</div>
- <div class="tl-t" style="{"font-size:46px;" if tall else ""}">{esc(e.get("text", ""))}</div></div>''')
+ <div class="tl-t" style="{"font-size:46px;" if big else ""}">{esc(e.get("text", ""))}</div></div>''')
         return "".join(out)
     if k == "ratio":
         of = max(1, min(100, int(s.get("of", 10))))
@@ -279,9 +280,9 @@ def diagram(s: dict, bg: str, w: int, h: int, top: int, anim: bool, D: float) ->
             pop = f"animation:pop .4s cubic-bezier(.2,1.4,.4,1) {d:.2f}s both;" if anim else ""
             ic = icon_svg(icon, size, bg, False)
             cells.append(f'<div class="rc" style="opacity:{op}"><div style="{pop}">{ic or "<div class=dot></div>"}</div></div>')
-        big = f'<div class="rt-n" style="{"font-size:170px;" if tall else ""}color:{ac if bg != R else W};{a(.2)}">{val} <span>su</span> {of}</div>'
-        return (f'<div class="rt" style="top:{y0 - 20}px">{big}<div class="rg" style="grid-template-columns:repeat({cols},{size}px)">{"".join(cells)}</div>'
-                f'<div class="rt-l" style="{a(1.6)}{"font-size:52px;" if tall else ""}">{esc(s.get("label", ""))}</div></div>')
+        head = f'<div class="rt-n" style="{"font-size:170px;" if tall else ""}color:{ac if bg != R else W};{a(.2)}">{val} <span>su</span> {of}</div>'
+        return (f'<div class="rt" style="top:{y0 - 20}px">{head}<div class="rg" style="grid-template-columns:repeat({cols},{size}px)">{"".join(cells)}</div>'
+                f'<div class="rt-l" style="{a(1.6)}{"font-size:52px;" if big else ""}">{esc(s.get("label", ""))}</div></div>')
     if k == "figure":
         return figure(s, bg, w, h, y0 - (30 if tall else 40), anim, D)
     raise ValueError(f"schema sconosciuto: {k}")
@@ -334,6 +335,7 @@ def figure_svg(s: dict, bg: str) -> tuple[str, str]:
 def figure(s: dict, bg: str, w: int, h: int, y0: int, anim: bool, D: float) -> str:
     """Figura disegnata su misura (oggetto vero che si muove), sotto il titolo, con didascalia in basso."""
     tall = h > 1500
+    big = h > 1400
     vb, body = figure_svg(s, bg)
     a = (lambda d: f"animation:in .6s cubic-bezier(.2,.8,.2,1) {D + d:.2f}s both;") if anim else (lambda d: "")
     cap = s.get("caption", "")
@@ -344,7 +346,7 @@ def figure(s: dict, bg: str, w: int, h: int, y0: int, anim: bool, D: float) -> s
         ms = float(s.get("still", 1500))
         freeze = (f"<script>document.getAnimations().forEach(a=>{{a.pause();a.currentTime={ms:.0f};}});"
                   f"document.querySelectorAll('svg.fig').forEach(v=>{{v.pauseAnimations();v.setCurrentTime({ms / 1000:.3f});}});</script>")
-    capd = (f'<div class="fig-c" style="top:{y0 + hh + 24}px;{"font-size:50px;" if tall else ""}{a(.5)}">{esc(cap)}</div>'
+    capd = (f'<div class="fig-c" style="top:{y0 + hh + 24}px;{"font-size:50px;" if big else ""}{a(.5)}">{esc(cap)}</div>'
             if cap else "")
     return (f'<div class="fig-w" style="top:{y0}px;height:{hh}px;{a(.25)}">'
             f'<svg class="fig" viewBox="{vb}" preserveAspectRatio="xMidYMid meet" overflow="visible">{body}</svg></div>'
@@ -357,7 +359,7 @@ CSS = """
 .fig-w{position:absolute;left:60px;right:60px;line-height:0}
 .fig-w svg.fig{width:100%;height:100%;display:block;overflow:visible}
 .fig-w svg.fig *{transform-box:fill-box}
-.fig-c{position:absolute;left:76px;right:76px;text-align:center;font-weight:700;font-stretch:100%;font-size:40px;line-height:1.25}
+.fig-c{position:absolute;left:76px;right:76px;text-align:center;font-weight:700;font-stretch:100%;font-size:48px;line-height:1.2}
 .ico{display:block;overflow:visible}
 .ico .mv,.ico .dr{transform-box:fill-box;transform-origin:center}
 .m-orbit .mv{animation:orbit 3s linear infinite}
@@ -433,9 +435,9 @@ CSS = """
 .cmp{flex:1;min-width:0;border-radius:40px;padding:40px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
 .cmp-i{line-height:0}
 .cmp-v{font-size:84px;line-height:.95;letter-spacing:-1px}
-.cmp-l{font-weight:700;font-stretch:100%;font-size:38px;line-height:1.2}
+.cmp-l{font-weight:700;font-stretch:100%;font-size:44px;line-height:1.2}
 .vs{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;z-index:2}
-.brw{position:absolute;left:76px;right:76px;font-size:40px}
+.brw{position:absolute;left:76px;right:76px;font-size:46px}
 .br{margin-bottom:44px}
 .br-l{font-weight:700;font-stretch:100%;margin-bottom:12px}
 .br-t{display:flex;align-items:center;gap:20px}
@@ -443,19 +445,19 @@ CSS = """
 .br-v{font-size:52px;white-space:nowrap}
 .st{position:absolute;left:76px;right:76px;display:flex;align-items:center;gap:40px}
 .st-i{line-height:0;flex:none;display:flex;justify-content:center}
-.st-t{font-weight:700;font-stretch:100%;font-size:42px;line-height:1.25}
+.st-t{font-weight:700;font-stretch:100%;font-size:48px;line-height:1.25}
 .stn{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:60px;line-height:1}
 .st-a{position:absolute}
 .tl{position:absolute;left:104px;width:10px;transform-origin:top;border-radius:5px}
 .tl-d{position:absolute;left:84px;width:50px;height:50px;border-radius:50%;border:8px solid;box-sizing:border-box}
 .tl-e{position:absolute;left:172px;right:76px}
 .tl-y{font-size:64px;line-height:1}
-.tl-t{font-weight:700;font-stretch:100%;font-size:38px;line-height:1.25;margin-top:8px}
+.tl-t{font-weight:700;font-stretch:100%;font-size:44px;line-height:1.25;margin-top:8px}
 .rt{position:absolute;left:76px;right:76px}
 .rt-n{font-size:120px;line-height:1;margin-bottom:36px}
 .rt-n span{font-size:60px}
 .rg{display:grid;gap:10px}
 .rc{line-height:0}
 .rc .dot{width:100%;aspect-ratio:1;border-radius:50%;background:currentColor}
-.rt-l{font-weight:700;font-stretch:100%;font-size:44px;line-height:1.3;margin-top:40px}
+.rt-l{font-weight:700;font-stretch:100%;font-size:48px;line-height:1.3;margin-top:40px}
 """

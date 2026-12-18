@@ -16,9 +16,9 @@ Su Instagram contano soprattutto: tempo di visione (meglio reel brevi che si rig
 
 | Ora (Italia) | Rubrica | Argomenti | Formato |
 |---|---|---|---|
-| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 35–60 s (7–10 scene) |
+| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 25–40 s (5–7 scene) |
 | 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, scoperte e fenomeni del momento. | Carosello 10 slide (il massimo) |
-| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 45–90 s (8–12 scene) |
+| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 40–60 s (6–9 scene) |
 
 Tema delle 19:00 (giorno della settimana, fuso Europe/Rome):
 
@@ -67,8 +67,10 @@ Ogni post deve far capire la cosa a chi non ne sa niente, anche se viene più lu
   un esempio concreto o un numero che colpisce → cosa cambia per chi guarda;
 - la **figura animata** è il centro della spiegazione: la voce la commenta mentre si muove
   (scena più lunga, 6–12 secondi), e se il meccanismo ha più fasi si possono usare 2 figure;
-- meglio un post più lungo e chiaro che uno corto e vuoto: durata e numero di slide indicati
-  sopra sono una guida, non un tetto (il carosello resta al massimo a 10 slide).
+- **reel corti** (deciso da Enrico il 18/12): chi non segue ancora la pagina molla dopo pochi secondi,
+  quindi nei reel si tiene solo il cuore della spiegazione, al massimo 40 s per "Lo sapevi?" e 60 s
+  per il tema delle 19 (il generatore avvisa se si sfora). Gli approfondimenti vanno nel carosello
+  delle 13, che è fatto per essere salvato (fino a 10 slide).
 - Ultima slide (`end`): invito a **mandarlo a qualcuno** ("Mandalo a chi pensa di sapere tutto", "Taggane uno di Napoli"): gli invii sono il segnale che porta più persone nuove.
 - **Didascalia**: 1 riga gancio, 2–4 righe di spiegazione, `Fonte: …`, poi 5–8 hashtag
   (sempre `#freesbee`). Massimo 2200 caratteri.
@@ -121,6 +123,35 @@ come funziona la cosa: un disegno fatto apposta per quel post, non un'icona gene
   Nei caroselli `"still"` è l'istante (ms) più chiaro da fotografare.
 - **Controllo**: guarda l'anteprima e, nei reel, 3–4 fotogrammi della scena della figura: niente
   parti che si compenetrano, nulla fuori area, la didascalia non tocca il disegno.
+
+## Copertina (decisa da Enrico il 18/12)
+
+La copertina decide se uno si ferma: deve far venire voglia di sapere, non solo dire l'argomento.
+Il generatore la impagina da solo **in modo diverso per ogni rubrica**, così nella griglia del
+profilo i post non sembrano tutti uguali:
+- **Vero o falso?** → timbro "VERO O FALSO?" inclinato e sotto l'affermazione da verificare
+  (il titolo è la domanda, mai la risposta);
+- **Quiz** → punto interrogativo gigante e la domanda;
+- copertina con `"number"` (es. `"number": "200 €"`, adatto a **Soldi in tasca**) → cifra enorme;
+- **tutte le altre** → **la figura animata del post in grande**, con il titolo sotto. Per questo la
+  figura va disegnata pensando che sia anche la copertina: la cosa più strana o più bella del post,
+  riconoscibile anche in piccolo. `"art": "icon"` nella copertina per usare l'icona invece della figura.
+- Titolo della copertina: **massimo 6–7 parole**, una domanda o un'affermazione che sorprende.
+  Niente `"subtitle"`: l'etichetta della rubrica è già in alto.
+
+## Testi a schermo
+
+- **Mai lo stesso testo due volte nello stesso momento.** Nei reel la voce è già scritta nei
+  sottotitoli grandi: il titolo della scena è breve (2–5 parole) e dice una cosa diversa, non
+  la frase letta. In copertina non ci sono sottotitoli (il titolo è già il gancio). Nei reel la
+  didascalia sotto la figura (`"caption"`) non si vede: serve solo nei caroselli.
+- **Poche parole, grandi.** Didascalie delle figure e testi negli schemi: al massimo ~8 parole.
+  Se serve dire di più, una slide in più.
+- **Ordine delle scene vario**: non sempre copertina → testo → confronto → figura → … Ogni post
+  parte in modo diverso dal precedente (per esempio subito con la figura, con un numero, con un
+  confronto) e usa almeno un tipo di scena diverso da quelli del post precedente della stessa ora.
+- Prima di generare, controlla la grafica con `python generator/anteprima.py spec.json anteprima.jpg`
+  (pochi secondi, senza voce): copertina e un fotogramma di ogni scena.
 
 ## Reel: voce, ritmo e musica
 

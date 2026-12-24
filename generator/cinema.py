@@ -15,6 +15,7 @@ spec.json (stesso formato dei reel normali, con "style": "cinema"):
     {"photo": "luna", "look": "full" | "cutout", "focus": [0.5, 0.4],
      "voice": "Tre astronauti partono per la *Luna*.",    # *parola* = parola gigante
      "words": "center" | "low",                             # low = parole in basso, se il soggetto sta al centro
+     "transition": "whip" | "whipv" | "zoom" | "redwipe" | "glitch" | "shutter",   # facoltativa: di default cambia da sola
     }
   ]
 }
@@ -111,13 +112,16 @@ body{margin:0;background:#000}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 30%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.75) 100%)}
 .disc{position:absolute;border-radius:50%;background:#E3170A}
 .cut{position:absolute;background-size:contain;background-repeat:no-repeat;background-position:center bottom}
-.words{position:absolute;left:60px;right:60px;top:330px;height:880px;display:flex;flex-direction:column;justify-content:center;
+.words{position:absolute;left:100px;right:130px;top:330px;height:880px;display:flex;flex-direction:column;justify-content:center;
  align-items:center;text-align:center;z-index:30;text-shadow:0 6px 40px rgba(0,0,0,.8)}
 .ln{display:flex;flex-wrap:wrap;justify-content:center;line-height:1}
 .w{display:inline-block;opacity:0;will-change:transform;margin-left:.12em !important;margin-right:.12em !important}
 .w.s{font-weight:300;font-stretch:100%;font-size:84px;color:rgba(255,255,255,.92);margin:8px 0}
-.w.b{font-weight:900;font-stretch:110%;font-size:200px;letter-spacing:-6px;margin:-6px 0}
+.w.b{font-weight:900;font-stretch:110%;font-size:200px;letter-spacing:-6px;margin:-6px 0;white-space:nowrap}
+.w .l{display:inline-block;will-change:transform}
 .w.m{font-weight:800;font-stretch:105%;font-size:120px;letter-spacing:-2px;margin:4px 0}
+.oncut .w.b.red{background:#0a0606}
+.w.s,.w.m{text-shadow:0 0 18px rgba(0,0,0,.95),0 4px 40px rgba(0,0,0,.9)}
 .w.b.red{background:#E3170A;color:#fff;padding:6px 34px 22px;border-radius:14px;text-shadow:none;margin-top:14px;margin-bottom:14px}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:45;pointer-events:none}
 .brand{position:absolute;left:70px;top:110px;z-index:60;font-weight:900;font-stretch:125%;font-size:34px;letter-spacing:3px;
@@ -130,31 +134,85 @@ body{margin:0;background:#000}
 .ttl em{font-style:normal;background:#E3170A;padding:0 18px 8px;border-radius:12px;text-shadow:none;
  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cover .ttl{display:block}
+#cam{position:absolute;inset:0}
+#layers{position:absolute;inset:0}
+.disc.ring{background:none;border:6px solid #E3170A}
+.wipe{position:absolute;top:-10%;height:120%;left:0;width:70%;background:#E3170A;z-index:44;pointer-events:none;
+ box-shadow:-120px 0 0 #0a0606,-160px 0 0 #E3170A}
+.bar{position:absolute;left:0;right:0;height:0;background:#050101;z-index:44}
+.bar.t{top:0}.bar.b{bottom:0}
+.leak{position:absolute;left:-200px;top:200px;width:1400px;height:1400px;z-index:41;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:radial-gradient(closest-side,rgba(255,60,20,.85),rgba(227,23,10,.35) 45%,transparent 75%)}
 """
 
 JS = """
 const D = DATA;
 const $ = s => document.querySelector(s);
-const pv = $('.pv'), wordsEl = $('.words'), flash = $('.flash'), grain = $('.grain');
-let cur = -1, curG = -2;
-const ease = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
-const back = p => { p = Math.min(1, Math.max(0, p)); const c = 2.4; p -= 1; return 1 + (c + 1) * p * p * p + c * p * p; };
-function buildScene(i) {
-  const S = D.scenes[i];
-  pv.innerHTML = '';
+const layers = $('#layers'), wordsEl = $('.words'), flash = $('.flash'), grain = $('.grain'),
+      cam = $('#cam'), wipe = $('.wipe'), barT = $('.bar.t'), barB = $('.bar.b'), leak = $('.leak');
+const TR = ['whip', 'zoom', 'redwipe', 'glitch', 'shutter', 'whipv', 'zoom', 'redwipe'];
+const TDUR = 380;
+let curG = -2, curScene = -1;
+const clamp = p => Math.min(1, Math.max(0, p));
+const ease = p => 1 - Math.pow(1 - clamp(p), 3);
+const inout = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const back = p => { p = clamp(p); const c = 2.4; p -= 1; return 1 + (c + 1) * p * p * p + c * p * p; };
+const rnd = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+// ogni scena ha il suo livello, così nelle transizioni si vedono la vecchia e la nuova insieme
+const els = D.scenes.map((S, i) => {
+  const el = document.createElement('div'); el.className = 'pv'; el.style.visibility = 'hidden';
   if (S.look === 'cutout') {
-    const d = document.createElement('div'); d.className = 'disc';
-    const r = 900; d.style.cssText = `width:${r}px;height:${r}px;left:${(1080 - r) / 2}px;top:640px`;
-    const c = document.createElement('div'); c.className = 'cut';
-    c.style.cssText = `left:60px;right:60px;top:520px;bottom:300px;background-image:url(${S.src})`;
-    pv.append(d, c);
+    el.innerHTML = `<div class="disc" style="width:900px;height:900px;left:90px;top:640px"></div>` +
+      `<div class="disc ring" style="width:1040px;height:1040px;left:20px;top:570px"></div>` +
+      `<div class="cut" style="left:60px;right:60px;top:520px;bottom:300px;background-image:url(${S.src})"></div>`;
   } else {
-    const p = document.createElement('div'); p.className = 'ph'; p.style.backgroundImage = `url(${S.src})`;
-    const sh = document.createElement('div'); sh.className = 'shade';
-    pv.append(p, sh);
+    el.innerHTML = `<div class="ph" style="background-image:url(${S.src})"></div><div class="shade"></div>`;
+  }
+  layers.appendChild(el);
+  // tagli interni: un salto di inquadratura ogni ~1,7 s, agganciato all'inizio di un gruppo di parole
+  const cuts = [0]; let last = 0;
+  S.groups.forEach(g => { const t = g.s + D.lead; if (t - last > 1600 && S.dur - t > 900) { cuts.push(t); last = t; } });
+  S.cuts = cuts;
+  return el;
+});
+// inquadrature dei tagli: zoom e punto diversi a ogni salto
+const FR = [[1.06, 0, 0], [1.32, -60, 40], [1.18, 70, -30], [1.42, 30, 90], [1.12, -40, -60]];
+function sceneStyle(i, local) {
+  const S = D.scenes[i], el = els[i], p = local / S.dur;
+  let k = 0; for (let n = 0; n < S.cuts.length; n++) if (local >= S.cuts[n]) k = n;
+  const sinceCut = local - S.cuts[k];
+  const ph = el.querySelector('.ph');
+  if (ph) {
+    const [z, x, y] = FR[(k + i) % FR.length];
+    const drift = sinceCut / 1000;
+    const punch = k > 0 ? 0.06 * Math.max(0, 1 - sinceCut / 220) : 0;   // piccolo colpo di zoom al taglio
+    ph.style.transform = `scale(${z + 0.03 * drift + punch}) translate(${x + (i % 2 ? -1 : 1) * 10 * drift}px,${y - 6 * drift}px)`;
+  }
+  const discs = el.querySelectorAll('.disc'), cut = el.querySelector('.cut');
+  if (discs.length) {
+    discs[0].style.transform = `scale(${0.5 + 0.5 * back(local / 650) + 0.04 * p + (k > 0 ? 0.05 * Math.max(0, 1 - sinceCut / 250) : 0)})`;
+    discs[1].style.transform = `scale(${0.6 + 0.5 * ease((local - 150) / 900)})`;
+    discs[1].style.opacity = (0.6 * (1 - ease((local - 150) / 900))).toFixed(3);
+  }
+  if (cut) {
+    const zk = [1, 1.14, 1.06][k % 3];
+    cut.style.transform = `translateY(${(1 - ease(local / 700)) * 260 - 24 * p}px) scale(${zk + 0.05 * p}) rotate(${(1 - ease(local / 700)) * -4}deg)`;
   }
 }
-function renderGroup(G) {
+function fitWords() {
+  const W = wordsEl.clientWidth, H = wordsEl.clientHeight;
+  wordsEl.querySelectorAll('.ln').forEach(ln => {
+    if (ln.scrollWidth > W) {
+      const f = W / ln.scrollWidth * 0.98;
+      ln.querySelectorAll('.w').forEach(w => { w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * f) + 'px'; });
+    }
+  });
+  if (wordsEl.scrollHeight > H) {
+    const f = H / wordsEl.scrollHeight * 0.98;
+    wordsEl.querySelectorAll('.w').forEach(w => { w.style.fontSize = (parseFloat(getComputedStyle(w).fontSize) * f) + 'px'; });
+  }
+}
+function renderGroup(G, i) {
   if (!G) { wordsEl.innerHTML = ''; return; }
   const hasBig = G.w.some(w => w.b);
   let html = '', line = [];
@@ -162,39 +220,105 @@ function renderGroup(G) {
   G.w.forEach((w, n) => {
     const t = w.t.replace(/[<>&*]/g, '');
     const cls = hasBig ? (w.b ? 'b' + (w.red ? ' red' : '') : 's') : 'm';
-    const span = `<span class="w ${cls}" data-n="${n}">${t}</span>`;
+    const inner = w.b ? [...t].map((c, j) => `<span class="l" data-j="${j}">${c}</span>`).join('') : t;
+    const span = `<span class="w ${cls}" data-n="${n}">${inner}</span>`;
     if (w.b) { flush(); line.push(span); flush(); } else line.push(span);
   });
   flush();
   wordsEl.innerHTML = html;
+  fitWords();
 }
 window.setT = (ms) => {
   let i = 0;
   for (let n = 0; n < D.scenes.length; n++) if (ms >= D.scenes[n].start) i = n;
-  const S = D.scenes[i];
-  if (i !== cur) { buildScene(i); cur = i; curG = -2; wordsEl.style.top = S.pos === 'low' ? '980px' : ''; wordsEl.style.height = S.pos === 'low' ? '560px' : ''; }
-  const local = ms - S.start, v = local - D.lead, p = local / S.dur;
-  const ph = pv.querySelector('.ph');
-  if (ph) { const z = 1.05 + 0.13 * p, dx = (i % 2 ? -1 : 1) * 24 * p; ph.style.transform = `scale(${z}) translate(${dx}px,${-14 * p}px)`; }
-  const disc = pv.querySelector('.disc'), cut = pv.querySelector('.cut');
-  if (disc) disc.style.transform = `scale(${0.6 + 0.4 * back(local / 600) + 0.04 * p})`;
-  if (cut) cut.style.transform = `translateY(${(1 - ease(local / 700)) * 200 - 20 * p}px) scale(${1 + 0.06 * p})`;
-  flash.style.opacity = i > 0 ? Math.max(0, 0.5 - local / 260).toFixed(3) : 0;
-  pv.style.transform = `scale(${1 + 0.06 * Math.max(0, 1 - local / 320)})`;
+  const S = D.scenes[i], local = ms - S.start, v = local - D.lead;
+  if (i !== curScene) {
+    curScene = i; curG = -2;
+    const pos = S.pos === 'low' ? ['980px', '560px'] : S.look === 'cutout' ? ['200px', '430px'] : ['', ''];
+    wordsEl.style.top = pos[0]; wordsEl.style.height = pos[1];
+    wordsEl.classList.toggle('oncut', S.look === 'cutout');
+  }
+  // --- livelli e transizione
+  const tr = D.cover || i === 0 ? 'none' : (S.tr || TR[(i - 1) % TR.length]);
+  const tp = local / TDUR, inTr = tr !== 'none' && tp < 1;
+  els.forEach((el, n) => {
+    el.style.visibility = (n === i || (inTr && n === i - 1)) ? 'visible' : 'hidden';
+    el.style.transform = ''; el.style.filter = ''; el.style.clipPath = ''; el.style.opacity = ''; el.style.zIndex = n === i ? 2 : 1;
+  });
+  sceneStyle(i, local);
+  if (inTr) sceneStyle(i - 1, ms - D.scenes[i - 1].start);
+  const cur = els[i], prev = els[i - 1], e = inout(tp);
+  wipe.style.transform = 'translateX(-200%)'; barT.style.height = barB.style.height = '0px';
+  let fl = 0;
+  if (inTr) {
+    const blur = Math.sin(Math.PI * clamp(tp)) * 34;
+    if (tr === 'whip' || tr === 'whipv') {
+      const ax = tr === 'whip' ? 'X' : 'Y', L = tr === 'whip' ? 1080 : 1920;
+      prev.style.transform = `translate${ax}(${-e * L}px)`; cur.style.transform = `translate${ax}(${(1 - e) * L}px)`;
+      prev.style.filter = cur.style.filter = `blur(${blur}px)`;
+    } else if (tr === 'zoom') {
+      prev.style.transform = `scale(${1 + 2.2 * e})`; prev.style.opacity = 1 - e; prev.style.filter = `blur(${blur}px)`;
+      cur.style.transform = `scale(${0.6 + 0.4 * e})`; cur.style.filter = `blur(${blur * .6}px)`;
+      prev.style.zIndex = 3;
+    } else if (tr === 'redwipe') {
+      wipe.style.transform = `translateX(${-150 + 300 * e}%) skewX(-18deg)`;
+      cur.style.clipPath = `inset(0 ${100 - clamp(e * 1.6 - .3) * 100}% 0 0)`;
+    } else if (tr === 'glitch') {
+      const j = Math.floor(local / 40);
+      const dx = (rnd(j) - .5) * 120, show = rnd(j + 7) > .45 ? cur : prev;
+      prev.style.visibility = show === prev ? 'visible' : 'hidden';
+      show.style.transform = `translateX(${dx}px)`;
+      show.style.filter = `drop-shadow(${18 * (1 - tp)}px 0 0 rgba(227,23,10,.9)) drop-shadow(${-18 * (1 - tp)}px 0 0 rgba(0,220,255,.55))`;
+      const a = rnd(j + 3) * 80, b = a + 6 + rnd(j + 5) * 18;
+      show.style.clipPath = rnd(j + 11) > .5 ? 'none' : `polygon(0 0,100% 0,100% ${a}%,0 ${a}%,0 ${b}%,100% ${b}%,100% 100%,0 100%)`;
+    } else if (tr === 'shutter') {
+      const h = (tp < .5 ? inout(tp * 2) : 1 - inout((tp - .5) * 2)) * 960;
+      barT.style.height = barB.style.height = h + 'px';
+      if (tp < .5) prev.style.zIndex = 3;
+    }
+    fl = tr === 'zoom' ? 0.35 * Math.sin(Math.PI * clamp(tp)) : 0;
+  }
+  flash.style.opacity = fl.toFixed(3);
+  // luce rossa che passa a ogni cambio scena
+  const lp = i > 0 ? local / 900 : 1;
+  leak.style.opacity = (lp < 1 ? 0.55 * Math.sin(Math.PI * lp) : 0).toFixed(3);
+  leak.style.transform = `translateX(${-300 + 600 * clamp(lp)}px)`;
+  // --- parole
   let g = -1;
   for (let n = 0; n < S.groups.length; n++) if (v >= S.groups[n].s - 60) g = n;
   if (D.cover) g = -1;
-  if (g !== curG) { renderGroup(S.groups[g]); curG = g; }
+  if (g !== curG) { renderGroup(S.groups[g], i); curG = g; }
+  let shake = 0;
   if (g >= 0) {
     const G = S.groups[g];
     wordsEl.querySelectorAll('.w').forEach(el => {
       const w = G.w[+el.dataset.n], q = (v - w.s + 60) / 220;
-      el.style.opacity = Math.min(1, Math.max(0, q * 1.6)).toFixed(3);
-      const sc = el.classList.contains('b') ? 0.4 + 0.6 * back(q) : 0.85 + 0.15 * ease(q);
-      el.style.transform = `translateY(${(1 - ease(q)) * 40}px) scale(${sc})`;
-      el.style.filter = q < 1 ? `blur(${(1 - ease(q)) * 10}px)` : '';
+      const big = el.classList.contains('b');
+      if (big) {
+        el.style.opacity = q > 0 ? 1 : 0;
+        el.style.transform = `scale(${0.75 + 0.25 * back(q * .8)})`;
+        el.querySelectorAll('.l').forEach(l => {
+          const lq = (v - w.s + 60 - 28 * +l.dataset.j) / 200;
+          l.style.opacity = clamp(lq * 2).toFixed(3);
+          l.style.transform = `translateY(${(1 - back(lq)) * 90}px) scale(${0.5 + 0.5 * back(lq)})`;
+        });
+        if (q > 0 && q < 1.3) shake = Math.max(shake, 1 - q / 1.3);
+      } else {
+        el.style.opacity = clamp(q * 1.6).toFixed(3);
+        el.style.transform = `translateY(${(1 - ease(q)) * 50}px) scale(${0.85 + 0.15 * ease(q)})`;
+        el.style.filter = q < 1 ? `blur(${(1 - ease(q)) * 12}px)` : '';
+      }
     });
-  }
+    // alla fine del gruppo le parole escono veloci verso l'alto
+    const next = S.groups[g + 1], end = next ? next.s - 60 : S.dur - D.lead - 120;
+    const out = clamp((v - (end - 120)) / 120);
+    wordsEl.style.transform = out > 0 ? `translateY(${-60 * out}px)` : '';
+    wordsEl.style.opacity = (1 - out).toFixed(3);
+  } else { wordsEl.style.transform = ''; wordsEl.style.opacity = 1; }
+  // camera a mano + scossa quando arriva la parola grande
+  const hx = Math.sin(ms / 530) * 4 + Math.sin(ms / 1370) * 3, hy = Math.cos(ms / 610) * 4;
+  const sx = shake * (rnd(Math.floor(ms / 33)) - .5) * 26, sy = shake * (rnd(Math.floor(ms / 33) + 9) - .5) * 26;
+  cam.style.transform = `translate(${hx + sx}px,${hy + sy}px) scale(1.02)`;
   $('.prog').style.width = (ms / D.total * 100).toFixed(2) + '%';
   grain.style.transform = `translate(${(ms * 7.3) % 110 - 55}px,${(ms * 3.1) % 90 - 45}px)`;
 };
@@ -212,15 +336,15 @@ def page_html(spec: dict, scenes: list[dict], total: float, cover: bool = False)
     if hl and esc(hl) in title:
         title = title.replace(esc(hl), f"<em>{esc(hl)}</em>", 1)
     rub = esc(spec.get("rubrica", "").upper())
-    data = {"scenes": [{k: s[k] for k in ("start", "dur", "groups", "look", "src", "pos")} for s in scenes],
+    data = {"scenes": [{k: s.get(k) for k in ("start", "dur", "groups", "look", "src", "pos", "tr")} for s in scenes],
             "lead": 350, "total": total * 1000, "cover": cover}
     css = (CSS.replace("FONT1", (render.FONTS / "archivo-latin-wdth-normal.woff2").as_uri())
            .replace("FONT2", (render.FONTS / "archivo-latin-ext-standard-normal.woff2").as_uri()))
     js = JS.replace("DATA", json.dumps(data, ensure_ascii=False))
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
 <div id="f" class="{'cover' if cover else ''}">
- <div class="bg"></div><div class="pv"></div>
- <div class="words"></div><div class="ttl" style="{'top:1130px' if scenes[0].get('pos') == 'low' else ''}">{title}</div><div class="flash"></div>
+ <div class="bg"></div><div id="cam"><div id="layers"></div>
+ <div class="words"></div><div class="ttl" style="{'top:1130px' if scenes[0].get('pos') == 'low' else ''}">{title}</div><div class="flash"></div></div><div class="wipe"></div><div class="bar t"></div><div class="bar b"></div><div class="leak"></div>
  <div class="vig"></div><div class="grain"></div>
  <div class="brand">FREES<b>BEE</b><i>{rub}</i></div><div class="prog"></div>
 </div>
@@ -277,7 +401,7 @@ def render_cinema(spec: dict, base: Path, out: Path) -> None:
         seg = np.concatenate([seg, pad(max(0, dur - len(seg) / sr))])
         audio.append(seg)
         scenes.append({"start": round(t * 1000), "dur": round(dur * 1000), "groups": groups, "look": look,
-                       "src": src, "src_thumb": thumb.as_uri(), "pos": sc.get("words", "center")})
+                       "src": src, "src_thumb": thumb.as_uri(), "pos": sc.get("words", "center"), "tr": sc.get("transition")})
         t += len(seg) / sr
     total = t
     max_total = 40 if render.rubric_key(spec["rubrica"]) == "losapevi" else 60

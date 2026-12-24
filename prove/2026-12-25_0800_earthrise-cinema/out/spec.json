@@ -39,64 +39,61 @@
     {
       "photo": "colore",
       "focus": [
-        0.5,
-        0.45
+        0.57,
+        0.4
       ],
       "voice": "Questa foto non era nel *programma*.",
-      "note": "Gancio: Earthrise, «programma» in grande"
+      "words": "low"
     },
     {
       "photo": "lancio",
       "look": "cutout",
-      "voice": "Dicembre sessantotto. Tre astronauti partono verso la *Luna*.",
-      "note": "Lancio dell'Apollo 8 scontornato sul cerchio rosso"
+      "voice": "Dicembre sessantotto. Tre astronauti partono verso la *Luna*."
     },
     {
       "photo": "crateri",
-      "voice": "Bill Anders deve fotografare i *crateri*. Uno dopo l'altro.",
-      "note": "Crateri, zoom lento"
+      "voice": "Bill Anders deve fotografare i *crateri*. Uno dopo l'altro."
     },
     {
       "photo": "luna",
       "look": "cutout",
-      "voice": "Al quarto giro, dal finestrino spunta *qualcosa*.",
-      "note": "Luna scontornata, «qualcosa» in grande"
+      "voice": "Al quarto giro, dal finestrino spunta *qualcosa*."
     },
     {
       "photo": "bn",
       "focus": [
-        0.5,
-        0.35
+        0.55,
+        0.45
       ],
       "voice": "È la *Terra* che sorge. Scatta in bianco e nero.",
-      "note": "Primo scatto in bianco e nero"
+      "words": "low"
     },
     {
       "photo": "colore",
       "focus": [
-        0.62,
+        0.57,
         0.4
       ],
       "voice": "Poi un rullino a *colori*. Era la vigilia di Natale.",
-      "note": "Lo scatto a colori, 24 dicembre 1968"
+      "words": "low"
     },
     {
       "photo": "colore",
       "focus": [
-        0.4,
-        0.75
+        0.57,
+        0.4
       ],
       "voice": "Siamo venuti a esplorare la Luna, e abbiamo scoperto la *Terra*.",
-      "note": "Frase di Anders, «Terra» in grande"
+      "words": "low"
     },
     {
       "photo": "bn",
       "focus": [
-        0.3,
-        0.5
+        0.55,
+        0.45
       ],
       "voice": "Mandalo a chi stanotte guarda il *cielo*.",
-      "note": "Finale: invito a mandarlo"
+      "words": "low"
     }
   ]
 }

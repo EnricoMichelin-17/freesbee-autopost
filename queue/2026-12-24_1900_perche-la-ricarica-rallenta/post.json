@@ -1,0 +1,9 @@
+{
+  "type": "reel",
+  "caption": "Il telefono arriva all'80% in un attimo e poi rallenta? Non è rotto: lo fa apposta 🔋\nCaricare una batteria al litio vuol dire spostare ioni di litio da un lato all'altro, dentro gli strati di grafite. All'inizio c'è tanto posto e il caricatore spinge forte, con corrente piena (fase 1).\nQuando la batteria è quasi piena la tensione arriva al limite (circa 4,2 volt per cella). Da lì il caricatore tiene la tensione ferma e abbassa piano la corrente, finché scende a pochi punti percentuali (fase 2). Tensione alta e calore fanno invecchiare la batteria.\nPer questo Apple scrive che i suoi dispositivi caricano veloci fino all'80% e poi rallentano, e la ricarica ottimizzata può aspettare a completare fino a poco prima che ti serva. Non serve scaricarla a zero; evita il caldo; per tenerla ferma a lungo lasciala intorno al 50%.\nFonte: Apple (Batterie: perché gli ioni di litio, Massimizzare le prestazioni); Battery University BU-409.\n\nMandalo a chi si lamenta sempre della batteria 👇\n#freesbee #techeinternet #batteria #smartphone #tecnologia #curiosità #trucchi",
+  "media": [
+    "video.mp4"
+  ],
+  "publish_after": "2026-12-24T19:00:00+01:00",
+  "cover": "cover.jpg"
+}

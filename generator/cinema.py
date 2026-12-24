@@ -3,13 +3,16 @@
 a tempo di voce, look scuro con grana e accenti rossi (cerchio rosso dietro i soggetti
 scontornati, parola chiave su riquadro rosso).
 
-Uso:  python generator/cinema.py spec.json [--out cartella]   (di default queue/<id>/)
+Uso:  python generator/render.py spec.json --preview anteprima.jpg   (render.py lo chiama da solo)
+      python generator/cinema.py spec.json [--out cartella]            (di default queue/<id>/)
+Le foto si cercano e si scaricano con generator/foto.py; i percorsi "file" sono relativi
+alla cartella dello spec. Dipendenze in più: pip install "rembg[cpu]" kokoro-onnx soundfile.
 
-spec.json (stesso formato dei reel normali, con "style": "cinema"):
+spec.json:
 {
   "id": "...", "rubrica": "Lo sapevi?", "type": "reel", "style": "cinema",
   "publish_after": "...", "caption": "...",
-  "title": "La foto che nessuno aveva previsto", "highlight": "nessuno",   # testo in alto
+  "title": "La foto che nessuno aveva previsto", "highlight": "nessuno",   # titolo della copertina (sulla prima foto)
   "photos": {"luna": {"file": "foto/luna.jpg", "credit": "NASA", "license": "Pubblico dominio"}},
   "scenes": [
     {"photo": "luna", "look": "full" | "cutout", "focus": [0.5, 0.4],

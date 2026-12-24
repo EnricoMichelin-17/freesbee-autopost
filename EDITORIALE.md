@@ -16,9 +16,9 @@ Su Instagram contano soprattutto: tempo di visione (meglio reel brevi che si rig
 
 | Ora (Italia) | Rubrica | Argomenti | Formato |
 |---|---|---|---|
-| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 25–40 s (5–7 scene) |
+| 08:00 | **Lo sapevi?** | Una curiosità con effetto "wow": scienza, storia, natura, cose che quasi nessuno sa. Capibile da tutti, mai di nicchia. | Reel 25–40 s (7–10 scene, stile cinema) |
 | 13:00 | **Spiegato facile** | Come funzionano le cose: tecnologia, corpo umano, natura, oggetti di tutti i giorni, il perché delle cose, scoperte e fenomeni del momento. | Carosello 10 slide (il massimo) |
-| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 40–60 s (6–9 scene) |
+| 19:00 | **Tema del giorno** (sotto) | Cambia ogni giorno, così la gente sa cosa aspettarsi. | Reel 40–60 s (10–15 scene, stile cinema) |
 
 Tema delle 19:00 (giorno della settimana, fuso Europe/Rome):
 
@@ -58,7 +58,7 @@ uscite in `ARGOMENTI.md`.
 ## Struttura dei post
 
 - **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. `cover` (gancio) → slide `text`/`number`/`list` → `end`.
-- **Reel**: 7–12 scene con gli stessi tipi; testi a schermo brevi, ma la voce spiega davvero.
+- **Reel**: in **stile cinema** (sezione sotto): una foto vera per scena, la voce spiega e le parole compaiono a tempo.
 
 ### Spiegare davvero, non in 3 secondi
 
@@ -76,6 +76,8 @@ Ogni post deve far capire la cosa a chi non ne sa niente, anche se viene più lu
   (sempre `#freesbee`). Massimo 2200 caratteri.
 
 ## Oggetti e schemi che aiutano a capire
+
+*(Dal 24/12 queste sezioni, fino a «Testi a schermo», valgono per i **caroselli**. I reel seguono «Reel in stile cinema».)*
 
 Ogni post deve **mostrare**, non solo scrivere. In ogni carosello e in ogni reel:
 - almeno **metà delle slide** ha un oggetto illustrato (`"icon"`: satellite, heart, coin, clock,
@@ -168,6 +170,57 @@ mostra la Muraglia sui monti, uno sulle renne mostra la renna, uno sul GPS i sat
 - Prima di generare, controlla la grafica con `python generator/anteprima.py spec.json anteprima.jpg`
   (pochi secondi, senza voce): copertina e un fotogramma di ogni scena.
 
+## Reel in stile cinema (deciso da Enrico il 24/12)
+
+Tutti i reel (08:00 e 19:00) sono fatti così, sul modello dei reel "di montaggio" che girano su
+Instagram: **foto vere in bianco e nero a tutto schermo**, **parole giganti che compaiono a tempo
+con la voce**, look scuro con grana e accenti rossi, tagli e transizioni veloci. Niente più slide
+con figure disegnate nei reel (restano nei caroselli). Esempio completo: `prove/2026-12-25_0800_earthrise-cinema/spec.json`.
+Formato dello spec in cima a `generator/cinema.py`; si genera sempre con `python generator/render.py spec.json --preview …`.
+
+**Foto**
+- Una foto per scena (la stessa foto si può riusare con un'inquadratura diversa, `"focus"`).
+  La foto deve **mostrare la cosa di cui parla la voce in quel momento**.
+- Solo foto con **licenza libera**: pubblico dominio, CC0 o CC BY/BY-SA con il credito. Si cercano e
+  si scaricano con `python generator/foto.py cerca "…"` e `python generator/foto.py prendi <codice> <cartella>/foto/nome.jpg`
+  (NASA = sempre pubblico dominio; Library of Congress = lo strumento rifiuta da solo le foto senza
+  "no known restrictions"; Wikimedia Commons quando risponde). Mai foto prese da siti qualsiasi, giornali,
+  Google Immagini, Instagram o stock a pagamento.
+- **Niente foto di persone riconoscibili**, nemmeno famose: si mostrano cose, luoghi, natura, spazio,
+  oggetti, mani al lavoro, folle viste da lontano, scene storiche senza volti in primo piano.
+- Scegli argomenti per cui esistono **belle foto vere** (spazio, storia, natura, città, invenzioni,
+  oggetti d'epoca). Se per un argomento non trovi almeno 4–5 foto libere e adatte, cambia argomento.
+- Foto grandi (almeno ~1500 px sul lato corto per `"full"`). Lo strumento avvisa se è piccola.
+- `"look": "full"` = foto a tutto schermo con zoom lento e tagli interni (per paesaggi, superfici,
+  scene ampie); `"look": "cutout"` = soggetto scontornato su un **cerchio rosso** (per un oggetto solo
+  su sfondo pulito: un razzo, la Luna, una moka, un animale). Almeno 2 scene `cutout` per reel, se ci sono
+  soggetti adatti. Controlla nei fotogrammi che lo scontorno sia pulito, se no usa `"full"`.
+
+**Parole a schermo**
+- Le parole sono **la voce stessa**: escono a gruppi di 1–3 mentre vengono dette. Nella voce si
+  mette tra asterischi **una parola chiave per frase** (`"Tre astronauti partono verso la *Luna*."`):
+  esce gigante, lettera per lettera; la prima di ogni scena su riquadro rosso (nero sui `cutout`).
+  Scegli la parola che conta davvero (il numero, la cosa, la sorpresa), mai un articolo o un verbo vuoto.
+- Il generatore rimpicciolisce da solo le parole che non ci stanno, ma tieni le parole chiave
+  **corte** (meglio "colori" che "contemporaneamente").
+- `"words": "low"` quando il soggetto della foto è al centro (es. la Terra che sorge), così le parole
+  non lo coprono; nei `cutout` le parole vanno da sole sopra il soggetto. Nella prima scena `"low"`
+  sposta in basso anche il titolo della copertina.
+- **Copertina**: `"title"` dello spec (massimo 6–7 parole, con `"highlight"` sulla parola che incuriosisce),
+  scritto grande sulla prima foto. La prima foto deve essere la più bella e strana del post.
+
+**Ritmo, tagli e transizioni** (automatici)
+- Tra una scena e l'altra il generatore alterna da solo: frustata orizzontale e verticale, zoom
+  attraverso l'immagine, striscia rossa in diagonale, glitch, otturatore a bande nere, più una scia di
+  luce rossa. Per sceglierne una: `"transition"` nella scena.
+- Dentro la scena: salti di inquadratura (tagli) ogni ~1,7 s a tempo con la voce, camera "a mano",
+  scossa quando arriva la parola grande, barra di avanzamento rossa in alto.
+- **Struttura**: scena 1 = gancio (frase corta che crea curiosità) → contesto → il fatto/meccanismo in
+  2–5 scene → il dettaglio che sorprende → ultima scena con invito a **mandarlo a qualcuno**.
+- **Controllo**: estrai con ffmpeg un fotogramma ogni mezzo secondo e guardali in un mosaico: nessuna
+  parola tagliata o fuori schermo, parole leggibili sulla foto, soggetto non coperto, scontorni puliti.
+- **Didascalia**: crediti delle foto in fondo (es. "Foto: NASA (pubblico dominio)").
+
 ## Reel: voce, ritmo e musica
 
 - Ogni scena ha un campo `"voice"`: il testo che legge la voce. Frasi naturali,
@@ -177,16 +230,14 @@ mostra la Muraglia sui monti, uno sulle renne mostra la renna, uno sul GPS i sat
   ~7 secondi** (la scena della figura al massimo ~12). Se c'è altro da dire, si fa **una scena
   in più**, non una scena più lunga. Il generatore stampa un avviso `[attenzione]` per ogni
   scena troppo lunga: va accorciata e rigenerata. Durata totale del reel: guida in tabella sopra.
-- **Tutto si muove**: ogni scena ha un movimento lento di "camera", il testo entra a pezzi mentre
-  la voce parla, le icone hanno il loro movimento. Preferire scene con schemi (`steps`, `bars`,
-  `compare`, `ratio`, `timeline`) e figure animate a scene di solo testo con un'icona ferma:
-  **al massimo 2 scene `text` di fila**.
-- **Colori con significato**: l'acqua (gocce, mare, pioggia, ghiaccio) **non è mai rossa**,
+- **Voce corta per scena**: nello stile cinema ogni scena dura 3–5 secondi (una frase, al massimo
+  due brevissime, ~6–14 parole). Il ritmo lo danno i cambi di foto: meglio una scena in più.
+- **Colori con significato** (caroselli): l'acqua (gocce, mare, pioggia, ghiaccio) **non è mai rossa**,
   perché sembra sangue: nelle figure si disegna in `{BLU}`/`{AZZURRO}` con contorno `{I}`. Il rosso `{A}`
   si usa per la parte da guardare quando non crea equivoci (sangue, fuoco, allarme sì; acqua no).
 - **Musica**: solo brani veri con licenza libera (CC0) in `generator/music/` (mp3/m4a, elenco e fonte in `LEGGIMI.md`);
   se la cartella è vuota i reel escono senza musica. `"music": false` nello spec per un reel senza musica.
-- Le transizioni (frisbee, onda, cerchio, diagonale) e le animazioni sono automatiche.
+- Transizioni, tagli e animazioni sono automatici (dettagli in «Reel in stile cinema»).
 
 ## Grafica
 

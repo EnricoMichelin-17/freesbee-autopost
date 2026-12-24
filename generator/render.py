@@ -3,6 +3,11 @@
 
 Uso:  python generator/render.py spec.json [--preview anteprima.jpg]
 
+REEL: dal 24/12/2026 i reel sono in stile cinema (foto vere in bianco e nero, parole
+giganti a tempo di voce, tagli e transizioni): uno spec di tipo "reel" con "scenes" va da
+solo a generator/cinema.py (formato in cima a quel file, regole in EDITORIALE.md).
+Il formato qui sotto con "slides" resta per i CAROSELLI (e per i vecchi reel).
+
 spec.json:
 {
   "id": "2026-12-10_0800_perche-il-ghiaccio-galleggia",   # cartella in queue/
@@ -815,6 +820,14 @@ def render_reel(spec: dict, out: Path, pw) -> list[str]:
 
 def main(argv: list[str]) -> int:
     spec = json.loads(Path(argv[0]).read_text("utf-8"))
+    if spec["type"] == "reel" and "scenes" in spec:
+        # Reel in stile cinema (foto vere, parole a tempo di voce): li fa generator/cinema.py
+        import cinema
+        code = cinema.main([argv[0]])
+        if "--preview" in argv:
+            out = ROOT / "queue" / spec["id"]
+            Image.open(out / "cover.jpg").resize((360, 640)).save(argv[argv.index("--preview") + 1], quality=85)
+        return code
     out = ROOT / "queue" / spec["id"]
     if out.exists():
         shutil.rmtree(out)

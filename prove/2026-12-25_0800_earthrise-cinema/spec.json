@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-25_0800_earthrise-cinema",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-25T08:00:00+01:00",
+  "title": "La foto che nessuno aveva previsto",
+  "highlight": "nessuno",
+  "music": true,
+  "caption": "La foto più famosa della Terra non era nel programma 🌍\n\nLa vigilia di Natale del 1968 l'Apollo 8 era al quarto giro intorno alla Luna. Bill Anders stava fotografando crateri quando dal finestrino è spuntata la Terra. Prima uno scatto in bianco e nero, poi due a colori: è nata «Earthrise», la foto che ha aiutato a far nascere il movimento ambientalista.\n\nFonte: NASA, History.com, National Geographic. Foto: NASA (pubblico dominio).\n\n#freesbee #lososapevi #apollo8 #earthrise #spazio #luna #natale",
+  "photos": {
+    "lancio": {"file": "foto/lancio.jpg", "credit": "NASA S68-56050", "license": "Pubblico dominio"},
+    "crateri": {"file": "foto/crateri.jpg", "credit": "NASA AS08-12-2193", "license": "Pubblico dominio"},
+    "luna": {"file": "foto/luna.jpg", "credit": "NASA AS08-14-2506", "license": "Pubblico dominio"},
+    "bn": {"file": "foto/earthrise-bn.jpg", "credit": "NASA AS08-13-2329", "license": "Pubblico dominio"},
+    "colore": {"file": "foto/earthrise-colore.jpg", "credit": "NASA AS08-14-2383", "license": "Pubblico dominio"}
+  },
+  "scenes": [
+    {"photo": "colore", "focus": [0.5, 0.45], "voice": "Questa foto non era nel *programma*.", "note": "Gancio: Earthrise, «programma» in grande"},
+    {"photo": "lancio", "look": "cutout", "voice": "Dicembre sessantotto. Tre astronauti partono verso la *Luna*.", "note": "Lancio dell'Apollo 8 scontornato sul cerchio rosso"},
+    {"photo": "crateri", "voice": "Bill Anders deve fotografare i *crateri*. Uno dopo l'altro.", "note": "Crateri, zoom lento"},
+    {"photo": "luna", "look": "cutout", "voice": "Al quarto giro, dal finestrino spunta *qualcosa*.", "note": "Luna scontornata, «qualcosa» in grande"},
+    {"photo": "bn", "focus": [0.5, 0.35], "voice": "È la *Terra* che sorge. Scatta in bianco e nero.", "note": "Primo scatto in bianco e nero"},
+    {"photo": "colore", "focus": [0.62, 0.4], "voice": "Poi un rullino a *colori*. Era la vigilia di Natale.", "note": "Lo scatto a colori, 24 dicembre 1968"},
+    {"photo": "colore", "focus": [0.4, 0.75], "voice": "Siamo venuti a esplorare la Luna, e abbiamo scoperto la *Terra*.", "note": "Frase di Anders, «Terra» in grande"},
+    {"photo": "bn", "focus": [0.3, 0.5], "voice": "Mandalo a chi stanotte guarda il *cielo*.", "note": "Finale: invito a mandarlo"}
+  ]
+}

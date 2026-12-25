@@ -1,0 +1,168 @@
+{
+  "id": "2026-12-25_1900_gravita-nello-spazio",
+  "rubrica": "Vero o falso? #3",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-25T19:00:00+01:00",
+  "title": "Nello spazio non c'è gravità?",
+  "highlight": "gravità",
+  "caption": "Gli astronauti galleggiano perché nello spazio non c'è gravità? FALSO 🚀\n\nAll'altezza della Stazione spaziale la gravità è circa il 90% di quella che sentiamo a terra. Gli astronauti galleggiano perché sono in caduta libera: la stazione, l'equipaggio e gli oggetti cadono tutti insieme, quindi niente li preme sul pavimento.\n\nE allora perché non si schiantano? Perché la stazione corre di lato a circa 28.000 km/h: mentre cade, la Terra curva sotto di lei. Lo stesso succede per una ventina di secondi sugli aerei che volano a parabola.\n\nFonte: NASA, «What Is Microgravity?». Foto: NASA (pubblico dominio).\n\n#freesbee #veroofalso #spazio #gravità #astronauti #scienza #fisica",
+  "photos": {
+    "gamba": {
+      "file": "foto/iss061e064798.jpg",
+      "credit": "NASA iss061e064798",
+      "license": "Pubblico dominio"
+    },
+    "iss": {
+      "file": "foto/STS100-356-035.jpg",
+      "credit": "NASA STS100-356-035",
+      "license": "Pubblico dominio"
+    },
+    "isscut": {
+      "file": "foto/0100333.jpg",
+      "credit": "NASA 0100333",
+      "license": "Pubblico dominio"
+    },
+    "bordo": {
+      "file": "foto/iss040e080833.jpg",
+      "credit": "NASA iss040e080833",
+      "license": "Pubblico dominio"
+    },
+    "casco": {
+      "file": "foto/iss059e002710.jpg",
+      "credit": "NASA iss059e002710",
+      "license": "Pubblico dominio"
+    },
+    "caduta": {
+      "file": "foto/GRC-1969-C-00855.jpg",
+      "credit": "NASA GRC-1969-C-00855",
+      "license": "Pubblico dominio"
+    },
+    "issterra": {
+      "file": "foto/STS102-357-031.jpg",
+      "credit": "NASA STS102-357-031",
+      "license": "Pubblico dominio"
+    },
+    "luna": {
+      "file": "foto/iss040e092688.jpg",
+      "credit": "NASA iss040e092688",
+      "license": "Pubblico dominio"
+    },
+    "aurora": {
+      "file": "foto/iss062e148363.jpg",
+      "credit": "NASA iss062e148363",
+      "license": "Pubblico dominio"
+    },
+    "aereo": {
+      "file": "foto/KSC-2009-5318.jpg",
+      "credit": "NASA KSC-2009-5318",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "iss",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Gli astronauti galleggiano perché lassù non c'è *gravità*. Vero?"
+    },
+    {
+      "photo": "gamba",
+      "focus": [
+        0.45,
+        0.85
+      ],
+      "words": "low",
+      "voice": "*Falso*. La gravità lassù c'è eccome."
+    },
+    {
+      "photo": "isscut",
+      "look": "cutout",
+      "voice": "La Stazione spaziale vola a circa quattrocento *chilometri* d'altezza."
+    },
+    {
+      "photo": "bordo",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "words": "low",
+      "voice": "E lì la gravità è circa il *novanta* per cento di quella che senti qui."
+    },
+    {
+      "photo": "casco",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "voice": "Allora perché galleggiano? Perché stanno *cadendo*."
+    },
+    {
+      "photo": "caduta",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "voice": "Pensa a un ascensore che precipita: tu e lui cadete *insieme*."
+    },
+    {
+      "photo": "caduta",
+      "focus": [
+        0.22,
+        0.6
+      ],
+      "voice": "Niente ti spinge sui piedi, e ti senti senza *peso*."
+    },
+    {
+      "photo": "isscut",
+      "look": "cutout",
+      "voice": "La Stazione cade verso la Terra, ma corre anche *di lato*."
+    },
+    {
+      "photo": "issterra",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Va a circa ventottomila chilometri all'ora: una *velocità* enorme."
+    },
+    {
+      "photo": "bordo",
+      "focus": [
+        0.3,
+        0.6
+      ],
+      "words": "low",
+      "voice": "Così, mentre cade, la Terra curva sotto di lei e non la *tocca* mai."
+    },
+    {
+      "photo": "aurora",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "words": "low",
+      "voice": "Un giro completo dura circa un'ora e *mezza*."
+    },
+    {
+      "photo": "aereo",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "voice": "Lo fanno anche certi aerei: volando a parabola si fluttua per una *ventina* di secondi."
+    },
+    {
+      "photo": "luna",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Mandalo a chi crede che nello spazio la gravità *sparisca*."
+    }
+  ]
+}

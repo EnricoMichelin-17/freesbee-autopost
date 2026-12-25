@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-25_0800_sahara-concima-amazzonia",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-25T08:00:00+01:00",
+  "title": "Il deserto che concima la foresta",
+  "highlight": "concima",
+  "caption": "Il Sahara tiene in vita l'Amazzonia 🌍\n\nIl terreno della foresta amazzonica è povero: le piogge lavano via il fosforo, che serve alle piante per crescere. A rimetterlo ci pensa il deserto. Nel Ciad c'è un antico lago prosciugato, la depressione del Bodélé, pieno di resti di microrganismi ricchi di fosforo. Il vento solleva la polvere e la porta oltre l'Atlantico.\n\nSecondo i dati del satellite CALIPSO (2007–2013), ogni anno sull'Amazzonia cadono circa 27,7 milioni di tonnellate di polvere sahariana, con circa 22.000 tonnellate di fosforo: più o meno quanto la foresta ne perde con piogge e alluvioni.\n\nFonte: NASA Goddard, studio di Hongbin Yu et al., Geophysical Research Letters (2015). Foto: NASA (pubblico dominio).\n\n#freesbee #losapevi #sahara #amazzonia #natura #scienza #terra",
+  "photos": {
+    "polvere": {
+      "file": "foto/GSFC_20171208_Archive_e001041.jpg",
+      "credit": "NASA Goddard",
+      "license": "Pubblico dominio"
+    },
+    "terra": {
+      "file": "foto/as17-148-22727.jpg",
+      "credit": "NASA AS17-148-22727",
+      "license": "Pubblico dominio"
+    },
+    "fiume": {
+      "file": "foto/iss074e0492148.jpg",
+      "credit": "NASA iss074e0492148",
+      "license": "Pubblico dominio"
+    },
+    "foresta": {
+      "file": "foto/iss009e15488.jpg",
+      "credit": "NASA iss009e15488",
+      "license": "Pubblico dominio"
+    },
+    "bodele": {
+      "file": "foto/PIA11752.jpg",
+      "credit": "NASA PIA11752",
+      "license": "Pubblico dominio"
+    },
+    "dune": {
+      "file": "foto/sts054-152-189.jpg",
+      "credit": "NASA STS054-152-189",
+      "license": "Pubblico dominio"
+    },
+    "tempesta": {
+      "file": "foto/s49-92-071.jpg",
+      "credit": "NASA STS049-92-071",
+      "license": "Pubblico dominio"
+    },
+    "nube": {
+      "file": "foto/iss063e032020.jpg",
+      "credit": "NASA iss063e032020",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "polvere",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Il *Sahara* tiene in vita la foresta amazzonica."
+    },
+    {
+      "photo": "terra",
+      "look": "cutout",
+      "voice": "Eppure tra loro c'è un *oceano* intero."
+    },
+    {
+      "photo": "fiume",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Il terreno dell'Amazzonia è *povero*: la pioggia lava via il fosforo."
+    },
+    {
+      "photo": "foresta",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "voice": "E senza *fosforo* le piante non crescono."
+    },
+    {
+      "photo": "bodele",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "voice": "Nel Ciad c'è un antico *lago* prosciugato, pieno di microrganismi morti."
+    },
+    {
+      "photo": "tempesta",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "voice": "Il vento solleva la loro *polvere*, ricca di fosforo."
+    },
+    {
+      "photo": "polvere",
+      "focus": [
+        0.6,
+        0.35
+      ],
+      "words": "low",
+      "voice": "E la spinge per oltre duemilacinquecento *chilometri* sull'Atlantico."
+    },
+    {
+      "photo": "nube",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "voice": "Sull'Amazzonia ne cadono quasi ventotto *milioni* di tonnellate l'anno."
+    },
+    {
+      "photo": "foresta",
+      "focus": [
+        0.7,
+        0.5
+      ],
+      "voice": "Il fosforo che porta è quasi quanto la foresta *perde*."
+    },
+    {
+      "photo": "terra",
+      "look": "cutout",
+      "voice": "Mandalo a chi pensa che il deserto sia *inutile*."
+    }
+  ]
+}

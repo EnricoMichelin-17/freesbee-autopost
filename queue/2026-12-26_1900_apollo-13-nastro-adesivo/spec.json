@@ -1,0 +1,161 @@
+{
+  "id": "2026-12-26_1900_apollo-13-nastro-adesivo",
+  "rubrica": "Storie assurde ma vere #3",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-26T19:00:00+01:00",
+  "title": "Salvati con nastro adesivo e cartone",
+  "highlight": "nastro adesivo",
+  "caption": "Tre astronauti salvati con nastro adesivo e cartone. Storia vera 🚀\n\nAprile 1970: l'Apollo 13 è a circa 320.000 km dalla Terra quando esplode un serbatoio d'ossigeno. «Houston, abbiamo avuto un problema». L'equipaggio si rifugia nel modulo lunare Aquarius, fatto per 2 persone per 2 giorni: deve tenerne 3 per circa 4.\n\nIl guaio più grave è l'anidride carbonica che sale: i filtri di ricambio della capsula sono quadrati, i fori del modulo lunare rotondi. A terra gli ingegneri inventano un adattatore con sacchetti di plastica, cartone e nastro adesivo, la «cassetta delle lettere». Con il freddo a circa 3 °C e l'acqua ridotta a un quinto, il 17 aprile ammarano nel Pacifico: tutti vivi.\n\nFonte: NASA («Apollo 13: Mission Details»; Apollo Lunar Surface Journal; SP-350). Foto: NASA (pubblico dominio).\n\n#freesbee #storieassurde #apollo13 #spazio #nasa #storia #luna",
+  "photos": {
+    "mailbox": {
+      "file": "foto/as13-62-8929.jpg",
+      "credit": "NASA AS13-62-8929",
+      "license": "Pubblico dominio"
+    },
+    "lancio": {
+      "file": "foto/S70-34852.jpg",
+      "credit": "NASA S70-34852",
+      "license": "Pubblico dominio"
+    },
+    "lancio2": {
+      "file": "foto/0101247.jpg",
+      "credit": "NASA/MSFC 0101247",
+      "license": "Pubblico dominio"
+    },
+    "terra": {
+      "file": "foto/as13-60-8588.jpg",
+      "credit": "NASA AS13-60-8588",
+      "license": "Pubblico dominio"
+    },
+    "finestrino": {
+      "file": "foto/as13-59-8500.jpg",
+      "credit": "NASA AS13-59-8500",
+      "license": "Pubblico dominio"
+    },
+    "controllo": {
+      "file": "foto/S70-35471.jpg",
+      "credit": "NASA S70-35471",
+      "license": "Pubblico dominio"
+    },
+    "aquarius": {
+      "file": "foto/AS13-59-8562.jpg",
+      "credit": "NASA AS13-59-8562",
+      "license": "Pubblico dominio"
+    },
+    "ammaraggio": {
+      "file": "foto/S70-35638.jpg",
+      "credit": "NASA S70-35638",
+      "license": "Pubblico dominio"
+    },
+    "recupero": {
+      "file": "foto/S70-35632.jpg",
+      "credit": "NASA S70-35632",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "mailbox",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "words": "low",
+      "voice": "Tre astronauti salvati con nastro adesivo e *cartone*. Storia vera."
+    },
+    {
+      "photo": "lancio",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Aprile millenovecentosettanta. Parte l'Apollo *tredici*, destinazione Luna."
+    },
+    {
+      "photo": "terra",
+      "look": "cutout",
+      "voice": "Due giorni dopo sono a oltre trecentomila chilometri dalla *Terra*."
+    },
+    {
+      "photo": "finestrino",
+      "focus": [
+        0.45,
+        0.35
+      ],
+      "voice": "Poi un botto. Esplode un serbatoio di *ossigeno*."
+    },
+    {
+      "photo": "controllo",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "voice": "Dalla navicella arriva la frase: Houston, abbiamo avuto un *problema*."
+    },
+    {
+      "photo": "aquarius",
+      "look": "cutout",
+      "voice": "La capsula si spegne. Si rifugiano nel modulo lunare, *Aquarius*."
+    },
+    {
+      "photo": "aquarius",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Fatto per due persone e due giorni, ora ne deve tenere *tre* per quattro."
+    },
+    {
+      "photo": "mailbox",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "voice": "E sale l'anidride carbonica. I filtri di ricambio sono *quadrati*, i fori rotondi."
+    },
+    {
+      "photo": "controllo",
+      "focus": [
+        0.2,
+        0.6
+      ],
+      "voice": "A terra gli ingegneri inventano un *adattatore*."
+    },
+    {
+      "photo": "mailbox",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Sacchetti di plastica, cartone e *nastro*. La chiamano cassetta delle lettere."
+    },
+    {
+      "photo": "finestrino",
+      "focus": [
+        0.6,
+        0.55
+      ],
+      "voice": "Funziona. Tre gradi in cabina, acqua razionata, ma *resistono*."
+    },
+    {
+      "photo": "ammaraggio",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Il diciassette aprile ammarano nel *Pacifico*. Tutti vivi."
+    },
+    {
+      "photo": "recupero",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Mandalo a chi dice che il nastro adesivo non *aggiusta* tutto."
+    }
+  ]
+}

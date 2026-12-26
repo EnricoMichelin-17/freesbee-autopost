@@ -1,0 +1,135 @@
+{
+  "id": "2026-12-26_0800_occhio-dell-uragano",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-26T08:00:00+01:00",
+  "title": "Al centro dell'uragano è sereno",
+  "highlight": "sereno",
+  "caption": "Nel cuore dell'uragano c'è il cielo sereno 🌀\n\nL'aria calda e umida del mare corre verso il centro girando sempre più veloce, come una pattinatrice che chiude le braccia. A un certo punto gira così forte che non riesce più a entrare: sale e forma il muro dell'occhio, dove ci sono i venti più forti.\n\nAl centro invece l'aria scende piano: comprimendosi si scalda e si asciuga, e le nuvole non si formano. L'occhio è largo di solito 30–60 km. Ma attenzione: chi è nell'occhio è solo a metà tempesta, e il vento torna dal lato opposto.\n\nFonte: NOAA (Hurricane Research Division, FAQ; JetStream «Tropical Cyclone Structure»). Foto: NASA (pubblico dominio).\n\n#freesbee #lososapevi #uragano #meteo #scienza #natura #curiosità",
+  "photos": {
+    "isabel": {
+      "file": "foto/iss007e14883.jpg",
+      "credit": "NASA iss007e14883",
+      "license": "Pubblico dominio"
+    },
+    "isabel2": {
+      "file": "foto/iss007e14892.jpg",
+      "credit": "NASA iss007e14892",
+      "license": "Pubblico dominio"
+    },
+    "oscar": {
+      "file": "foto/iss008e19646.jpg",
+      "credit": "NASA iss008e19646",
+      "license": "Pubblico dominio"
+    },
+    "occhio": {
+      "file": "foto/iss005e15375.jpg",
+      "credit": "NASA iss005e15375",
+      "license": "Pubblico dominio"
+    },
+    "florence": {
+      "file": "foto/sts066-127-006.jpg",
+      "credit": "NASA STS066-127-006",
+      "license": "Pubblico dominio"
+    },
+    "edouard": {
+      "file": "foto/iss041e011536.jpg",
+      "credit": "NASA iss041e011536",
+      "license": "Pubblico dominio"
+    },
+    "aereo": {
+      "file": "foto/201008300001HQ.jpg",
+      "credit": "NASA 201008300001HQ",
+      "license": "Pubblico dominio"
+    },
+    "palme": {
+      "file": "foto/KSC-04pd1928.jpg",
+      "credit": "NASA KSC-04pd1928",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "oscar",
+      "focus": [
+        0.475,
+        0.35
+      ],
+      "words": "low",
+      "voice": "Nel cuore dell'uragano il cielo è *sereno*."
+    },
+    {
+      "photo": "isabel",
+      "focus": [
+        0.65,
+        0.75
+      ],
+      "voice": "Attorno, una *trottola* di venti oltre centoventi all'ora."
+    },
+    {
+      "photo": "occhio",
+      "focus": [
+        0.42,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Al centro c'è l'*occhio*, largo trenta, sessanta chilometri."
+    },
+    {
+      "photo": "florence",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "voice": "L'aria calda del mare corre verso il centro, *girando*."
+    },
+    {
+      "photo": "edouard",
+      "focus": [
+        0.48,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Più si avvicina, più gira *veloce*, come una pattinatrice."
+    },
+    {
+      "photo": "isabel2",
+      "focus": [
+        0.6,
+        0.65
+      ],
+      "voice": "Gira così forte che non entra: sale e fa un *muro* di venti fortissimi."
+    },
+    {
+      "photo": "aereo",
+      "focus": [
+        0.4,
+        0.6
+      ],
+      "voice": "Al centro l'aria *scende*, si scalda e si asciuga."
+    },
+    {
+      "photo": "isabel",
+      "focus": [
+        0.68,
+        0.8
+      ],
+      "words": "low",
+      "voice": "Niente nuvole: si vede il *cielo*, a volte le stelle."
+    },
+    {
+      "photo": "palme",
+      "focus": [
+        0.6,
+        0.6
+      ],
+      "voice": "Ma è solo metà *tempesta*: il vento torna dal lato opposto."
+    },
+    {
+      "photo": "oscar",
+      "look": "cutout",
+      "voice": "Mandalo a chi ama le *tempeste*."
+    }
+  ]
+}

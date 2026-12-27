@@ -1,0 +1,138 @@
+{
+  "id": "2026-12-27_0800_luna-gigante-illusione",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-27T08:00:00+01:00",
+  "title": "La Luna gigante è un'illusione",
+  "highlight": "illusione",
+  "caption": "La Luna enorme all'orizzonte? È tutta nella tua testa 🌕\n\nQuando sorge sembra un pallone, quando è alta una monetina. Ma la Luna non cambia misura: fotografata in basso e in alto con lo stesso zoom è larga uguale. L'unica cosa che cambia davvero è il colore, più arancio vicino all'orizzonte perché la luce attraversa più aria.\n\nProva: guardala dentro un tubo di carta, oppure piegati e guardala tra le gambe. L'effetto sparisce. Le spiegazioni riguardano il modo in cui il cervello giudica distanze e misure (come nell'illusione di Ponzo), ma la vedono anche gli astronauti in orbita, senza case né alberi vicino: una spiegazione definitiva ancora non c'è.\n\nFonte: NASA Science, «The Moon Illusion: Why Does the Moon Look So Big Sometimes?». Foto: NASA (pubblico dominio).\n\n#freesbee #lososapevi #luna #illusioniottiche #scienza #astronomia #curiosità",
+  "photos": {
+    "capitol": {
+      "file": "foto/capitol_pad.jpg",
+      "credit": "NASA/Bill Ingalls 201202070005HQ",
+      "license": "Pubblico dominio"
+    },
+    "treno": {
+      "file": "foto/NHQ201907160022.jpg",
+      "credit": "NASA/Bill Ingalls NHQ201907160022",
+      "license": "Pubblico dominio"
+    },
+    "piccola": {
+      "file": "foto/KSC-20170809-PH_KLS02_0009.jpg",
+      "credit": "NASA KSC-20170809-PH_KLS02_0009",
+      "license": "Pubblico dominio"
+    },
+    "piena": {
+      "file": "foto/GSFC_20171208_Archive_e000868.jpg",
+      "credit": "NASA Goddard GSFC_20171208_Archive_e000868",
+      "license": "Pubblico dominio"
+    },
+    "citta": {
+      "file": "foto/citta_pad.jpg",
+      "credit": "NASA/Bill Ingalls NHQ202110190011",
+      "license": "Pubblico dominio"
+    },
+    "arco": {
+      "file": "foto/NHQ202105250001.jpg",
+      "credit": "NASA/Bill Ingalls NHQ202105250001",
+      "license": "Pubblico dominio"
+    },
+    "iss": {
+      "file": "foto/iss_pad.jpg",
+      "credit": "NASA iss071e406275",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "treno",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "words": "low",
+      "voice": "Quando sorge, la Luna sembra *enorme*."
+    },
+    {
+      "photo": "capitol",
+      "focus": [
+        0.35,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Sopra i tetti pare un *pallone* arancione."
+    },
+    {
+      "photo": "piccola",
+      "look": "cutout",
+      "voice": "Poi sale, e diventa una *monetina*."
+    },
+    {
+      "photo": "piena",
+      "look": "cutout",
+      "voice": "Ma la Luna non cambia *misura*. Mai."
+    },
+    {
+      "photo": "citta",
+      "focus": [
+        0.6,
+        0.35
+      ],
+      "voice": "Fotografala bassa e alta, stesso zoom: è *larga* uguale."
+    },
+    {
+      "photo": "arco",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "words": "low",
+      "voice": "Guardala dentro un *tubo* di carta: torna normale."
+    },
+    {
+      "photo": "treno",
+      "focus": [
+        0.6,
+        0.3
+      ],
+      "words": "low",
+      "voice": "Cambia solo il *colore*: più aria da attraversare, più arancio."
+    },
+    {
+      "photo": "capitol",
+      "focus": [
+        0.6,
+        0.7
+      ],
+      "voice": "Accanto a case e alberi, il *cervello* la crede più lontana. E la ingrandisce."
+    },
+    {
+      "photo": "iss",
+      "focus": [
+        0.52,
+        0.5
+      ],
+      "words": "center",
+      "voice": "Però la vedono anche gli *astronauti*, senza niente intorno."
+    },
+    {
+      "photo": "iss",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "words": "center",
+      "voice": "Il perché esatto è ancora un *mistero*."
+    },
+    {
+      "photo": "capitol",
+      "focus": [
+        0.3,
+        0.35
+      ],
+      "words": "low",
+      "voice": "Mandalo a chi fotografa sempre la *Luna*."
+    }
+  ]
+}

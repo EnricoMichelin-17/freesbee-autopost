@@ -1,0 +1,155 @@
+{
+  "id": "2026-12-27_1900_quiz-indovina-il-posto",
+  "rubrica": "Quiz #3",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-27T19:00:00+01:00",
+  "title": "Indovina il posto prima della fine",
+  "highlight": "posto",
+  "caption": "Quiz: hai indovinato prima della fine? 🧂\n\nÈ il Mar Morto. La sua riva è a circa 430 metri sotto il livello del mare: è la terra emersa più bassa del pianeta. L'acqua entra dal fiume Giordano ma non esce mai: se ne va solo evaporando, e il sale resta. Per questo è quasi dieci volte più salato degli oceani.\n\nL'acqua così salata è più densa del corpo umano, quindi si galleggia senza fatica. Pesci niente: vivono solo alghe e batteri, da qui il nome. E nonostante il nome non è un mare, ma un lago salato che si abbassa di circa 1,2 metri all'anno.\n\nFonte: NASA Earth Observatory («Getting Saltier»); NOAA JetStream («Dead Max»); EBSCO Research Starters. Foto: NASA (pubblico dominio).\n\n#freesbee #quiz #marmorto #geografia #natura #curiosità #indovina",
+  "photos": {
+    "rift": {
+      "file": "foto/sts077-732-093.jpg",
+      "credit": "NASA STS077-732-093",
+      "license": "Pubblico dominio"
+    },
+    "costa": {
+      "file": "foto/iss073e0425936.jpg",
+      "credit": "NASA iss073e0425936",
+      "license": "Pubblico dominio"
+    },
+    "blu": {
+      "file": "foto/S100E5366_c.jpg",
+      "credit": "NASA S100E5366",
+      "license": "Pubblico dominio"
+    },
+    "skylab": {
+      "file": "foto/sl3-122-2621.jpg",
+      "credit": "NASA SL3-122-2621",
+      "license": "Pubblico dominio"
+    },
+    "nuvole": {
+      "file": "foto/s127e008035_c.jpg",
+      "credit": "NASA S127E008035",
+      "license": "Pubblico dominio"
+    },
+    "radar": {
+      "file": "foto/PIA01916.jpg",
+      "credit": "NASA PIA01916",
+      "license": "Pubblico dominio"
+    },
+    "vasche": {
+      "file": "foto/iss062e078990.jpg",
+      "credit": "NASA iss062e078990",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "radar",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "words": "low",
+      "voice": "Indovina il *posto*, prima della fine."
+    },
+    {
+      "photo": "costa",
+      "focus": [
+        0.85,
+        0.3
+      ],
+      "voice": "Primo indizio: è più in *basso* del mare."
+    },
+    {
+      "photo": "costa",
+      "focus": [
+        0.6,
+        0.6
+      ],
+      "voice": "Circa quattrocentotrenta metri sotto: la terra *asciutta* più bassa del pianeta."
+    },
+    {
+      "photo": "blu",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "voice": "Secondo indizio: l'acqua è *dieci* volte più salata del mare."
+    },
+    {
+      "photo": "skylab",
+      "focus": [
+        0.75,
+        0.45
+      ],
+      "voice": "Un fiume la riempie, ma l'acqua non esce mai: *evapora*."
+    },
+    {
+      "photo": "nuvole",
+      "focus": [
+        0.55,
+        0.4
+      ],
+      "voice": "E il sale resta lì, anno dopo anno. Si *accumula*."
+    },
+    {
+      "photo": "radar",
+      "focus": [
+        0.5,
+        0.25
+      ],
+      "voice": "Terzo indizio: qui *galleggi*, senza muovere un dito."
+    },
+    {
+      "photo": "radar",
+      "focus": [
+        0.4,
+        0.75
+      ],
+      "voice": "Il sale rende l'acqua più *densa* del tuo corpo."
+    },
+    {
+      "photo": "vasche",
+      "focus": [
+        0.75,
+        0.4
+      ],
+      "voice": "Quarto indizio: niente *pesci*. Solo alghe e batteri."
+    },
+    {
+      "photo": "vasche",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "voice": "E ogni anno si abbassa di oltre un *metro*."
+    },
+    {
+      "photo": "rift",
+      "focus": [
+        0.55,
+        0.8
+      ],
+      "voice": "Ultimo indizio: il nome *mente*. Non è un mare, è un lago."
+    },
+    {
+      "photo": "blu",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Risposta: è il Mar *Morto*!"
+    },
+    {
+      "photo": "rift",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Mandalo a chi giura di averlo *indovinato* subito."
+    }
+  ]
+}

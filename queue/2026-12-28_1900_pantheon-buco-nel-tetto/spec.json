@@ -1,0 +1,152 @@
+{
+  "id": "2026-12-28_1900_pantheon-buco-nel-tetto",
+  "rubrica": "Italia che non conosci",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-28T19:00:00+01:00",
+  "title": "Il tetto più famoso di Roma ha un buco",
+  "highlight": "buco",
+  "caption": "Italia che non conosci #3: il Pantheon ha un buco nel tetto da quasi 2.000 anni. E non crolla 🏛️\n\nLo ricostruì l'imperatore Adriano (finito intorno al 123 d.C.), ma sulla facciata c'è ancora il nome di Agrippa, che aveva costruito il tempio precedente, poi bruciato. La cupola è larga circa 43 metri ed è ancora oggi la più grande del mondo in calcestruzzo non armato: senza ferro dentro.\n\nIl trucco: il muro della cupola è spesso circa 6,4 metri alla base e poco più di un metro in cima, e verso l'alto i Romani usarono pietre sempre più leggere, fino alla pomice vulcanica. I cassettoni, i riquadri scavati nella cupola, tolgono altro peso. In cima c'è l'oculo, un'apertura di circa 8–9 metri: quando piove l'acqua entra, e il pavimento leggermente inclinato con i suoi fori la porta via. Dall'oculo al pavimento ci sono gli stessi metri della larghezza: dentro ci starebbe una sfera perfetta.\n\nFonte: PBS «Building Big»; MIT 21H.405 «The Pantheon: Dome»; ScienceABC. Foto: Library of Congress (nessuna restrizione nota).\n\n#freesbee #italiachenonconosci #pantheon #roma #storia #architettura #curiosità",
+  "photos": {
+    "cupola": {
+      "file": "foto/cupola.jpg",
+      "credit": "Library of Congress, fotocromia «Roma. Il Panteon» (c. 1890)",
+      "license": "Nessuna restrizione nota"
+    },
+    "facciata": {
+      "file": "foto/facciata.jpg",
+      "credit": "Library of Congress, Bain Collection «Pantheon - Rome»",
+      "license": "Nessuna restrizione nota"
+    },
+    "scritta": {
+      "file": "foto/scritta.jpg",
+      "credit": "Library of Congress, stereografia H. C. White Co. (1902)",
+      "license": "Nessuna restrizione nota"
+    },
+    "interno": {
+      "file": "foto/interno.jpg",
+      "credit": "Library of Congress, stereografia Keystone View Co.",
+      "license": "Nessuna restrizione nota"
+    },
+    "altare": {
+      "file": "foto/altare.jpg",
+      "credit": "Library of Congress, stereografia Keystone View Co.",
+      "license": "Nessuna restrizione nota"
+    },
+    "piazza": {
+      "file": "foto/piazza.jpg",
+      "credit": "Library of Congress, cartolina «Roma. Pantheon»",
+      "license": "Nessuna restrizione nota"
+    },
+    "piazza2": {
+      "file": "foto/piazza2.jpg",
+      "credit": "Library of Congress, cartolina «Roma. The Pantheon»",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "cupola",
+      "focus": [
+        0.55,
+        0.3
+      ],
+      "words": "low",
+      "voice": "Questo tetto ha quasi *duemila* anni. E un buco in mezzo."
+    },
+    {
+      "photo": "facciata",
+      "look": "cutout",
+      "voice": "È il *Pantheon* di Roma, ricostruito dall'imperatore Adriano."
+    },
+    {
+      "photo": "scritta",
+      "focus": [
+        0.74,
+        0.5
+      ],
+      "voice": "Ma sulla facciata c'è il nome di *Agrippa*: il suo tempio era bruciato."
+    },
+    {
+      "photo": "interno",
+      "focus": [
+        0.5,
+        0.2
+      ],
+      "voice": "Dentro, la cupola è larga circa *quarantatré* metri."
+    },
+    {
+      "photo": "piazza",
+      "focus": [
+        0.55,
+        0.35
+      ],
+      "words": "low",
+      "voice": "Tutta di calcestruzzo, senza un filo di *ferro* dentro."
+    },
+    {
+      "photo": "scritta",
+      "look": "cutout",
+      "voice": "Ed è ancora la più *grande* del mondo fatta così."
+    },
+    {
+      "photo": "piazza2",
+      "focus": [
+        0.55,
+        0.3
+      ],
+      "voice": "Il trucco: il muro è spesso più di *sei* metri in basso, poco più di uno in cima.",
+      "words": "low"
+    },
+    {
+      "photo": "cupola",
+      "focus": [
+        0.58,
+        0.22
+      ],
+      "words": "low",
+      "voice": "E salendo, pietre sempre più leggere, fino alla *pomice*."
+    },
+    {
+      "photo": "interno",
+      "focus": [
+        0.45,
+        0.12
+      ],
+      "voice": "I *cassettoni*, questi riquadri scavati, tolgono altro peso."
+    },
+    {
+      "photo": "altare",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "voice": "Al centro c'è l'*oculo*: un'apertura di circa nove metri."
+    },
+    {
+      "photo": "interno",
+      "focus": [
+        0.5,
+        0.85
+      ],
+      "voice": "Se piove, l'acqua entra. Il *pavimento* inclinato la scarica nei fori."
+    },
+    {
+      "photo": "facciata",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "voice": "Alto quanto è largo: dentro ci starebbe una *sfera* perfetta."
+    },
+    {
+      "photo": "cupola",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "words": "low",
+      "voice": "Mandalo a chi passa sempre davanti al *Pantheon*."
+    }
+  ]
+}

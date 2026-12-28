@@ -1,0 +1,137 @@
+{
+  "id": "2026-12-28_0800_statua-liberta-non-era-verde",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-28T08:00:00+01:00",
+  "title": "La Statua della Libertà non era verde",
+  "highlight": "verde",
+  "caption": "La Statua della Libertà all'inizio non era verde: era color rame, lucida come una moneta nuova 🗽\n\nQuando fu inaugurata, il 28 ottobre 1886, la sua pelle era fatta di lastre di rame sottili come due monetine, montate su uno scheletro di ferro progettato da Gustave Eiffel. All'aria aperta il rame reagisce: prima l'ossigeno lo scurisce fino a un minerale quasi nero, poi lo zolfo dello smog e il sale del mare formano minerali verdi e azzurri. È la «patina».\n\nIn circa vent'anni la statua è diventata tutta verde. Nel 1906 si parlò di ridipingerla, ma tanti protestarono e non se ne fece niente. Per fortuna: la patina fa da scudo e protegge il rame che c'è sotto.\n\nFonte: American Chemical Society, «A patina 20 years in the making»; History.com, «Why Is the Statue of Liberty Green?». Foto: Library of Congress (nessuna restrizione nota), NASA (pubblico dominio).\n\n#freesbee #lososapevi #statuadellaliberta #newyork #chimica #rame #curiosità",
+  "photos": {
+    "testa": {
+      "file": "foto/testa.jpg",
+      "credit": "Library of Congress (testa esposta a Parigi)",
+      "license": "Nessuna restrizione nota"
+    },
+    "statua": {
+      "file": "foto/statua.jpg",
+      "credit": "NASA 201204270017HQ",
+      "license": "Pubblico dominio"
+    },
+    "officina": {
+      "file": "foto/officina.jpg",
+      "credit": "Library of Congress (officina a Parigi)",
+      "license": "Nessuna restrizione nota"
+    },
+    "cantiere": {
+      "file": "foto/cantiere.jpg",
+      "credit": "Library of Congress (montaggio a Parigi, 1883)",
+      "license": "Nessuna restrizione nota"
+    },
+    "torcia": {
+      "file": "foto/torcia.jpg",
+      "credit": "Library of Congress (mano e torcia, Filadelfia 1876)",
+      "license": "Nessuna restrizione nota"
+    },
+    "baia": {
+      "file": "foto/baia.jpg",
+      "credit": "NASA 201204270022HQ",
+      "license": "Pubblico dominio"
+    },
+    "porto": {
+      "file": "foto/porto.jpg",
+      "credit": "NASA 201206060002HQ",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "statua",
+      "voice": "Questa testa ha un segreto: non era *verde*.",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "words": "low"
+    },
+    {
+      "photo": "testa",
+      "focus": [
+        0.35,
+        0.33
+      ],
+      "voice": "Nel milleottocentottantasei brillava come una *moneta*."
+    },
+    {
+      "photo": "officina",
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "voice": "La pelle è di *rame*, sottile come due monetine."
+    },
+    {
+      "photo": "cantiere",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "voice": "Dentro regge tutto uno scheletro di ferro, firmato *Eiffel*."
+    },
+    {
+      "photo": "torcia",
+      "look": "cutout",
+      "voice": "Ma il rame, all'aria, *cambia* colore."
+    },
+    {
+      "photo": "baia",
+      "focus": [
+        0.4,
+        0.75
+      ],
+      "voice": "Prima l'ossigeno lo scurisce, fino a farlo quasi *nero*."
+    },
+    {
+      "photo": "porto",
+      "focus": [
+        0.62,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Poi lo smog e il sale del mare creano una crosta *verde*."
+    },
+    {
+      "photo": "statua",
+      "focus": [
+        0.45,
+        0.25
+      ],
+      "voice": "In circa *vent'anni*, la statua diventa tutta verde."
+    },
+    {
+      "photo": "cantiere",
+      "focus": [
+        0.5,
+        0.15
+      ],
+      "voice": "Volevano perfino *ridipingerla*. La gente protestò."
+    },
+    {
+      "photo": "porto",
+      "focus": [
+        0.6,
+        0.3
+      ],
+      "words": "low",
+      "voice": "Meno male: quella crosta fa da *scudo* al rame sotto."
+    },
+    {
+      "photo": "baia",
+      "focus": [
+        0.35,
+        0.8
+      ],
+      "voice": "Mandalo a chi pensa che sia nata *verde*."
+    }
+  ]
+}

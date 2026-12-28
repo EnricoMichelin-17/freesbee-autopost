@@ -226,20 +226,16 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         g.append(f'<div class="geo" style="left:0;top:800px;width:1080px;height:550px;background:{bg};z-index:10;clip-path:{wave_edge(1080, 550, "top", rnd)}"></div>')
         g.append(blob(740, 520, 300, acc, rnd, 12))
         g.append(ring(770, 560, 250, 8, WH if bg != WH else K, 13))
-        g.append(shard(900, 180, 120, acc, rnd))
-        g.append(dots(64, 150, 6, 3, 34, 6, WH))
         tx = "left:64px;right:64px;bottom:110px"
     elif lay == "split":
         clip = wave_edge(1080, 790, "bottom", rnd) if rnd.random() < .6 else "polygon(0 0,100% 0,100% 84%,0 100%)"
         g.append(f'<div class="ph" style="left:0;top:0;width:1080px;height:790px;clip-path:{clip};{pos}"></div>')
         g.append(blob(800, 560, 230, acc, rnd, 20))
-        g.append(shard(40, 640, 110, bg, rnd, 21))
-        g.append(dots(820, 1140, 5, 3, 34, 6, acc))
         brand_on_photo = True
         tx = "left:64px;right:64px;top:820px"
     elif lay == "splittop":
         g.append(f'<div class="ph" style="left:0;top:560px;width:1080px;height:790px;clip-path:{wave_edge(1080, 790, "top", rnd)};{pos}"></div>')
-        g.append(stripes(800, 150, 216, 120, acc))
+        g.append(stripes(830, 470, 186, 80, acc, 20))
         g.append(blob(-120, 420, 300, acc, rnd, 25))
         tx = "left:64px;right:64px;top:180px"
     elif lay == "circle":
@@ -254,14 +250,12 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         g.append('<div class="geo" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%)"></div>')
         g.append(ring(760, 160, 250, 10, WH, 20))
         g.append(f'<div class="geo" style="left:-200px;top:{rnd.randint(330, 470)}px;width:1480px;height:46px;background:{acc};transform:rotate({rnd.choice([-9, -7, 7, 9])}deg);z-index:15;opacity:.95"></div>')
-        g.append(shard(820, 380, 140, WH, rnd, 16))
         g.append(f'<div class="geo" style="left:64px;right:40px;bottom:72px;height:var(--h);background:{acc if bg != acc else ink};z-index:24;transform:translate(18px,18px)"></div>')
         g.append(f'<div class="geo card" style="left:46px;right:58px;bottom:90px;height:var(--h);background:{bg};z-index:25"></div>')
         tx = "left:96px;right:110px;bottom:140px"
     elif lay == "number":
         g.append(f'<div class="ph" style="left:540px;top:150px;width:476px;height:560px;border-radius:24px;z-index:6;{pos}"></div>')
         g.append(f'<div class="geo" style="left:556px;top:166px;width:476px;height:560px;border-radius:24px;border:8px solid {acc};z-index:5;transform:translate(18px,18px)"></div>')
-        g.append(stripes(64, 600, 300, 90, acc))
         g.append(blob(-160, 120, 520, acc if bg != acc else ink, rnd, 2, irr=.25))
         g.append(band(rnd.randint(1265, 1290), 26, rnd.choice([-3, 3]), acc if bg != acc else ink, 3))
         tx = "left:64px;right:64px;bottom:120px"
@@ -272,7 +266,6 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         g.append(f'<div class="ph" style="left:370px;top:180px;width:340px;height:340px;border-radius:50%;z-index:6;{pos}"></div>')
         g.append(ring(300, 110, 480, 6, ink, 7))
         g.append(dots(64, 150, 4, 4, 34, 6, acc))
-        g.append(stripes(800, 420, 216, 100, acc))
         tx = "left:64px;right:64px;top:640px;text-align:center"
     if cut and lay in ("split", "card", "cover"):
         pass

@@ -411,24 +411,115 @@ def tiktok_upload_draft(video: Path, token: str) -> str:
     return data["data"]["publish_id"]
 
 
+TT_HEADERS = lambda token: {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}  # noqa: E731
+# Le foto dei caroselli TikTok le scarica da un indirizzo verificato: la pagina GitHub del progetto
+TT_PHOTO_BASE = os.environ.get("TIKTOK_PHOTO_BASE", "https://enricomichelin-17.github.io/freesbee-autopost/tt")
+TT_PHOTO_DIR = ROOT / "docs" / "tt"
+
+
+def tiktok_privacy(token: str) -> str:
+    """Visibilità da usare con la pubblicazione diretta: pubblica se TikTok lo permette.
+    Finché TikTok non ha approvato l'app (audit), permette solo "SELF_ONLY" (post privato)."""
+    r = requests.post(f"{TT}/post/publish/creator_info/query/", timeout=60, headers=TT_HEADERS(token)).json()
+    if r.get("error", {}).get("code") not in (None, "ok"):
+        raise PublishError(f"creator_info TikTok: {r['error']}")
+    opts = r.get("data", {}).get("privacy_level_options", [])
+    if "PUBLIC_TO_EVERYONE" in opts:
+        return "PUBLIC_TO_EVERYONE"
+    print(f"[avviso] TikTok permette solo {opts}: il post uscirà privato finché l'app non è approvata")
+    return opts[0] if opts else "SELF_ONLY"
+
+
+def tiktok_check(data: dict, what: str) -> dict:
+    if data.get("error", {}).get("code") not in (None, "ok"):
+        raise PublishError(f"{what} TikTok: {data['error']}")
+    return data["data"]
+
+
+def tiktok_post_video(video: Path, caption: str, token: str) -> str:
+    """Pubblica subito il video sul profilo (serve il permesso video.publish)."""
+    size = video.stat().st_size
+    ai = os.environ.get("AI_LABEL", "true").lower() == "true"
+    data = tiktok_check(requests.post(f"{TT}/post/publish/video/init/", timeout=60, headers=TT_HEADERS(token), json={
+        "post_info": {"title": caption[:2200], "privacy_level": tiktok_privacy(token), "disable_duet": False,
+                      "disable_comment": False, "disable_stitch": False, "video_cover_timestamp_ms": 0,
+                      "is_aigc": ai},
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}}).json(),
+        "init video")
+    up = requests.put(data["upload_url"], data=video.read_bytes(), timeout=600,
+                      headers={"Content-Type": "video/mp4", "Content-Length": str(size),
+                               "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    if up.status_code >= 400:
+        raise PublishError(f"upload TikTok: {up.status_code} {up.text[:200]}")
+    return data["publish_id"]
+
+
+def tiktok_post_photos(urls: list[str], caption: str, token: str, direct: bool) -> str:
+    """Carosello come post di foto: pubblicato subito (direct) o mandato nelle bozze."""
+    first = caption.strip().split("\n")[0]
+    info = {"title": first[:90], "description": caption[:4000], "disable_comment": False, "auto_add_music": True}
+    if direct:
+        info["privacy_level"] = tiktok_privacy(token)
+    data = tiktok_check(requests.post(f"{TT}/post/publish/content/init/", timeout=60, headers=TT_HEADERS(token), json={
+        "post_info": info,
+        "source_info": {"source": "PULL_FROM_URL", "photo_cover_index": 0, "photo_images": urls[:35]},
+        "post_mode": "DIRECT_POST" if direct else "MEDIA_UPLOAD", "media_type": "PHOTO"}).json(), "init foto")
+    return data["publish_id"]
+
+
 def tiktok_pending() -> int:
-    """Manda nelle bozze TikTok i reel già usciti su Instagram e non ancora inviati."""
+    """Manda su TikTok i post già usciti su Instagram e non ancora inviati.
+    Reel → video; caroselli → post di foto (le foto vanno prima su docs/tt/<id>/, cioè sulla pagina
+    GitHub verificata da TikTok, e si inviano al giro dopo, quando sono online).
+    TIKTOK_DIRECT=true → pubblicati subito sul profilo; altrimenti nelle bozze (inbox) dell'app."""
     if not os.environ.get("TIKTOK_REFRESH_TOKEN"):
         return 0
+    direct = os.environ.get("TIKTOK_DIRECT", "false").lower() == "true"
+    photos_since = os.environ.get("TIKTOK_PHOTOS_SINCE", "2026-12-28T11:00")
     token = None
     for folder in sorted(PUBLISHED.iterdir()) if PUBLISHED.is_dir() else []:
         info_file, post_file = folder / "published.json", folder / "post.json"
         if not info_file.exists() or not post_file.exists():
             continue
         info, post = json.loads(info_file.read_text("utf-8")), json.loads(post_file.read_text("utf-8"))
-        if post["type"] != "reel" or "tiktok_id" in info or info.get("tiktok_attempts", 0) >= 3:
+        if "tiktok_id" in info or info.get("tiktok_attempts", 0) >= 3:
             continue
-        if info.get("published_at", "") < os.environ.get("TIKTOK_SINCE", "2026-12-09T17:00"):
-            continue  # niente reel vecchi di prima del collegamento
+        published_at = info.get("published_at", "")
+        if published_at < os.environ.get("TIKTOK_SINCE", "2026-12-09T17:00"):
+            continue  # niente post vecchi di prima del collegamento
+        caption = post.get("caption", "")
         try:
-            token = token or tiktok_access_token()
-            info["tiktok_id"] = tiktok_upload_draft(folder / post["media"][0], token)
-            print(f"TikTok: bozza inviata per {folder.name}")
+            if post["type"] == "reel":
+                token = token or tiktok_access_token()
+                video = folder / post["media"][0]
+                if direct:
+                    info["tiktok_id"] = tiktok_post_video(video, caption, token)
+                    info["tiktok_mode"] = "direct"
+                else:
+                    info["tiktok_id"] = tiktok_upload_draft(video, token)
+                    info["tiktok_mode"] = "draft"
+            elif post["type"] == "carousel":
+                if published_at < photos_since:
+                    continue
+                stage = TT_PHOTO_DIR / folder.name
+                names = [m for m in post["media"] if m.lower().endswith((".jpg", ".jpeg"))]
+                urls = [f"{TT_PHOTO_BASE}/{folder.name}/{m}" for m in names]
+                if not stage.exists():
+                    stage.mkdir(parents=True)
+                    for m in names:
+                        shutil.copy(folder / m, stage / m)
+                    print(f"TikTok: foto di {folder.name} messe online, si inviano al prossimo giro")
+                    continue
+                if requests.head(urls[0], timeout=30).status_code != 200:
+                    print(f"TikTok: foto di {folder.name} non ancora online")
+                    continue
+                token = token or tiktok_access_token()
+                info["tiktok_id"] = tiktok_post_photos(urls, caption, token, direct)
+                info["tiktok_mode"] = "direct" if direct else "draft"
+            else:
+                continue
+            print(f"TikTok: {info['tiktok_mode']} {folder.name}")
+            info.pop("tiktok_error", None)
         except (PublishError, requests.RequestException, KeyError) as exc:
             info["tiktok_attempts"] = info.get("tiktok_attempts", 0) + 1
             info["tiktok_error"] = str(exc)

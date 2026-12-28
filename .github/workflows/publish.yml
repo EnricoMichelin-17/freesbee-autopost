@@ -56,11 +56,13 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_DIRECT: ${{ vars.TIKTOK_DIRECT || 'false' }}
+          AI_LABEL: ${{ vars.AI_LABEL || 'true' }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           python scripts/publish.py --facebook
           python scripts/publish.py --tiktok
-          git add -A published
+          git add -A published docs/tt
           git diff --cached --quiet || git commit -m "Facebook aggiornato $(date -u +%FT%TZ)"
           git pull --rebase --autostash
           git push

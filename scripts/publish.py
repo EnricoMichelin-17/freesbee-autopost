@@ -546,7 +546,10 @@ def tiktok_pending() -> int:
             print(f"TikTok: {info['tiktok_mode']} {folder.name}")
             info.pop("tiktok_error", None)
         except (PublishError, requests.RequestException, KeyError) as exc:
-            info["tiktok_attempts"] = info.get("tiktok_attempts", 0) + 1
+            # indirizzo delle foto non ancora verificato su TikTok: non è colpa del post, si riprova
+            # quando Enrico l'avrà verificato (senza consumare i 3 tentativi)
+            if "url_ownership_unverified" not in str(exc):
+                info["tiktok_attempts"] = info.get("tiktok_attempts", 0) + 1
             info["tiktok_error"] = str(exc)
             print(f"[avviso] TikTok {folder.name}: {exc}")
         record(folder, "published.json", info)

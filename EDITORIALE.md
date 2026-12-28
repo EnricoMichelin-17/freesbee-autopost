@@ -77,7 +77,7 @@ Ogni post deve far capire la cosa a chi non ne sa niente, anche se viene più lu
 
 ## Oggetti e schemi che aiutano a capire
 
-*(Dal 28/12 queste sezioni, fino a «Testi a schermo», valgono solo per i vecchi post disegnati: reel e caroselli seguono lo stile cinema, sezioni «Reel in stile cinema» e «Caroselli in stile cinema».)*
+*(Dal 28/12 queste sezioni, fino a «Testi a schermo», valgono solo per i vecchi post disegnati: reel e caroselli seguono lo stile cinema, sezioni «Reel in stile cinema» e «Caroselli: foto + pannelli geometrici».)*
 
 Ogni post deve **mostrare**, non solo scrivere. In ogni carosello e in ogni reel:
 - almeno **metà delle slide** ha un oggetto illustrato (`"icon"`: satellite, heart, coin, clock,
@@ -221,27 +221,31 @@ Formato dello spec in cima a `generator/cinema.py`; si genera sempre con `python
   parola tagliata o fuori schermo, parole leggibili sulla foto, soggetto non coperto, scontorni puliti.
 - **Didascalia**: crediti delle foto in fondo (es. "Foto: NASA (pubblico dominio)").
 
-## Caroselli in stile cinema (deciso da Enrico il 28/12: "rendi anche i post in stile come i reel")
+## Caroselli: foto + pannelli geometrici (deciso da Enrico il 28/12)
 
-Anche i caroselli delle 13:00 hanno lo stesso look dei reel: **foto vere in bianco e nero a tutto
-schermo**, grana, vignettatura, accenti rossi, titoli giganti con la parola chiave su **riquadro rosso**,
-barra rossa di avanzamento in alto e numero della slide in basso. Niente più slide disegnate a colori.
-Esempio: `published/2026-12-28_1300_come-funziona-l-ascensore/spec.json` (quando sarà pubblicato; fino ad allora in `queue/`).
+I caroselli delle 13:00 uniscono **foto vere** (a colori o come sono nell'originale, non forzate in bianco e
+nero) e **pannelli pieni bianchi, neri e rossi** con **geometrie** che danno vita al post: tagli in diagonale,
+foto dentro un cerchio, cerchi pieni e anelli, griglie di puntini, strisce oblique, cornici sfalsate.
+Titoli in maiuscolo con la parola chiave su riquadro rosso (nero sui pannelli rossi), barra di avanzamento
+in alto e numero della slide in basso. Il generatore alterna da solo impaginazioni e colori dei pannelli
+(copertina diversa dai 2 post prima, mai due slide uguali di fila).
+Esempio: lo spec del carosello `2026-12-28_1300_come-funziona-l-ascensore` (in `queue/` o `published/`).
 Formato dello spec in cima a `generator/cinema_carosello.py` (`"type": "carousel", "style": "cinema"`);
 si genera sempre con `python generator/render.py spec.json --preview …`.
 
 - **Foto**: stesse regole dei reel (licenza libera, niente persone riconoscibili, foto grandi, crediti
   in didascalia), scaricate con `generator/foto.py`. Servono 5–7 foto diverse per 10 slide (la stessa
-  foto si può riusare con un `"focus"` diverso). Se ci sono bordi di negativo o scritte di cartoline,
-  ritaglia la foto prima. `"look": "cutout"` (cerchio rosso) per un oggetto solo su fondo pulito.
+  foto si può riusare con un `"focus"` diverso). Ritaglia prima bordi di negativo, margini delle stampe
+  e scritte delle cartoline. `"tone": "bn"` (nello spec o nella slide) solo se serve il bianco e nero.
 - **Prima slide = copertina**: `"title"` e `"highlight"` dello spec (massimo 6–7 parole) sulla foto più
   bella e strana del post, con «SCORRI →».
 - **Slide che spiegano**: `"title"` (massimo ~6 parole, con `"highlight"`), `"text"` (1–2 frasi brevi,
-  massimo ~25 parole) e, quando c'è un numero che colpisce, `"number"` (cifra gigante su riquadro rosso).
-  `"text_pos": "top"` se il soggetto della foto è in basso. La foto deve mostrare la cosa di cui parla la slide.
+  massimo ~25 parole) e, quando c'è un numero che colpisce, `"number"` (cifra gigante). Impaginazione
+  automatica (`split`, `circle`, `card`, `splittop`, `number`); per sceglierla: `"layout"`. La foto deve
+  mostrare la cosa di cui parla la slide.
 - **Ultima slide** `"kind": "end"`: invito a mandarlo a qualcuno + «SEGUI @FREESBEEIT» (automatico).
-- **Controllo**: il generatore avvisa con `[attenzione]` se le scritte escono dalla slide o se un
-  ritaglio è troppo piccolo; guarda comunque tutte le 10 slide.
+- **Controllo**: il generatore avvisa con `[attenzione]` se le scritte escono dalla slide o se una
+  foto è piccola; guarda comunque tutte le 10 slide.
 
 ## Reel: voce, ritmo e musica
 

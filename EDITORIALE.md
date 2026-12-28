@@ -224,8 +224,10 @@ Formato dello spec in cima a `generator/cinema.py`; si genera sempre con `python
 ## Caroselli: foto + pannelli geometrici (deciso da Enrico il 28/12)
 
 I caroselli delle 13:00 uniscono **foto vere** (a colori o come sono nell'originale, non forzate in bianco e
-nero) e **pannelli pieni bianchi, neri e rossi** con **geometrie** che danno vita al post: tagli in diagonale,
-foto dentro un cerchio, cerchi pieni e anelli, griglie di puntini, strisce oblique, cornici sfalsate.
+nero) e **pannelli pieni bianchi, neri e rossi** con **geometrie dinamiche** che danno vita al post (Enrico:
+"pannelli diagonali, forme non del tutto regolari, dinamiche, fluide"): bordi ondulati e tagli in diagonale,
+foto dentro una macchia fluida o un cerchio, macchie irregolari, schegge triangolari, fasce diagonali,
+anelli, griglie di puntini, strisce oblique, cornici sfalsate. Le forme cambiano da sola a ogni post e a ogni slide.
 Titoli in maiuscolo con la parola chiave su riquadro rosso (nero sui pannelli rossi), barra di avanzamento
 in alto e numero della slide in basso. Il generatore alterna da solo impaginazioni e colori dei pannelli
 (copertina diversa dai 2 post prima, mai due slide uguali di fila).

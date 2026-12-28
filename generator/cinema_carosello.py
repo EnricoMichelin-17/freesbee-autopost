@@ -140,6 +140,55 @@ def stripes(x, y, w, h, color, z=35):
             f'background:repeating-linear-gradient(-45deg,{color} 0 12px,transparent 12px 30px)"></div>')
 
 
+# ------------------------------------------------ forme fluide e irregolari
+
+def blob_d(cx, cy, r, rnd, n=7, irr=0.22):
+    """Contorno morbido e irregolare (una "macchia") come path SVG."""
+    import math
+    pts = []
+    off = rnd.random() * 6.28
+    for k in range(n):
+        a = off + k * 2 * math.pi / n
+        rr = r * (1 + irr * (rnd.random() * 2 - 1))
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d = f"M{(pts[0][0] + pts[1][0]) / 2:.0f} {(pts[0][1] + pts[1][1]) / 2:.0f}"
+    for k in range(n):
+        p1, p2 = pts[(k + 1) % n], pts[(k + 2) % n]
+        d += f" Q{p1[0]:.0f} {p1[1]:.0f} {(p1[0] + p2[0]) / 2:.0f} {(p1[1] + p2[1]) / 2:.0f}"
+    return d + "Z"
+
+
+def blob(x, y, d, color, rnd, z=5, irr=0.22):
+    return (f'<svg class="geo" style="left:{x}px;top:{y}px;z-index:{z}" width="{d}" height="{d}">'
+            f'<path d="{blob_d(d / 2, d / 2, d * 0.42, rnd, irr=irr)}" fill="{color}"/></svg>')
+
+
+def wave_edge(w, h, side, rnd, amp=46):
+    """Clip-path con un bordo ondulato e inclinato: side="bottom" (foto sopra) o "top" (foto sotto)."""
+    y1, y2 = (h - rnd.randint(60, 150), h) if rnd.random() < .5 else (h, h - rnd.randint(60, 150))
+    a = amp * (1 if rnd.random() < .5 else -1)
+    if side == "bottom":
+        return (f"path('M0 0 H{w} V{y2} C{w * .72:.0f} {y2 + a} {w * .5:.0f} {(y1 + y2) / 2 - a:.0f} "
+                f"{w * .28:.0f} {(y1 + y2) / 2:.0f} S{w * .08:.0f} {y1 + a * .6:.0f} 0 {y1} Z')")
+    t1, t2 = h - y1, h - y2
+    return (f"path('M0 {t1} C{w * .25:.0f} {t1 - a} {w * .5:.0f} {(t1 + t2) / 2 + a:.0f} {w * .75:.0f} {(t1 + t2) / 2:.0f} "
+            f"S{w * .95:.0f} {t2 - a * .6:.0f} {w} {t2} V{h} H0 Z')")
+
+
+def shard(x, y, size, color, rnd, z=35):
+    """Triangolo irregolare (scheggia)."""
+    pts = [(rnd.randint(0, size // 3), rnd.randint(size // 2, size)), (rnd.randint(size // 2, size), rnd.randint(size // 2, size)),
+           (rnd.randint(size // 4, size * 3 // 4), rnd.randint(0, size // 3))]
+    pp = " ".join(f"{a},{b}" for a, b in pts)
+    return f'<svg class="geo" style="left:{x}px;top:{y}px;z-index:{z}" width="{size}" height="{size}"><polygon points="{pp}" fill="{color}"/></svg>'
+
+
+def band(y, h, angle, color, z=3):
+    """Pannello diagonale che attraversa la slide."""
+    return (f'<div class="geo" style="left:-200px;top:{y}px;width:1480px;height:{h}px;background:{color};'
+            f'transform:rotate({angle}deg);z-index:{z}"></div>')
+
+
 def pick_layout(i: int, s: dict, n: int) -> str:
     if i == 0:
         return "cover"
@@ -155,6 +204,8 @@ def pick_layout(i: int, s: dict, n: int) -> str:
 def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
     n = len(spec["slides"])
     lay = pick_layout(i, s, n)
+    import random
+    rnd = random.Random(f"{spec['id']}-{i}")
     ink, acc = INK[bg]
     em_bg, em_fg = (K, WH) if bg == R else (R, WH)
     fx, fy = (s.get("focus") or (0.5, 0.5))
@@ -172,25 +223,28 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         brand_on_photo = True
         g.append(f'<div class="ph" style="inset:0;{pos}"></div>')
         g.append('<div class="geo" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%)"></div>')
-        g.append(f'<div class="geo" style="left:0;right:0;bottom:0;height:520px;background:{bg};z-index:10;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)"></div>')
-        g.append(disc(800, 610, 200, acc, 12))
-        g.append(ring(760, 570, 280, 8, WH if bg != WH else K, 13))
+        g.append(f'<div class="geo" style="left:0;top:800px;width:1080px;height:550px;background:{bg};z-index:10;clip-path:{wave_edge(1080, 550, "top", rnd)}"></div>')
+        g.append(blob(740, 520, 300, acc, rnd, 12))
+        g.append(ring(770, 560, 250, 8, WH if bg != WH else K, 13))
+        g.append(shard(900, 180, 120, acc, rnd))
         g.append(dots(64, 150, 6, 3, 34, 6, WH))
         tx = "left:64px;right:64px;bottom:110px"
     elif lay == "split":
-        g.append(f'<div class="ph" style="left:0;top:0;width:1080px;height:790px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%);{pos}"></div>')
-        g.append(disc(830, 560, 170, acc, 20))
+        clip = wave_edge(1080, 790, "bottom", rnd) if rnd.random() < .6 else "polygon(0 0,100% 0,100% 84%,0 100%)"
+        g.append(f'<div class="ph" style="left:0;top:0;width:1080px;height:790px;clip-path:{clip};{pos}"></div>')
+        g.append(blob(800, 560, 230, acc, rnd, 20))
+        g.append(shard(40, 640, 110, bg, rnd, 21))
         g.append(dots(820, 1140, 5, 3, 34, 6, acc))
         brand_on_photo = True
         tx = "left:64px;right:64px;top:820px"
     elif lay == "splittop":
-        g.append(f'<div class="ph" style="left:0;top:560px;width:1080px;height:790px;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%);{pos}"></div>')
+        g.append(f'<div class="ph" style="left:0;top:560px;width:1080px;height:790px;clip-path:{wave_edge(1080, 790, "top", rnd)};{pos}"></div>')
         g.append(stripes(800, 150, 216, 120, acc))
-        g.append(ring(-90, 470, 220, 10, acc, 25))
+        g.append(blob(-120, 420, 300, acc, rnd, 25))
         tx = "left:64px;right:64px;top:180px"
     elif lay == "circle":
-        g.append(disc(260, 120, 700, acc, 4))
-        g.append(f'<div class="ph" style="left:200px;top:150px;width:680px;height:680px;border-radius:50%;z-index:6;{pos}"></div>')
+        g.append(blob(170, 60, 820, acc, rnd, 4, irr=.18))
+        g.append(f'<div class="ph" style="left:200px;top:150px;width:680px;height:680px;z-index:6;clip-path:path(\'{blob_d(340, 340, 330, rnd, irr=.12)}\');{pos}"></div>')
         g.append(ring(150, 100, 780, 6, ink, 7))
         g.append(dots(64, 640, 3, 5, 34, 6, acc))
         tx = "left:64px;right:64px;top:880px"
@@ -199,6 +253,8 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         g.append(f'<div class="ph" style="inset:0;{pos}"></div>')
         g.append('<div class="geo" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%)"></div>')
         g.append(ring(760, 160, 250, 10, WH, 20))
+        g.append(f'<div class="geo" style="left:-200px;top:{rnd.randint(330, 470)}px;width:1480px;height:46px;background:{acc};transform:rotate({rnd.choice([-9, -7, 7, 9])}deg);z-index:15;opacity:.95"></div>')
+        g.append(shard(820, 380, 140, WH, rnd, 16))
         g.append(f'<div class="geo" style="left:64px;right:40px;bottom:72px;height:var(--h);background:{acc if bg != acc else ink};z-index:24;transform:translate(18px,18px)"></div>')
         g.append(f'<div class="geo card" style="left:46px;right:58px;bottom:90px;height:var(--h);background:{bg};z-index:25"></div>')
         tx = "left:96px;right:110px;bottom:140px"
@@ -206,10 +262,13 @@ def slide_html(spec: dict, i: int, s: dict, src: str, bg: str) -> str:
         g.append(f'<div class="ph" style="left:540px;top:150px;width:476px;height:560px;border-radius:24px;z-index:6;{pos}"></div>')
         g.append(f'<div class="geo" style="left:556px;top:166px;width:476px;height:560px;border-radius:24px;border:8px solid {acc};z-index:5;transform:translate(18px,18px)"></div>')
         g.append(stripes(64, 600, 300, 90, acc))
+        g.append(blob(-160, 120, 520, acc if bg != acc else ink, rnd, 2, irr=.25))
+        g.append(band(rnd.randint(1265, 1290), 26, rnd.choice([-3, 3]), acc if bg != acc else ink, 3))
         tx = "left:64px;right:64px;bottom:120px"
         num_size = 200
     elif lay == "end":
-        g.append(disc(340, 150, 400, acc, 4))
+        g.append(blob(300, 110, 480, acc, rnd, 4))
+        g.append(band(1180, 40, -5, acc, 3))
         g.append(f'<div class="ph" style="left:370px;top:180px;width:340px;height:340px;border-radius:50%;z-index:6;{pos}"></div>')
         g.append(ring(300, 110, 480, 6, ink, 7))
         g.append(dots(64, 150, 4, 4, 34, 6, acc))

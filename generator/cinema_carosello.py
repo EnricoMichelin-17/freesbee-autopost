@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Caroselli con foto vere + pannelli bianchi/neri/rossi e geometrie (decisi da Enrico il 28/12/2026):
-foto vere in bianco e nero a tutto schermo, look scuro con grana e vignettatura, titoli
-giganti con la parola chiave su riquadro rosso, soggetti scontornati su cerchio rosso.
+foto nei loro colori dentro tagli diagonali, cerchi e cornici sfalsate, pannelli pieni, cerchi,
+anelli, puntini e strisce; titoli in maiuscolo con la parola chiave su riquadro rosso.
 
 Uso:  python generator/render.py spec.json --preview anteprima.jpg   (render.py lo chiama da solo)
       python generator/cinema_carosello.py spec.json [--out cartella]   (di default queue/<id>/)

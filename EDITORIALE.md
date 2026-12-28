@@ -173,9 +173,18 @@ mostra la Muraglia sui monti, uno sulle renne mostra la renna, uno sul GPS i sat
 ## Reel in stile cinema (deciso da Enrico il 24/12)
 
 Tutti i reel (08:00 e 19:00) sono fatti così, sul modello dei reel "di montaggio" che girano su
-Instagram: **foto vere in bianco e nero a tutto schermo**, **parole giganti che compaiono a tempo
-con la voce**, look scuro con grana e accenti rossi, tagli e transizioni veloci. Niente più slide
-con figure disegnate nei reel (restano nei caroselli). Esempio completo: `prove/2026-12-25_0800_earthrise-cinema/spec.json`.
+Instagram: **foto vere**, **parole giganti che compaiono a tempo con la voce**, accenti rossi, tagli e
+transizioni veloci. Niente più slide con figure disegnate.
+
+**Stesso stile in tutti i format** (deciso da Enrico il 28/12: "deve essere armonioso il tutto, questo va
+fatto in tutti i format della pagina"): reel e caroselli usano le stesse **foto nei loro colori** (bianco e
+nero solo con `"tone": "bn"`), gli stessi **pannelli pieni bianchi, neri e rossi** e le stesse **forme
+fluide e geometriche** (bordi ondulati, tagli diagonali, macchie irregolari, fasce diagonali, anelli,
+puntini). Nei reel il generatore alterna da solo le impaginazioni delle scene: `full` (foto a tutto
+schermo con fascia diagonale e anello), `split` (foto sopra con bordo ondulato, parole sul pannello
+sotto), `blob` (foto dentro una macchia fluida), `cutout` (soggetto scontornato su macchia rossa).
+La prima scena è sempre `full` (copertina); per sceglierne una: `"layout"` nella scena. Armonia prima di
+tutto: poche forme per scena, colori dei pannelli alternati, mai due uguali di fila.
 Formato dello spec in cima a `generator/cinema.py`; si genera sempre con `python generator/render.py spec.json --preview …`.
 
 **Foto**

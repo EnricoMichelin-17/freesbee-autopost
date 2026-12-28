@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Reel in stile "cinema": foto vere in bianco e nero a tutto schermo, parole giganti
-a tempo di voce, look scuro con grana e accenti rossi (cerchio rosso dietro i soggetti
-scontornati, parola chiave su riquadro rosso).
+"""Reel in stile "cinema": foto vere nei loro colori, parole giganti a tempo di voce, pannelli
+bianchi/neri/rossi e forme fluide come nei caroselli (impaginazioni full/split/blob/cutout scelte
+da sole, o "layout" nella scena), parola chiave su riquadro rosso. "tone": "bn" per il bianco e nero.
 
 Uso:  python generator/render.py spec.json --preview anteprima.jpg   (render.py lo chiama da solo)
       python generator/cinema.py spec.json [--out cartella]            (di default queue/<id>/)
@@ -50,13 +50,14 @@ PV_W, PV_H = 1080, 1920        # video a tutto schermo
 
 # ------------------------------------------------------------------ foto
 
-def prepare_photo(src: Path, look: str, focus, tmp: Path, name: str) -> str:
+def prepare_photo(src: Path, look: str, focus, tmp: Path, name: str, tone: str = "colore") -> str:
     im = Image.open(src).convert("RGB")
+    gray = (lambda x: ImageOps.grayscale(x).convert("RGB")) if tone == "bn" else (lambda x: x)
     if look == "cutout":
         from rembg import new_session, remove
         im.thumbnail((1200, 1200))
-        g = ImageOps.grayscale(im)
-        g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.25).convert("RGB")
+        g = gray(im)
+        g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.15).convert("RGB")
         cut = remove(im, session=new_session("u2net")).getchannel("A")
         out = g.copy()
         out.putalpha(cut)
@@ -74,8 +75,8 @@ def prepare_photo(src: Path, look: str, focus, tmp: Path, name: str) -> str:
     x = min(max(0, fx * w - cw / 2), w - cw)
     y = min(max(0, fy * h - ch / 2), h - ch)
     im = im.crop((int(x), int(y), int(x + cw), int(y + ch))).resize((PV_W, PV_H), Image.LANCZOS)
-    g = ImageOps.grayscale(im)
-    g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.3)
+    g = gray(im)
+    g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.15)
     p = tmp / f"{name}.jpg"
     g.convert("RGB").save(p, quality=90)
     return p.as_uri()
@@ -97,6 +98,53 @@ def scene_audio(voice: str, wav: Path) -> tuple[float, list[dict]]:
     return dur, groups
 
 
+# ------------------------------------------------------------------ pannelli e forme (stesso stile dei caroselli)
+
+PANELS = [render.W, render.K, R]
+
+
+def scene_layout(spec: dict, n: int, sc: dict, look: str):
+    """Impaginazione della scena: "full" (foto a tutto schermo), "split" (foto sopra con bordo ondulato o
+    diagonale, pannello pieno sotto per le parole), "blob" (foto dentro una macchia fluida su pannello),
+    "cutout" (soggetto scontornato su macchia rossa). Pannelli bianchi/neri/rossi alternati senza ripetizioni."""
+    import random
+    import cinema_carosello as cc
+    rnd = random.Random(f"{spec['id']}-{n}")
+    order = random.Random(spec["id"])
+    seq, last = [], None
+    for _ in range(len(spec["scenes"])):
+        c = order.choice([p for p in PANELS if p != last])
+        seq.append(c)
+        last = c
+    bg = seq[n]
+    ink, acc = cc.INK[bg]
+    if look == "cutout":
+        lay = "cutout"
+    elif n == 0:
+        lay = "full"
+    else:
+        lay = sc.get("layout") or ["split", "full", "blob", "split", "blob", "full"][(n - 1) % 6]
+    win, deco = "", []
+    if lay == "split":
+        clip = cc.wave_edge(1080, 1200, "bottom", rnd, amp=70) if rnd.random() < .65 else "polygon(0 0,100% 0,100% 88%,0 100%)"
+        win = f"left:0;top:0;width:1080px;height:1200px;clip-path:{clip}"
+        deco.append(cc.blob(rnd.choice([-80, 800]), 980, 340, acc, rnd, 3))
+        deco.append(cc.dots(rnd.choice([64, 840]), 1780, 5, 2, 34, 6, acc))
+    elif lay == "blob":
+        win = f"left:90px;top:250px;width:900px;height:900px;clip-path:path('{cc.blob_d(450, 450, 430, rnd, irr=.12)}')"
+        deco.append(cc.blob(20, 180, 1040, acc, rnd, 1, irr=.16))
+        deco.append(cc.ring(60, 200, 960, 6, ink, 2))
+        deco.append(cc.band(1840, 34, rnd.choice([-4, 4]), acc, 2))
+    elif lay == "cutout":
+        deco.append(cc.blob(40, 560, 1000, acc, rnd, 1, irr=.14))
+        deco.append(cc.dots(64, 1700, 5, 3, 34, 6, ink))
+    else:  # full: una fascia diagonale e un anello sopra la foto
+        if n > 0:
+            deco.append(cc.band(rnd.randint(1500, 1640), 40, rnd.choice([-7, 7]), R, 3))
+            deco.append(cc.ring(rnd.choice([700, 80]), 220, 300, 10, render.W, 3))
+    return lay, bg, win, "".join(deco)
+
+
 # ------------------------------------------------------------------ pagina
 
 CSS = """
@@ -108,7 +156,7 @@ body{margin:0;background:#000}
 .bg{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 40%,#3a0905 0%,#160403 45%,#050101 100%)}
 .grain{position:absolute;inset:-120px;opacity:.16;mix-blend-mode:screen;pointer-events:none;z-index:50;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-.vig{position:absolute;inset:0;z-index:40;pointer-events:none;
+.vig{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:.55;
  background:radial-gradient(85% 65% at 50% 45%,transparent 50%,rgba(0,0,0,.8) 100%)}
 .pv{position:absolute;inset:0;overflow:hidden}
 .ph{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
@@ -132,14 +180,22 @@ body{margin:0;background:#000}
 .brand b{color:#E3170A}
 .brand i{font-style:normal;opacity:.75;font-weight:600;margin-left:14px;letter-spacing:2px}
 .prog{position:absolute;left:0;top:0;height:10px;background:#E3170A;z-index:60}
-.ttl{position:absolute;left:70px;right:70px;top:420px;z-index:30;text-align:center;font-weight:900;font-stretch:110%;
- font-size:128px;line-height:.98;letter-spacing:-3px;text-shadow:0 6px 40px rgba(0,0,0,.8);display:none}
+.ttl{position:absolute;left:70px;right:70px;top:420px;z-index:30;text-align:center;font-weight:900;font-stretch:110%;text-transform:uppercase;
+ font-size:112px;line-height:.98;letter-spacing:-3px;text-shadow:0 6px 40px rgba(0,0,0,.8);display:none}
 .ttl em{font-style:normal;background:#E3170A;padding:0 18px 8px;border-radius:12px;text-shadow:none;
  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cover .ttl{display:block}
 #cam{position:absolute;inset:0}
 #layers{position:absolute;inset:0}
 .disc.ring{background:none;border:6px solid #E3170A}
+.geo{position:absolute;pointer-events:none}
+.win{position:absolute;overflow:hidden;z-index:5}
+.pv .cut{z-index:5}
+.win .ph{inset:0}
+.words.pW .w.s,.words.pW .w.m,.words.pW .w.b:not(.red){color:#0B0B0B;text-shadow:none}
+.words.pK .w.s,.words.pK .w.m,.words.pR .w.s,.words.pR .w.m{text-shadow:none}
+.words.pR .w.b.red,.words.oncut.pR .w.b.red{background:#0B0B0B}
+.words.oncut:not(.pR) .w.b.red{background:#E3170A}
 .wipe{position:absolute;top:-10%;height:120%;left:0;width:70%;background:#E3170A;z-index:44;pointer-events:none;
  box-shadow:-120px 0 0 #0a0606,-160px 0 0 #E3170A}
 .bar{position:absolute;left:0;right:0;height:0;background:#050101;z-index:44}
@@ -164,12 +220,14 @@ const rnd = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math
 // ogni scena ha il suo livello, così nelle transizioni si vedono la vecchia e la nuova insieme
 const els = D.scenes.map((S, i) => {
   const el = document.createElement('div'); el.className = 'pv'; el.style.visibility = 'hidden';
-  if (S.look === 'cutout') {
-    el.innerHTML = `<div class="disc" style="width:900px;height:900px;left:90px;top:640px"></div>` +
-      `<div class="disc ring" style="width:1040px;height:1040px;left:20px;top:570px"></div>` +
-      `<div class="cut" style="left:60px;right:60px;top:520px;bottom:300px;background-image:url(${S.src})"></div>`;
+  if (S.lay === 'cutout') {
+    el.style.background = S.bg;
+    el.innerHTML = S.deco + `<div class="cut" style="left:60px;right:60px;top:520px;bottom:300px;background-image:url(${S.src})"></div>`;
+  } else if (S.lay === 'split' || S.lay === 'blob') {
+    el.style.background = S.bg;
+    el.innerHTML = S.deco + `<div class="win" style="${S.win}"><div class="ph" style="background-image:url(${S.src})"></div></div>`;
   } else {
-    el.innerHTML = `<div class="ph" style="background-image:url(${S.src})"></div><div class="shade"></div>`;
+    el.innerHTML = `<div class="ph" style="background-image:url(${S.src})"></div><div class="shade"></div>` + S.deco;
   }
   layers.appendChild(el);
   // tagli interni: un salto di inquadratura ogni ~1,7 s, agganciato all'inizio di un gruppo di parole
@@ -237,9 +295,14 @@ window.setT = (ms) => {
   const S = D.scenes[i], local = ms - S.start, v = local - D.lead;
   if (i !== curScene) {
     curScene = i; curG = -2;
-    const pos = S.pos === 'low' ? ['980px', '560px'] : S.look === 'cutout' ? ['200px', '430px'] : ['', ''];
+    const pos = (S.lay === 'split' || S.lay === 'blob') ? ['1230px', '560px'] : S.pos === 'low' ? ['980px', '560px'] : S.look === 'cutout' ? ['200px', '430px'] : ['', ''];
     wordsEl.style.top = pos[0]; wordsEl.style.height = pos[1];
     wordsEl.classList.toggle('oncut', S.look === 'cutout');
+    const pan = S.lay === 'full' ? '' : ({'#FFFFFF': 'pW', '#0B0B0B': 'pK', '#E3170A': 'pR'}[S.bg] || '');
+    wordsEl.classList.remove('pW', 'pK', 'pR'); if (pan) wordsEl.classList.add(pan);
+    $('.vig').style.opacity = S.lay === 'full' ? '' : '0';
+    const onW = S.lay !== 'full' && S.bg === '#FFFFFF';
+    $('.brand').style.color = onW ? '#0B0B0B' : ''; $('.brand').style.textShadow = onW ? 'none' : '';
   }
   // --- livelli e transizione
   const tr = D.cover || i === 0 ? 'none' : (S.tr || TR[(i - 1) % TR.length]);
@@ -339,7 +402,7 @@ def page_html(spec: dict, scenes: list[dict], total: float, cover: bool = False)
     if hl and esc(hl) in title:
         title = title.replace(esc(hl), f"<em>{esc(hl)}</em>", 1)
     rub = esc(spec.get("rubrica", "").upper())
-    data = {"scenes": [{k: s.get(k) for k in ("start", "dur", "groups", "look", "src", "pos", "tr")} for s in scenes],
+    data = {"scenes": [{k: s.get(k) for k in ("start", "dur", "groups", "look", "src", "pos", "tr", "lay", "bg", "win", "deco")} for s in scenes],
             "lead": 350, "total": total * 1000, "cover": cover}
     css = (CSS.replace("FONT1", (render.FONTS / "archivo-latin-wdth-normal.woff2").as_uri())
            .replace("FONT2", (render.FONTS / "archivo-latin-ext-standard-normal.woff2").as_uri()))
@@ -379,7 +442,7 @@ def render_cinema(spec: dict, base: Path, out: Path) -> None:
         ph = photos.get(sc["photo"], {"file": sc["photo"]})
         src_path = (base / ph["file"]).resolve()
         look = sc.get("look", "full")
-        src = prepare_photo(src_path, look, sc.get("focus"), tmp, f"p{n}")
+        src = prepare_photo(src_path, look, sc.get("focus"), tmp, f"p{n}", sc.get("tone", spec.get("tone", "colore")))
         thumb = tmp / f"t{n}.jpg"
         im = Image.open(src_path).convert("L")
         im.thumbnail((240, 240))
@@ -403,8 +466,10 @@ def render_cinema(spec: dict, base: Path, out: Path) -> None:
         seg = np.concatenate([pad(lead), data, pad(tail)])[: int(sr * dur)]
         seg = np.concatenate([seg, pad(max(0, dur - len(seg) / sr))])
         audio.append(seg)
+        lay, bg, win, deco = scene_layout(spec, n, sc, look)
         scenes.append({"start": round(t * 1000), "dur": round(dur * 1000), "groups": groups, "look": look,
-                       "src": src, "src_thumb": thumb.as_uri(), "pos": sc.get("words", "center"), "tr": sc.get("transition")})
+                       "src": src, "src_thumb": thumb.as_uri(), "pos": sc.get("words", "center"), "tr": sc.get("transition"),
+                       "lay": lay, "bg": bg, "win": win, "deco": deco})
         t += len(seg) / sr
     total = t
     max_total = 40 if render.rubric_key(spec["rubrica"]) == "losapevi" else 60

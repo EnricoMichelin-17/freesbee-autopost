@@ -61,6 +61,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           python scripts/publish.py --facebook
+          git config user.name "freesbee-bot"
+          git config user.email "freesbee-bot@users.noreply.github.com"
+          # foto dei caroselli sulla pagina GitHub (indirizzo verificato da TikTok), poi l'invio a TikTok
+          python scripts/publish.py --tiktok-stage
+          git add -A docs/tt
+          git diff --cached --quiet || { git commit -m "Foto per TikTok $(date -u +%FT%TZ)" && git pull --rebase --autostash && git push; }
           python scripts/publish.py --tiktok
           git add -A published docs/tt
           git diff --cached --quiet || git commit -m "Facebook aggiornato $(date -u +%FT%TZ)"

@@ -467,6 +467,27 @@ def tiktok_post_photos(urls: list[str], caption: str, token: str, direct: bool) 
     return data["publish_id"]
 
 
+def tiktok_stage() -> int:
+    """Copia su docs/tt/<id>/ le foto dei caroselli usciti da mandare a TikTok (il workflow poi le pubblica
+    sulla pagina GitHub, l'indirizzo verificato da cui TikTok le scarica)."""
+    photos_since = os.environ.get("TIKTOK_PHOTOS_SINCE", "2026-12-28T11:00")
+    for folder in sorted(PUBLISHED.iterdir()) if PUBLISHED.is_dir() else []:
+        info_file, post_file = folder / "published.json", folder / "post.json"
+        if not info_file.exists() or not post_file.exists():
+            continue
+        info, post = json.loads(info_file.read_text("utf-8")), json.loads(post_file.read_text("utf-8"))
+        if post["type"] != "carousel" or "tiktok_id" in info or info.get("published_at", "") < photos_since:
+            continue
+        stage = TT_PHOTO_DIR / folder.name
+        if not stage.exists():
+            stage.mkdir(parents=True)
+            for m in post["media"]:
+                if m.lower().endswith((".jpg", ".jpeg")):
+                    shutil.copy(folder / m, stage / m)
+            print(f"TikTok: foto di {folder.name} pronte su docs/tt")
+    return 0
+
+
 def tiktok_pending() -> int:
     """Manda su TikTok i post già usciti su Instagram e non ancora inviati.
     Reel → video; caroselli → post di foto (le foto vanno prima su docs/tt/<id>/, cioè sulla pagina
@@ -510,8 +531,12 @@ def tiktok_pending() -> int:
                         shutil.copy(folder / m, stage / m)
                     print(f"TikTok: foto di {folder.name} messe online, si inviano al prossimo giro")
                     continue
-                if requests.head(urls[0], timeout=30).status_code != 200:
-                    print(f"TikTok: foto di {folder.name} non ancora online")
+                for _ in range(16):   # la pagina GitHub si aggiorna in 1–3 minuti dopo il push
+                    if requests.head(urls[0], timeout=30).status_code == 200:
+                        break
+                    time.sleep(15)
+                else:
+                    print(f"TikTok: foto di {folder.name} non ancora online, riprovo al prossimo giro")
                     continue
                 token = token or tiktok_access_token()
                 info["tiktok_id"] = tiktok_post_photos(urls, caption, token, direct)
@@ -529,6 +554,8 @@ def tiktok_pending() -> int:
 
 
 if __name__ == "__main__":
+    if "--tiktok-stage" in sys.argv:
+        sys.exit(tiktok_stage())
     if "--tiktok" in sys.argv:
         sys.exit(tiktok_pending())
     if "--facebook" in sys.argv:

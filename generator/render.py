@@ -6,7 +6,9 @@ Uso:  python generator/render.py spec.json [--preview anteprima.jpg]
 REEL: dal 24/12/2026 i reel sono in stile cinema (foto vere in bianco e nero, parole
 giganti a tempo di voce, tagli e transizioni): uno spec di tipo "reel" con "scenes" va da
 solo a generator/cinema.py (formato in cima a quel file, regole in EDITORIALE.md).
-Il formato qui sotto con "slides" resta per i CAROSELLI (e per i vecchi reel).
+CAROSELLI: dal 28/12/2026 anche i caroselli sono in stile cinema (stesso look dei reel): uno spec
+di tipo "carousel" con "style": "cinema" va da solo a generator/cinema_carosello.py (formato in cima
+a quel file). Il formato qui sotto con "slides" disegnate resta per i vecchi post.
 
 spec.json:
 {
@@ -827,6 +829,18 @@ def main(argv: list[str]) -> int:
         if "--preview" in argv:
             out = ROOT / "queue" / spec["id"]
             Image.open(out / "cover.jpg").resize((360, 640)).save(argv[argv.index("--preview") + 1], quality=85)
+        return code
+    if spec["type"] == "carousel" and spec.get("style") == "cinema":
+        # Caroselli in stile cinema (stesso look dei reel): li fa generator/cinema_carosello.py
+        import cinema_carosello
+        code = cinema_carosello.main([argv[0]])
+        if "--preview" in argv:
+            out = ROOT / "queue" / spec["id"]
+            imgs = sorted(out.glob("[0-9][0-9].jpg"))
+            sheet = Image.new("RGB", (370 * len(imgs), 450), "#777")
+            for n, p in enumerate(imgs):
+                sheet.paste(Image.open(p).resize((360, 450)), (n * 370, 0))
+            sheet.save(argv[argv.index("--preview") + 1], quality=85)
         return code
     out = ROOT / "queue" / spec["id"]
     if out.exists():

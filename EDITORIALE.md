@@ -57,7 +57,7 @@ uscite in `ARGOMENTI.md`.
 
 ## Struttura dei post
 
-- **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. `cover` (gancio) → slide `text`/`number`/`list` → `end`.
+- **Carosello**: fino a 10 slide (limite di Instagram), quante ne servono per spiegare bene l'argomento. Dal 28/12 in **stile cinema** come i reel (sezione «Caroselli in stile cinema» sotto): copertina (gancio) → slide che spiegano passo per passo → slide `end`.
 - **Reel**: in **stile cinema** (sezione sotto): una foto vera per scena, la voce spiega e le parole compaiono a tempo.
 
 ### Spiegare davvero, non in 3 secondi
@@ -77,7 +77,7 @@ Ogni post deve far capire la cosa a chi non ne sa niente, anche se viene più lu
 
 ## Oggetti e schemi che aiutano a capire
 
-*(Dal 24/12 queste sezioni, fino a «Testi a schermo», valgono per i **caroselli**. I reel seguono «Reel in stile cinema».)*
+*(Dal 28/12 queste sezioni, fino a «Testi a schermo», valgono solo per i vecchi post disegnati: reel e caroselli seguono lo stile cinema, sezioni «Reel in stile cinema» e «Caroselli in stile cinema».)*
 
 Ogni post deve **mostrare**, non solo scrivere. In ogni carosello e in ogni reel:
 - almeno **metà delle slide** ha un oggetto illustrato (`"icon"`: satellite, heart, coin, clock,
@@ -148,7 +148,7 @@ profilo i post non sembrano tutti uguali:
 Se il post parla di una cosa, **quella cosa si vede, disegnata e animata**: un post sulla Muraglia
 mostra la Muraglia sui monti, uno sulle renne mostra la renna, uno sul GPS i satelliti in orbita.
 - Nei reel **almeno metà delle scene sono figure animate su misura** (`figure`), non testo con
-  un'icona ferma; nei caroselli almeno 3 slide `figure`. Ogni figura mostra un pezzo diverso della
+  un'icona ferma (regola dei vecchi post disegnati: dal 24/12 per i reel e dal 28/12 per i caroselli valgono le foto in stile cinema). Ogni figura mostra un pezzo diverso della
   spiegazione (il posto, la misura, il confronto, il perché), mai la stessa due volte.
 - Le scene `number` e `text` diventano figure quando si può: "400 km d'altezza" = la Stazione spaziale
   che orbita sopra la Terra con la freccia dei 400 km, non solo il numero grande.
@@ -220,6 +220,28 @@ Formato dello spec in cima a `generator/cinema.py`; si genera sempre con `python
 - **Controllo**: estrai con ffmpeg un fotogramma ogni mezzo secondo e guardali in un mosaico: nessuna
   parola tagliata o fuori schermo, parole leggibili sulla foto, soggetto non coperto, scontorni puliti.
 - **Didascalia**: crediti delle foto in fondo (es. "Foto: NASA (pubblico dominio)").
+
+## Caroselli in stile cinema (deciso da Enrico il 28/12: "rendi anche i post in stile come i reel")
+
+Anche i caroselli delle 13:00 hanno lo stesso look dei reel: **foto vere in bianco e nero a tutto
+schermo**, grana, vignettatura, accenti rossi, titoli giganti con la parola chiave su **riquadro rosso**,
+barra rossa di avanzamento in alto e numero della slide in basso. Niente più slide disegnate a colori.
+Esempio: `published/2026-12-28_1300_come-funziona-l-ascensore/spec.json` (quando sarà pubblicato; fino ad allora in `queue/`).
+Formato dello spec in cima a `generator/cinema_carosello.py` (`"type": "carousel", "style": "cinema"`);
+si genera sempre con `python generator/render.py spec.json --preview …`.
+
+- **Foto**: stesse regole dei reel (licenza libera, niente persone riconoscibili, foto grandi, crediti
+  in didascalia), scaricate con `generator/foto.py`. Servono 5–7 foto diverse per 10 slide (la stessa
+  foto si può riusare con un `"focus"` diverso). Se ci sono bordi di negativo o scritte di cartoline,
+  ritaglia la foto prima. `"look": "cutout"` (cerchio rosso) per un oggetto solo su fondo pulito.
+- **Prima slide = copertina**: `"title"` e `"highlight"` dello spec (massimo 6–7 parole) sulla foto più
+  bella e strana del post, con «SCORRI →».
+- **Slide che spiegano**: `"title"` (massimo ~6 parole, con `"highlight"`), `"text"` (1–2 frasi brevi,
+  massimo ~25 parole) e, quando c'è un numero che colpisce, `"number"` (cifra gigante su riquadro rosso).
+  `"text_pos": "top"` se il soggetto della foto è in basso. La foto deve mostrare la cosa di cui parla la slide.
+- **Ultima slide** `"kind": "end"`: invito a mandarlo a qualcuno + «SEGUI @FREESBEEIT» (automatico).
+- **Controllo**: il generatore avvisa con `[attenzione]` se le scritte escono dalla slide o se un
+  ritaglio è troppo piccolo; guarda comunque tutte le 10 slide.
 
 ## Reel: voce, ritmo e musica
 

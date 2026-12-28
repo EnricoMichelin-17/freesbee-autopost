@@ -2,112 +2,151 @@
   "id": "2026-12-28_1300_come-funziona-l-ascensore",
   "rubrica": "Spiegato facile",
   "type": "carousel",
+  "style": "cinema",
   "publish_after": "2026-12-28T13:00:00+01:00",
-  "caption": "Cosa tiene su l'ascensore? Una fune… e un'altalena nascosta 🛗\n\nNell'ascensore più comune la cabina è appesa a funi d'acciaio che passano su una grande puleggia mossa da un motore elettrico. Dall'altra parte delle funi c'è il contrappeso: pesa quanto la cabina più circa il 40–50% del carico massimo. Così il motore non deve sollevare tutto il peso, ma solo la differenza: consuma molta meno energia.\n\nE se si spezza una fune? Le funi di solito sono da 4 a 8 e ognuna da sola regge cabina e contrappeso. In più c'è il limitatore di velocità: se la cabina va troppo veloce, delle masse si aprono per la forza centrifuga e fanno scattare i freni che stringono le guide.\n\nL'idea del freno di sicurezza è di Elisha Otis: nel 1854, a New York, fece tagliare la fune della piattaforma su cui stava, davanti al pubblico. La piattaforma scese per un attimo e si bloccò. «Tutto a posto, signore e signori».\n\nFonte: HowStuffWorks, «How Elevators Work»; Explain That Stuff, «Elevators»; CultureNow, «Elevator Safety Brake Demonstrated».\n\n#freesbee #spiegatofacile #ascensore #comefunziona #fisica #ingegneria #curiosità",
+  "title": "Cosa tiene su l'ascensore?",
+  "highlight": "tiene",
+  "caption": "Cosa tiene su l'ascensore? Una fune… e un'altalena nascosta 🛗\n\nNell'ascensore più comune la cabina è appesa a funi d'acciaio che passano su una grande puleggia mossa da un motore elettrico. Dall'altra parte delle funi c'è il contrappeso: pesa quanto la cabina più circa il 40–50% del carico massimo. Così il motore non deve sollevare tutto il peso, ma solo la differenza: consuma molta meno energia.\n\nE se si spezza una fune? Le funi di solito sono da 4 a 8 e ognuna da sola regge cabina e contrappeso. In più c'è il limitatore di velocità: se la cabina va troppo veloce, delle masse si aprono per la forza centrifuga e fanno scattare i freni che stringono le guide.\n\nL'idea del freno di sicurezza è di Elisha Otis: nel 1854, a New York, fece tagliare la fune della piattaforma su cui stava, davanti al pubblico. La piattaforma scese per un attimo e si bloccò. «Tutto a posto, signore e signori».\n\nFonte: HowStuffWorks, «How Elevators Work»; Explain That Stuff, «Elevators»; CultureNow, «Elevator Safety Brake Demonstrated». Foto: Library of Congress (nessuna restrizione nota).\n\n#freesbee #spiegatofacile #ascensore #comefunziona #fisica #ingegneria #curiosità",
+  "photos": {
+    "vano1": {
+      "file": "foto/vano1.jpg",
+      "credit": "Library of Congress, «Elevator shaft» (1936)",
+      "license": "Nessuna restrizione nota"
+    },
+    "vano2": {
+      "file": "foto/vano2.jpg",
+      "credit": "Library of Congress, vano dell'ascensore del Washington Monument (1922)",
+      "license": "Nessuna restrizione nota"
+    },
+    "gru": {
+      "file": "foto/gru.jpg",
+      "credit": "Library of Congress, Keystone View Co. «Building the steel frame for a skyscraper»",
+      "license": "Nessuna restrizione nota"
+    },
+    "cima": {
+      "file": "foto/cima.jpg",
+      "credit": "Library of Congress, cantiere in cima a un grattacielo di New York (1905)",
+      "license": "Nessuna restrizione nota"
+    },
+    "palazzo_interno": {
+      "file": "foto/palazzo_interno.jpg",
+      "credit": "Library of Congress, interno del Crystal Palace di New York (1853)",
+      "license": "Nessuna restrizione nota"
+    },
+    "palazzo": {
+      "file": "foto/palazzo.jpg",
+      "credit": "Library of Congress, Crystal Palace di New York (1853)",
+      "license": "Nessuna restrizione nota"
+    },
+    "haughwout": {
+      "file": "foto/haughwout.jpg",
+      "credit": "Library of Congress, HABS, E. V. Haughwout & Company Building",
+      "license": "Pubblico dominio"
+    }
+  },
   "slides": [
     {
-      "kind": "cover",
-      "title": "Cosa tiene su l'ascensore?",
-      "highlight": "tiene"
+      "photo": "vano1",
+      "focus": [
+        0.5,
+        0.5
+      ]
     },
     {
-      "kind": "figure",
+      "photo": "gru",
+      "focus": [
+        0.55,
+        0.4
+      ],
+      "title": "Appesa a funi d'acciaio",
+      "highlight": "funi",
+      "text": "In cima c'è una grande puleggia mossa da un motore elettrico. Le funi ci passano sopra e reggono la cabina."
+    },
+    {
+      "photo": "vano2",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "40–50%",
+      "title": "Il contrappeso",
+      "highlight": "contrappeso",
+      "text": "Dall'altra parte delle funi c'è un peso: vale quanto la cabina più il 40–50% del carico massimo."
+    },
+    {
+      "photo": "cima",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "text_pos": "low",
       "title": "Un'altalena d'acciaio",
       "highlight": "altalena",
-      "viewBox": "0 0 1000 800",
-      "still": 1300,
-      "caption": "Cabina su, contrappeso giù",
-      "svg": "<style>\n.cab{animation:cab 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes cab{0%,8%{transform:translateY(0)}50%,58%{transform:translateY(-250px)}100%{transform:translateY(0)}}\n.cw{animation:cw 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes cw{0%,8%{transform:translateY(0)}50%,58%{transform:translateY(250px)}100%{transform:translateY(0)}}\n.rc{animation:rc 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes rc{0%,8%{transform:scaleY(1)}50%,58%{transform:scaleY(0.3421)}100%{transform:scaleY(1)}}\n.rw{animation:rw 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes rw{0%,8%{transform:scaleY(1)}50%,58%{transform:scaleY(3.5000)}100%{transform:scaleY(1)}}\n.sh{animation:sh 4s cubic-bezier(.45,0,.55,1) infinite}@keyframes sh{0%,8%{transform:rotate(0)}50%,58%{transform:rotate(-159.2deg)}100%{transform:rotate(0)}}\n.led{animation:led 4s steps(1) infinite}@keyframes led{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}\n</style><ellipse cx=\"500\" cy=\"782\" rx=\"300\" ry=\"14\" fill=\"{I}\" opacity=\".18\"/><rect x=\"250\" y=\"30\" width=\"500\" height=\"740\" rx=\"18\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"10\"/><rect x=\"280\" y=\"190\" width=\"440\" height=\"560\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M280 710h440\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".35\"/><rect x=\"206\" y=\"664\" width=\"34\" height=\"40\" rx=\"6\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M216 676h14M216 684h14M216 692h14\" stroke=\"{I}\" stroke-width=\"3\"/><path d=\"M280 560h440\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".35\"/><rect x=\"206\" y=\"514\" width=\"34\" height=\"40\" rx=\"6\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M216 526h14M216 534h14M216 542h14\" stroke=\"{I}\" stroke-width=\"3\"/><path d=\"M280 410h440\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".35\"/><rect x=\"206\" y=\"364\" width=\"34\" height=\"40\" rx=\"6\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M216 376h14M216 384h14M216 392h14\" stroke=\"{I}\" stroke-width=\"3\"/><path d=\"M280 260h440\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".35\"/><rect x=\"206\" y=\"214\" width=\"34\" height=\"40\" rx=\"6\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M216 226h14M216 234h14M216 242h14\" stroke=\"{I}\" stroke-width=\"3\"/><rect x=\"295\" y=\"190\" width=\"10\" height=\"560\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"3\"/><rect x=\"515\" y=\"190\" width=\"10\" height=\"560\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"3\"/><rect x=\"543\" y=\"190\" width=\"10\" height=\"560\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"3\"/><rect x=\"655\" y=\"190\" width=\"10\" height=\"560\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"3\"/><path d=\"M373 748 l44 -8 l-44 -8 l44 -8 l-44 -8 l44 -8\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M568 748 l44 -8 l-44 -8 l44 -8 l-44 -8 l44 -8\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"250\" y=\"30\" width=\"500\" height=\"160\" rx=\"18\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"10\"/><rect x=\"270\" y=\"60\" width=\"120\" height=\"90\" rx=\"10\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M284 70v70\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".5\"/><path d=\"M304 70v70\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".5\"/><path d=\"M324 70v70\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".5\"/><path d=\"M344 70v70\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".5\"/><path d=\"M364 70v70\" stroke=\"{I}\" stroke-width=\"4\" opacity=\".5\"/><rect x=\"390\" y=\"100\" width=\"40\" height=\"18\" fill=\"{I}\"/><circle class=\"led\" cx=\"660\" cy=\"75\" r=\"12\" fill=\"{VERDE}\" stroke=\"{I}\" stroke-width=\"5\"/><rect x=\"620\" y=\"100\" width=\"90\" height=\"60\" rx=\"8\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M635 120h60M635 140h40\" stroke=\"{I}\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"275\" cy=\"45\" r=\"5\" fill=\"{I}\"/><circle cx=\"275\" cy=\"175\" r=\"5\" fill=\"{I}\"/><circle cx=\"725\" cy=\"45\" r=\"5\" fill=\"{I}\"/><circle cx=\"725\" cy=\"175\" r=\"5\" fill=\"{I}\"/><rect class=\"rc\" style=\"transform-box:view-box;transform-origin:410px 120px\" x=\"405\" y=\"120\" width=\"10\" height=\"380\" fill=\"{I}\"/><rect class=\"rw\" style=\"transform-box:view-box;transform-origin:590px 120px\" x=\"585\" y=\"120\" width=\"10\" height=\"100\" fill=\"{I}\"/><g class=\"sh\" style=\"transform-box:view-box;transform-origin:500px 120px\"><circle cx=\"500\" cy=\"120\" r=\"96\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"9\"/><circle cx=\"500\" cy=\"120\" r=\"76\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M500 120L570.0 120.0\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M500 120L535.0 180.6\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M500 120L465.0 180.6\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M500 120L430.0 120.0\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M500 120L465.0 59.4\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M500 120L535.0 59.4\" stroke=\"{I}\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"500\" cy=\"56\" r=\"9\" fill=\"{I}\"/><circle cx=\"500\" cy=\"120\" r=\"18\" fill=\"{I}\"/></g><g class=\"cw\"><rect x=\"576\" y=\"208\" width=\"28\" height=\"18\" fill=\"{I}\"/><rect x=\"555.0\" y=\"220\" width=\"70\" height=\"150\" rx=\"6\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M561.0 250h58\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M561.0 274h58\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M561.0 298h58\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M561.0 322h58\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M561.0 346h58\" stroke=\"{I}\" stroke-width=\"5\"/></g><g class=\"cab\"><rect x=\"396\" y=\"486\" width=\"28\" height=\"20\" fill=\"{I}\"/><rect x=\"295.0\" y=\"500\" width=\"230\" height=\"210\" rx=\"10\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"9\"/><rect x=\"317.0\" y=\"524\" width=\"186\" height=\"172\" rx=\"4\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><path d=\"M410 524v172\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"370\" cy=\"580\" r=\"20\" fill=\"{PELLE}\" stroke=\"{I}\" stroke-width=\"5\"/><path d=\"M338 696c0-50 12-80 32-80s32 30 32 80z\" fill=\"{BLU}\" stroke=\"{I}\" stroke-width=\"5\"/><circle cx=\"462\" cy=\"570\" r=\"7\" fill=\"{I}\"/><circle cx=\"462\" cy=\"594\" r=\"7\" fill=\"{I}\"/><rect x=\"325.0\" y=\"620\" width=\"170\" height=\"8\" rx=\"4\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"3\"/></g>"
+      "text": "La cabina sale, il contrappeso scende. Il motore non solleva tutto: vince solo la differenza."
     },
     {
-      "kind": "steps",
-      "title": "Come sale",
-      "highlight": "sale",
-      "steps": [
-        {
-          "icon": "chip",
-          "text": "Premi il tasto: parte il comando"
-        },
-        {
-          "icon": "bolt",
-          "text": "Il motore gira la puleggia"
-        },
-        {
-          "icon": "check",
-          "text": "Le funi tirano su la cabina"
-        }
-      ]
-    },
-    {
-      "kind": "number",
-      "number": "40%",
-      "label": "il contrappeso: la cabina più il 40–50% del carico massimo",
-      "icon": "moneybag"
-    },
-    {
-      "kind": "compare",
-      "title": "Perché si risparmia",
-      "highlight": "risparmia",
-      "left": {
-        "label": "Senza contrappeso",
-        "value": "tutto il peso",
-        "icon": "chart-up"
-      },
-      "right": {
-        "label": "Con contrappeso",
-        "value": "la differenza",
-        "icon": "battery"
-      }
-    },
-    {
-      "kind": "text",
+      "photo": "gru",
+      "focus": [
+        0.6,
+        0.2
+      ],
+      "number": "4–8",
       "title": "Non una fune, ma tante",
       "highlight": "tante",
-      "icon": "lock",
-      "body": "Di solito da 4 a 8 funi d'acciaio. Ognuna, da sola, regge cabina e contrappeso."
+      "text": "Di solito da 4 a 8 funi. Ognuna, da sola, regge cabina e contrappeso."
     },
     {
-      "kind": "figure",
+      "photo": "vano1",
+      "focus": [
+        0.5,
+        0.15
+      ],
       "title": "Se va troppo veloce",
       "highlight": "veloce",
-      "viewBox": "0 0 1000 800",
-      "still": 3400,
-      "caption": "Le masse si aprono e bloccano tutto",
-      "svg": "<style>\n.spin{animation:spin 4.4s cubic-bezier(.6,0,1,1) infinite}@keyframes spin{0%{transform:rotate(0)}68%,100%{transform:rotate(900deg)}}\n.wl{animation:wl 4.4s cubic-bezier(.6,0,1,1) infinite}@keyframes wl{0%,15%{transform:translateX(0)}68%,100%{transform:translateX(-88px)}}\n.wr{animation:wr 4.4s cubic-bezier(.6,0,1,1) infinite}@keyframes wr{0%,15%{transform:translateX(0)}68%,100%{transform:translateX(88px)}}\n.spr{animation:spr 4.4s cubic-bezier(.6,0,1,1) infinite}@keyframes spr{0%,15%{transform:scaleX(1)}68%,100%{transform:scaleX(2.3)}}\n.l1{animation:l1 4.4s steps(1) infinite}@keyframes l1{0%{opacity:1}68%{opacity:0}100%{opacity:0}}\n.l2{animation:l2 4.4s steps(1) infinite}@keyframes l2{0%{opacity:0}68%{opacity:1}100%{opacity:1}}\n.flash{animation:fl 4.4s ease-out infinite}@keyframes fl{0%,67%{opacity:0;transform:scale(.9)}70%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}\n.pull{animation:pu 4.4s ease-in infinite}@keyframes pu{0%,68%{transform:translateY(0)}76%,100%{transform:translateY(-26px)}}\n</style><ellipse cx=\"500\" cy=\"760\" rx=\"260\" ry=\"14\" fill=\"{I}\" opacity=\".18\"/><path d=\"M330 740l60-200h220l60 200z\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"9\" stroke-linejoin=\"round\"/><circle cx=\"360\" cy=\"720\" r=\"7\" fill=\"{I}\"/><circle cx=\"640\" cy=\"720\" r=\"7\" fill=\"{I}\"/><circle cx=\"500\" cy=\"400\" r=\"290\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"10\"/><circle cx=\"500\" cy=\"400\" r=\"250\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"7\"/><path d=\"M750.0 400.0L722.0 400.0L745.4 447.7ZM741.5 464.7L714.4 457.5L724.7 509.6ZM716.5 525.0L692.3 511.0L688.7 564.0ZM676.8 576.8L657.0 557.0L639.8 607.3ZM625.0 616.5L611.0 592.3L581.4 636.4ZM564.7 641.5L557.5 614.4L517.4 649.4ZM500.0 650.0L500.0 622.0L452.3 645.4ZM435.3 641.5L442.5 614.4L390.4 624.7ZM375.0 616.5L389.0 592.3L336.0 588.7ZM323.2 576.8L343.0 557.0L292.7 539.8ZM283.5 525.0L307.7 511.0L263.6 481.4ZM258.5 464.7L285.6 457.5L250.6 417.4ZM250.0 400.0L278.0 400.0L254.6 352.3ZM258.5 335.3L285.6 342.5L275.3 290.4ZM283.5 275.0L307.7 289.0L311.3 236.0ZM323.2 223.2L343.0 243.0L360.2 192.7ZM375.0 183.5L389.0 207.7L418.6 163.6ZM435.3 158.5L442.5 185.6L482.6 150.6ZM500.0 150.0L500.0 178.0L547.7 154.6ZM564.7 158.5L557.5 185.6L609.6 175.3ZM625.0 183.5L611.0 207.7L664.0 211.3ZM676.8 223.2L657.0 243.0L707.3 260.2ZM716.5 275.0L692.3 289.0L736.4 318.6ZM741.5 335.3L714.4 342.5L749.4 382.6Z\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"750.3\" cy=\"501.1\" r=\"6\" fill=\"{I}\"/><circle cx=\"605.5\" cy=\"648.5\" r=\"6\" fill=\"{I}\"/><circle cx=\"398.9\" cy=\"650.3\" r=\"6\" fill=\"{I}\"/><circle cx=\"251.5\" cy=\"505.5\" r=\"6\" fill=\"{I}\"/><circle cx=\"249.7\" cy=\"298.9\" r=\"6\" fill=\"{I}\"/><circle cx=\"394.5\" cy=\"151.5\" r=\"6\" fill=\"{I}\"/><circle cx=\"601.1\" cy=\"149.7\" r=\"6\" fill=\"{I}\"/><circle cx=\"748.5\" cy=\"294.5\" r=\"6\" fill=\"{I}\"/><circle class=\"flash\" cx=\"500\" cy=\"400\" r=\"236\" fill=\"none\" stroke=\"{GIALLO}\" stroke-width=\"22\"/><g class=\"spin\" style=\"transform-box:view-box;transform-origin:500px 400px\"><circle cx=\"500\" cy=\"400\" r=\"215\" fill=\"none\"/><rect x=\"380\" y=\"384\" width=\"240\" height=\"32\" rx=\"16\" fill=\"{GRIGIO_C}\" stroke=\"{I}\" stroke-width=\"6\"/><path class=\"spr\" style=\"transform-box:view-box;transform-origin:500px 452px\" d=\"M460 452l10 -14l10 14l10 -14l10 14l10 -14l10 14l10 -14l10 14\" fill=\"none\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\"/><g class=\"wl\"><rect x=\"384\" y=\"350\" width=\"92\" height=\"100\" rx=\"18\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M372 360l-26 -22l6 34z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\"/><circle cx=\"430\" cy=\"400\" r=\"12\" fill=\"{I}\"/><path d=\"M430 452v20\" stroke=\"{I}\" stroke-width=\"6\"/></g><g class=\"wr\"><rect x=\"524\" y=\"350\" width=\"92\" height=\"100\" rx=\"18\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M628 360l26 -22l-6 34z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\" stroke-linejoin=\"round\"/><circle cx=\"570\" cy=\"400\" r=\"12\" fill=\"{I}\"/><path d=\"M570 452v20\" stroke=\"{I}\" stroke-width=\"6\"/></g><circle cx=\"500\" cy=\"400\" r=\"34\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"8\"/><circle cx=\"500\" cy=\"400\" r=\"10\" fill=\"{I}\"/></g><g class=\"pull\"><rect x=\"782\" y=\"400\" width=\"10\" height=\"420\" fill=\"{I}\"/><rect x=\"766\" y=\"700\" width=\"42\" height=\"34\" rx=\"6\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\"/></g><g class=\"l1\"><rect x=\"350\" y=\"14\" width=\"300\" height=\"54\" rx=\"27\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"500\" y=\"52\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"{I}\">1 · ACCELERA</text></g><g class=\"l2\"><rect x=\"350\" y=\"14\" width=\"300\" height=\"54\" rx=\"27\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"500\" y=\"52\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"{B}\">2 · BLOCCO</text></g>"
+      "text": "Il limitatore gira con la cabina. Se accelera troppo, due masse si aprono per la forza centrifuga e fanno scattare i freni."
     },
     {
-      "kind": "figure",
-      "title": "Il freno sulle guide",
-      "highlight": "freno",
-      "viewBox": "0 0 1000 800",
-      "still": 2600,
-      "caption": "I ganci a molla mordono i denti",
-      "svg": "<style>\n.fall{animation:fall 4s cubic-bezier(.5,0,1,1) infinite}@keyframes fall{0%,35%{transform:translateY(0)}52%,100%{transform:translateY(70px)}}\n.top{animation:top 4s ease-out infinite}@keyframes top{0%,35%{transform:translateY(0);opacity:1}55%{transform:translateY(-90px);opacity:0}100%{transform:translateY(-90px);opacity:0}}\n.pl{animation:pl 4s ease-out infinite}@keyframes pl{0%,36%{transform:translateX(0)}44%,100%{transform:translateX(-62px)}}\n.pr{animation:pr 4s ease-out infinite}@keyframes pr{0%,36%{transform:translateX(0)}44%,100%{transform:translateX(62px)}}\n.snap{animation:snap 4s ease-out infinite}@keyframes snap{0%,34%{opacity:0;transform:scale(.6)}38%{opacity:1;transform:scale(1)}50%,100%{opacity:0;transform:scale(1.4)}}\n.l1{animation:l1 4s steps(1) infinite}@keyframes l1{0%{opacity:1}36%{opacity:0}100%{opacity:0}}\n.l2{animation:l2 4s steps(1) infinite}@keyframes l2{0%{opacity:0}36%{opacity:1}100%{opacity:1}}\n</style><ellipse cx=\"500\" cy=\"780\" rx=\"330\" ry=\"14\" fill=\"{I}\" opacity=\".18\"/><rect x=\"190\" y=\"40\" width=\"40\" height=\"730\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M230 60L260 94L230 98ZM230 104L260 138L230 142ZM230 148L260 182L230 186ZM230 192L260 226L230 230ZM230 236L260 270L230 274ZM230 280L260 314L230 318ZM230 324L260 358L230 362ZM230 368L260 402L230 406ZM230 412L260 446L230 450ZM230 456L260 490L230 494ZM230 500L260 534L230 538ZM230 544L260 578L230 582ZM230 588L260 622L230 626ZM230 632L260 666L230 670ZM230 676L260 710L230 714ZM230 720L260 754L230 758Z\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"210\" cy=\"100\" r=\"6\" fill=\"{I}\"/><circle cx=\"210\" cy=\"260\" r=\"6\" fill=\"{I}\"/><circle cx=\"210\" cy=\"420\" r=\"6\" fill=\"{I}\"/><circle cx=\"210\" cy=\"580\" r=\"6\" fill=\"{I}\"/><circle cx=\"210\" cy=\"740\" r=\"6\" fill=\"{I}\"/><rect x=\"770\" y=\"40\" width=\"40\" height=\"730\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"8\"/><path d=\"M770 60L740 94L770 98ZM770 104L740 138L770 142ZM770 148L740 182L770 186ZM770 192L740 226L770 230ZM770 236L740 270L770 274ZM770 280L740 314L770 318ZM770 324L740 358L770 362ZM770 368L740 402L770 406ZM770 412L740 446L770 450ZM770 456L740 490L770 494ZM770 500L740 534L770 538ZM770 544L740 578L770 582ZM770 588L740 622L770 626ZM770 632L740 666L770 670ZM770 676L740 710L770 714ZM770 720L740 754L770 758Z\" fill=\"{GRIGIO}\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"790\" cy=\"100\" r=\"6\" fill=\"{I}\"/><circle cx=\"790\" cy=\"260\" r=\"6\" fill=\"{I}\"/><circle cx=\"790\" cy=\"420\" r=\"6\" fill=\"{I}\"/><circle cx=\"790\" cy=\"580\" r=\"6\" fill=\"{I}\"/><circle cx=\"790\" cy=\"740\" r=\"6\" fill=\"{I}\"/><g class=\"top\"><rect x=\"495\" y=\"0\" width=\"10\" height=\"150\" fill=\"{I}\"/><path d=\"M490 150l10 18 10-18\" fill=\"{I}\"/></g><g class=\"snap\"><path d=\"M470 150l-30-20M530 150l30-20M500 140v-34M462 176h-34M538 176h34\" stroke=\"{GIALLO}\" stroke-width=\"10\" stroke-linecap=\"round\"/></g><g class=\"fall\"><rect x=\"495\" y=\"172\" width=\"10\" height=\"40\" fill=\"{I}\"/><rect x=\"300\" y=\"210\" width=\"400\" height=\"56\" rx=\"10\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"8\"/><g class=\"pl\"><path d=\"M300 222h-20l-24 22 24 10h20z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"7\" stroke-linejoin=\"round\"/></g><g class=\"pr\"><path d=\"M700 222h20l24 22-24 10h-20z\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"7\" stroke-linejoin=\"round\"/></g><path d=\"M345 238l12-10 12 20 12-20 12 20 12-20 12 20 12-20 12 10\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M535 238l12-10 12 20 12-20 12 20 12-20 12 20 12-20 12 10\" fill=\"none\" stroke=\"{I}\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"320\" cy=\"238\" r=\"7\" fill=\"{I}\"/><circle cx=\"680\" cy=\"238\" r=\"7\" fill=\"{I}\"/><circle cx=\"500\" cy=\"238\" r=\"12\" fill=\"{I}\"/><rect x=\"320\" y=\"266\" width=\"360\" height=\"300\" rx=\"8\" fill=\"{L}\" stroke=\"{I}\" stroke-width=\"8\"/><rect x=\"350\" y=\"296\" width=\"140\" height=\"240\" rx=\"4\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><rect x=\"510\" y=\"296\" width=\"140\" height=\"240\" rx=\"4\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><circle cx=\"470\" cy=\"420\" r=\"7\" fill=\"{I}\"/><circle cx=\"530\" cy=\"420\" r=\"7\" fill=\"{I}\"/><rect x=\"320\" y=\"566\" width=\"360\" height=\"26\" rx=\"6\" fill=\"{M}\" stroke=\"{I}\" stroke-width=\"7\"/></g><g class=\"l1\"><rect x=\"360\" y=\"712\" width=\"280\" height=\"54\" rx=\"27\" fill=\"{B}\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"500\" y=\"750\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"{I}\">1 · LA FUNE</text></g><g class=\"l2\"><rect x=\"330\" y=\"712\" width=\"340\" height=\"54\" rx=\"27\" fill=\"{A}\" stroke=\"{I}\" stroke-width=\"6\"/><text x=\"500\" y=\"750\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"{B}\">2 · SI SPEZZA</text></g>"
+      "photo": "vano2",
+      "focus": [
+        0.25,
+        0.5
+      ],
+      "title": "Freni sulle guide",
+      "highlight": "guide",
+      "text": "I freni di sicurezza stringono le guide di metallo lungo il vano e fermano la cabina."
     },
     {
-      "kind": "timeline",
+      "photo": "palazzo_interno",
+      "focus": [
+        0.5,
+        0.42
+      ],
+      "number": "1854",
       "title": "L'uomo che tagliò la fune",
       "highlight": "fune",
-      "events": [
-        {
-          "year": "1854",
-          "text": "Otis fa tagliare la fune davanti al pubblico"
-        },
-        {
-          "year": "1857",
-          "text": "Primo ascensore per persone a New York"
-        },
-        {
-          "year": "1861",
-          "text": "Brevetto del freno di sicurezza"
-        }
-      ]
+      "text": "A New York, Elisha Otis sale su una piattaforma e fa tagliare la fune. Scende un attimo e si blocca."
     },
     {
+      "photo": "haughwout",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "number": "1857",
+      "title": "Il primo per le persone",
+      "highlight": "persone",
+      "text": "Nel negozio E. V. Haughwout di New York arriva il primo ascensore pubblico per passeggeri."
+    },
+    {
+      "photo": "palazzo",
+      "focus": [
+        0.55,
+        0.45
+      ],
       "kind": "end",
       "title": "Mandalo a chi prende sempre le scale",
       "highlight": "scale",
-      "body": "Così la prossima volta sale tranquillo"
+      "text": "Così la prossima volta sale tranquillo"
     }
   ]
 }

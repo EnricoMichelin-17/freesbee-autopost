@@ -2,5 +2,7 @@
   "media_id": "17924415738469484",
   "permalink": "https://www.instagram.com/p/DhfdmHrnVuG/",
   "published_at": "2026-12-28T12:05:05.546380+00:00",
-  "facebook_id": "1405795612628196_122115422511568283"
+  "facebook_id": "1405795612628196_122115422511568283",
+  "tiktok_attempts": 1,
+  "tiktok_error": "init foto TikTok: {'code': 'url_ownership_unverified', 'message': 'Please review our URL ownership verification rules at https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide/#pull_from_url', 'log_id': '20261228121708C49EADD302C5B31F958A'}"
 }

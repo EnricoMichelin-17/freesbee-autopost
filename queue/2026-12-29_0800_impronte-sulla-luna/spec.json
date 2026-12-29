@@ -1,0 +1,142 @@
+{
+  "id": "2026-12-29_0800_impronte-sulla-luna",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-29T08:00:00+01:00",
+  "title": "Questa impronta durerà milioni di anni",
+  "highlight": "milioni",
+  "caption": "Le impronte lasciate sulla Luna più di 50 anni fa sono ancora lì. E ci resteranno per milioni di anni 🌕👣\n\nSulla Terra un'impronta nella sabbia sparisce in fretta: la cancellano il vento, la pioggia, l'acqua. Sulla Luna non c'è quasi atmosfera: niente vento, niente pioggia. La polvere lunare, finissima, tiene la forma della suola.\n\nL'unica cosa che la consuma sono i micrometeoriti, granelli di roccia che piovono dallo spazio a velocità altissime. Ma lavorano lentissimi: le rocce lunari si consumano di circa un millimetro ogni milione di anni. Secondo Mark Robinson, responsabile della fotocamera della sonda Lunar Reconnaissance Orbiter, serviranno dai 10 ai 100 milioni di anni perché le tracce degli astronauti spariscano.\n\nFonte: NBC News, «Footprints and flags on moon won't last forever» (Mark Robinson, Arizona State University); Big Think, «Astronaut footprints are disappearing from the Moon»; NASA Science, «Moon dust». Foto: NASA (pubblico dominio).\n\n#freesbee #lososapevi #luna #apollo11 #spazio #nasa #scienza #curiosità",
+  "photos": {
+    "impronta": {
+      "file": "foto/impronta.jpg",
+      "credit": "NASA AS11-40-5878",
+      "license": "Pubblico dominio"
+    },
+    "apollo": {
+      "file": "foto/apollo.jpg",
+      "credit": "NASA PIA24439",
+      "license": "Pubblico dominio"
+    },
+    "terra": {
+      "file": "foto/terra.jpg",
+      "credit": "NASA AS11-44-6550",
+      "license": "Pubblico dominio"
+    },
+    "dune": {
+      "file": "foto/dune.jpg",
+      "credit": "NASA STS054-152-189",
+      "license": "Pubblico dominio"
+    },
+    "luna": {
+      "file": "foto/luna.jpg",
+      "credit": "NASA Goddard",
+      "license": "Pubblico dominio"
+    },
+    "crateri": {
+      "file": "foto/crateri.jpg",
+      "credit": "NASA AS16-116-18599",
+      "license": "Pubblico dominio"
+    },
+    "piede": {
+      "file": "foto/piede.jpg",
+      "credit": "NASA AS11-40-5880",
+      "license": "Pubblico dominio"
+    },
+    "ombra": {
+      "file": "foto/ombra.jpg",
+      "credit": "NASA AS11-37-5505",
+      "license": "Pubblico dominio"
+    },
+    "suolo": {
+      "file": "foto/suolo.jpg",
+      "credit": "NASA AS14-64-9127",
+      "license": "Pubblico dominio"
+    },
+    "bandiera": {
+      "file": "foto/bandiera.jpg",
+      "credit": "NASA AS14-66-09325",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "impronta",
+      "focus": [
+        0.6,
+        0.6
+      ],
+      "voice": "Questa impronta ha più di cinquant'anni. Ed è ancora *lì*."
+    },
+    {
+      "photo": "terra",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Sulla Luna hanno camminato *dodici* persone."
+    },
+    {
+      "photo": "dune",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "voice": "Sulla Terra un'impronta nella sabbia la cancella il *vento*."
+    },
+    {
+      "photo": "luna",
+      "look": "cutout",
+      "voice": "Ma la Luna non ha quasi *aria*. Quindi niente vento."
+    },
+    {
+      "photo": "crateri",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "voice": "E niente *pioggia* che porta via il suolo."
+    },
+    {
+      "photo": "piede",
+      "focus": [
+        0.5,
+        0.65
+      ],
+      "voice": "La polvere lunare è *finissima*: tiene la forma della suola."
+    },
+    {
+      "photo": "ombra",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "voice": "Restano solo i *micrometeoriti*: granelli che piovono dallo spazio."
+    },
+    {
+      "photo": "suolo",
+      "focus": [
+        0.4,
+        0.7
+      ],
+      "voice": "Ma sono lentissimi: un *millimetro* di roccia ogni milione di anni."
+    },
+    {
+      "photo": "bandiera",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "voice": "Le tracce potrebbero restare da dieci a cento *milioni* di anni."
+    },
+    {
+      "photo": "apollo",
+      "focus": [
+        0.6,
+        0.65
+      ],
+      "voice": "Mandalo a chi cammina sul pavimento appena *lavato*."
+    }
+  ]
+}

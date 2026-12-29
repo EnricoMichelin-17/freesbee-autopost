@@ -1,0 +1,168 @@
+{
+  "id": "2026-12-29_1300_come-funziona-il-faro",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "style": "cinema",
+  "publish_after": "2026-12-29T13:00:00+01:00",
+  "title": "Un lume a olio visibile a 30 km",
+  "highlight": "30 km",
+  "caption": "Come fa la luce di un faro ad arrivare fino all'orizzonte? Il segreto è una lente fatta ad anelli 🔦🌊\n\nUna fiamma da sola spreca quasi tutta la sua luce: va verso il cielo, verso il basso, da tutte le parti. Con gli specchi andava un po' meglio, ma i fari più potenti si vedevano al massimo da 13–19 km.\n\nNel 1822 il fisico francese Augustin Fresnel inventa una lente nuova: al centro una lente, intorno tanti anelli di prismi di vetro. Ogni anello piega o riflette i raggi e li manda tutti nella stessa direzione, in un unico fascio. Una lente normale così grande sarebbe spessa e pesantissima; divisa in anelli resta sottile e lascia passare molta più luce. Nel 1823 la prima si accende nel faro di Cordouan, in Francia.\n\nCon la lente di Fresnel il fascio arriva oltre 32 km. La lente gira grazie a un meccanismo a orologeria e ogni faro ha il suo ritmo di lampi, così i marinai capiscono quale stanno guardando.\n\nFonte: National Park Service (Cape Hatteras), «The Fresnel Lens»; IEEE Spectrum, «The Fresnel Lens»; Phare de Cordouan (Ministero della Cultura francese), «Cordouan's first lens». Foto: Library of Congress, HABS/HAER (nessuna restrizione nota) e Carol M. Highsmith Archive.\n\n#freesbee #spiegatofacile #faro #comefunziona #fisica #luce #mare #curiosità",
+  "photos": {
+    "dentro": {
+      "file": "foto/dentro.jpg",
+      "credit": "Library of Congress, HABS, lente del faro di Point Reyes (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "scogliera": {
+      "file": "foto/scogliera.jpg",
+      "credit": "Library of Congress, HABS, faro di Point Reyes (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "lanterna2": {
+      "file": "foto/lanterna2.jpg",
+      "credit": "Library of Congress, HABS, lanterna di Point Reyes (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "prismi": {
+      "file": "foto/prismi.jpg",
+      "credit": "Library of Congress, HABS, lente del faro di Pigeon Point (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "lente2": {
+      "file": "foto/lente2.jpg",
+      "credit": "Library of Congress, HABS, lente del faro di Bodie Island (NC)",
+      "license": "Nessuna restrizione nota"
+    },
+    "costa": {
+      "file": "foto/costa.jpg",
+      "credit": "Library of Congress, HABS, faro di Pigeon Point (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "ingranaggi": {
+      "file": "foto/ingranaggi.jpg",
+      "credit": "Library of Congress, HABS, base rotante della lente di Pigeon Point (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "orologeria": {
+      "file": "foto/orologeria.jpg",
+      "credit": "Library of Congress, HABS, meccanismo a orologeria di Point Reyes (CA)",
+      "license": "Nessuna restrizione nota"
+    },
+    "bodie": {
+      "file": "foto/bodie.jpg",
+      "credit": "Library of Congress, HABS, faro di Bodie Island (NC)",
+      "license": "Nessuna restrizione nota"
+    },
+    "vicente": {
+      "file": "foto/vicente.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive, faro di Point Vicente (CA)",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "slides": [
+    {
+      "photo": "dentro",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "photo": "scogliera",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "number": "97%",
+      "title": "Una fiamma spreca tutto",
+      "highlight": "spreca",
+      "text": "La luce va verso il cielo, verso il basso, da tutte le parti. Una fiamma libera ne perde quasi il 97%."
+    },
+    {
+      "photo": "lanterna2",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "number": "19 km",
+      "title": "Gli specchi non bastano",
+      "highlight": "specchi",
+      "text": "Con i riflettori andava meglio, ma i fari più potenti si vedevano al massimo da 13–19 km."
+    },
+    {
+      "photo": "prismi",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "number": "1822",
+      "title": "Arriva Augustin Fresnel",
+      "highlight": "Fresnel",
+      "text": "Un fisico francese inventa una lente nuova. Nel 1823 la prima si accende nel faro di Cordouan, in Francia."
+    },
+    {
+      "photo": "lente2",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "Anelli che piegano la luce",
+      "highlight": "piegano",
+      "text": "Al centro una lente, intorno anelli di prismi di vetro: piegano o riflettono i raggi e li mandano tutti nella stessa direzione."
+    },
+    {
+      "photo": "dentro",
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "text_pos": "top",
+      "title": "Perché ad anelli?",
+      "highlight": "anelli",
+      "text": "Una lente intera così grande sarebbe spessa e pesantissima. Quelle spesse di prima lasciavano passare solo metà della luce."
+    },
+    {
+      "photo": "costa",
+      "focus": [
+        0.35,
+        0.4
+      ],
+      "number": "32 km",
+      "title": "Fino all'orizzonte",
+      "highlight": "orizzonte",
+      "text": "Con la lente di Fresnel si perde al massimo il 20% della luce. Il fascio arriva oltre 32 km."
+    },
+    {
+      "photo": "ingranaggi",
+      "focus": [
+        0.5,
+        0.65
+      ],
+      "title": "Gira come un orologio",
+      "highlight": "orologio",
+      "text": "La lente ruota attorno alla lampada su ingranaggi, spinta da un meccanismo a orologeria che il guardiano ricaricava a mano."
+    },
+    {
+      "photo": "bodie",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "number": "2,5 s",
+      "title": "Ogni faro ha la sua firma",
+      "highlight": "firma",
+      "text": "A Bodie Island: acceso 2,5 s, spento 2,5, acceso 2,5, buio 22,5. Così i marinai sanno quale faro è."
+    },
+    {
+      "photo": "vicente",
+      "focus": [
+        0.7,
+        0.45
+      ],
+      "kind": "end",
+      "title": "Mandalo a chi ama il mare",
+      "highlight": "mare",
+      "text": "Così al prossimo faro sa qual è il trucco"
+    }
+  ]
+}

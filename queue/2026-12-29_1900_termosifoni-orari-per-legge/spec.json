@@ -1,0 +1,166 @@
+{
+  "id": "2026-12-29_1900_termosifoni-orari-per-legge",
+  "rubrica": "Soldi in tasca",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-29T19:00:00+01:00",
+  "title": "Il termosifone ha un orario per legge",
+  "highlight": "legge",
+  "caption": "Soldi in tasca #5: il termosifone non si accende quando si vuole. Ci sono orari e temperature fissati per legge 🔥🌡️\n\nIl DPR 74/2013 divide l'Italia in sei zone climatiche, dalla A alla F. Più il posto è caldo, meno ore si può tenere acceso il riscaldamento:\n• zona A (Lampedusa, Linosa): 6 ore al giorno, 1 dicembre – 15 marzo\n• zona B (Palermo, Catania, Messina): 8 ore, 1 dicembre – 31 marzo\n• zona C (Napoli, Bari, Cagliari): 10 ore, 15 novembre – 31 marzo\n• zona D (Roma, Firenze, Genova): 12 ore, 1 novembre – 15 aprile\n• zona E (Milano, Torino, Bologna, Venezia): 14 ore, 15 ottobre – 15 aprile\n• zona F (le zone più fredde di montagna): nessun limite\nLe ore si possono dividere durante la giornata, ma sempre tra le 5 e le 23. In casa la temperatura media non deve superare i 20 °C, con 2 °C di tolleranza. Se fa molto freddo i Comuni possono autorizzare accensioni fuori periodo.\n\nE la bolletta? Secondo l'ENEA bastano 19 °C, e per ogni grado in meno si risparmia fino al 10% sui consumi di combustibile.\n\nFonte: DPR 16 aprile 2013 n. 74; ENEA (consigli per il riscaldamento, da Lavori Pubblici e Sky TG24); Money.it ed Ediltecnico, calendario 2026/2027. Foto: NASA (pubblico dominio); Library of Congress (nessuna restrizione nota).\n\n#freesbee #soldiintasca #riscaldamento #termosifoni #bollette #risparmio #casa #italia",
+  "photos": {
+    "neve": {
+      "file": "foto/neve.jpg",
+      "credit": "NASA Goddard, «Snow in Italy»",
+      "license": "Pubblico dominio"
+    },
+    "stivale": {
+      "file": "foto/stivale.jpg",
+      "credit": "NASA ISS006-E-33736",
+      "license": "Pubblico dominio"
+    },
+    "palermo": {
+      "file": "foto/palermo.jpg",
+      "credit": "Library of Congress, Palermo, Cattedrale (fotocromia, 1890 ca.)",
+      "license": "Nessuna restrizione nota"
+    },
+    "napoli": {
+      "file": "foto/napoli.jpg",
+      "credit": "Library of Congress, porto di Napoli (fotocromia, 1890 ca.)",
+      "license": "Nessuna restrizione nota"
+    },
+    "roma": {
+      "file": "foto/roma.jpg",
+      "credit": "Library of Congress, Colosseo (fotocromia, 1890 ca.)",
+      "license": "Nessuna restrizione nota"
+    },
+    "milano": {
+      "file": "foto/milano.jpg",
+      "credit": "Library of Congress, piazza del Duomo di Milano (fotocromia, 1890 ca.)",
+      "license": "Nessuna restrizione nota"
+    },
+    "torino": {
+      "file": "foto/torino.jpg",
+      "credit": "Library of Congress, piazza Vittorio Emanuele, Torino (fotocromia, 1890 ca.)",
+      "license": "Nessuna restrizione nota"
+    },
+    "alpi": {
+      "file": "foto/alpi.jpg",
+      "credit": "NASA SL3-121-2438",
+      "license": "Pubblico dominio"
+    },
+    "termometri": {
+      "file": "foto/termometri.jpg",
+      "credit": "Library of Congress, termometri fiorentini (incisione, 1667)",
+      "license": "Nessuna restrizione nota"
+    },
+    "termometro": {
+      "file": "foto/lncr002300.jpg",
+      "credit": "Library of Congress, American Folklife Center",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "neve",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Il termosifone non lo accendi quando vuoi. C'è una *legge*."
+    },
+    {
+      "photo": "stivale",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "voice": "L'Italia è divisa in sei *zone* climatiche, dalla A alla F."
+    },
+    {
+      "photo": "palermo",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "voice": "Più fa caldo, meno ore. A Palermo, zona B, massimo *otto* ore al giorno."
+    },
+    {
+      "photo": "napoli",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "voice": "Napoli è zona C: *dieci* ore, da metà novembre."
+    },
+    {
+      "photo": "roma",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "voice": "Roma è zona D: *dodici* ore, dal primo novembre a metà aprile."
+    },
+    {
+      "photo": "milano",
+      "focus": [
+        0.62,
+        0.45
+      ],
+      "voice": "Milano, Torino e Bologna sono zona E: *quattordici* ore al giorno."
+    },
+    {
+      "photo": "alpi",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Solo in zona F, la montagna più fredda, non c'è nessun *limite*."
+    },
+    {
+      "photo": "torino",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "voice": "Le ore si possono dividere, ma sempre tra le cinque e le *ventitré*."
+    },
+    {
+      "photo": "termometri",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "In casa non si superano i *venti* gradi, con due di tolleranza."
+    },
+    {
+      "photo": "termometro",
+      "look": "cutout",
+      "voice": "E la bolletta? Ogni grado in meno fa risparmiare fino al *dieci* per cento."
+    },
+    {
+      "photo": "termometri",
+      "focus": [
+        0.5,
+        0.25
+      ],
+      "voice": "Secondo l'ENEA, in casa bastano *diciannove* gradi."
+    },
+    {
+      "photo": "neve",
+      "focus": [
+        0.4,
+        0.15
+      ],
+      "voice": "Se fa molto freddo, il *Comune* può concedere qualche ora in più."
+    },
+    {
+      "photo": "napoli",
+      "focus": [
+        0.75,
+        0.4
+      ],
+      "voice": "Mandalo a chi tiene i termosifoni accesi *giorno* e notte."
+    }
+  ]
+}

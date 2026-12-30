@@ -1,0 +1,186 @@
+{
+  "id": "2026-12-30_1900_astronauti-piu-alti",
+  "rubrica": "Il corpo umano #3",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-30T19:00:00+01:00",
+  "title": "Nello spazio diventi più alto",
+  "highlight": "più alto",
+  "caption": "Vai nello spazio e torni più alto. Per un po' 🚀📏\n\nSulla Terra la gravità schiaccia la colonna vertebrale tutto il giorno: le vertebre, con i dischi morbidi in mezzo, stanno compresse una sull'altra. In orbita quel peso non si sente più, la colonna si allunga e perde un po' delle sue curve. Risultato: gli astronauti possono diventare fino al 3% più alti, circa 5 cm per una persona di 1,80 m.\n\nC'è un prezzo: più di metà degli astronauti ha mal di schiena durante le missioni e, in uno studio della NASA su sei astronauti rimasti in orbita 4–7 mesi, i muscoli vicino alla colonna si erano ridotti in media del 19%. Tornati sulla Terra, la gravità rimette le cose a posto e i centimetri in più se ne vanno.\n\nSuccede anche a te, in piccolo: di giorno la colonna si comprime e la sera sei circa 1 cm più basso; di notte, sdraiato, la recuperi.\n\nFonte: Space.com / Scientific American, «Astronauts Get Taller in Space»; Live Science e Wolters Kluwer (studio Chang et al., Spine, 2016); University of Illinois, MechSE. Foto: NASA (pubblico dominio).\n\n#freesbee #ilcorpoumano #corpoumano #astronauti #spazio #scienza #curiosità #nasa",
+  "photos": {
+    "schiena": {
+      "file": "foto/schiena.jpg",
+      "credit": "NASA iss042e288180",
+      "license": "Pubblico dominio"
+    },
+    "terra": {
+      "file": "foto/terra.jpg",
+      "credit": "NASA iss040e080833",
+      "license": "Pubblico dominio"
+    },
+    "tuta": {
+      "file": "foto/tuta.jpg",
+      "credit": "NASA s125e007563",
+      "license": "Pubblico dominio"
+    },
+    "iss": {
+      "file": "foto/iss.jpg",
+      "credit": "NASA iss053e079613",
+      "license": "Pubblico dominio"
+    },
+    "tutaVuota": {
+      "file": "foto/tutaVuota.jpg",
+      "credit": "NASA axemu-prada-spacesuit-mockup-20241007-423",
+      "license": "Pubblico dominio"
+    },
+    "pallone": {
+      "file": "foto/pallone.jpg",
+      "credit": "NASA iss050e033912",
+      "license": "Pubblico dominio"
+    },
+    "braccio": {
+      "file": "foto/braccio.jpg",
+      "credit": "NASA iss075e0262466",
+      "license": "Pubblico dominio"
+    },
+    "casco": {
+      "file": "foto/casco.jpg",
+      "credit": "NASA iss061e066267",
+      "license": "Pubblico dominio"
+    },
+    "stazione": {
+      "file": "foto/stazione.jpg",
+      "credit": "NASA iss061e003491",
+      "license": "Pubblico dominio"
+    },
+    "neve": {
+      "file": "foto/neve.jpg",
+      "credit": "NASA NHQ201812200007",
+      "license": "Pubblico dominio"
+    },
+    "oblo": {
+      "file": "foto/oblo.jpg",
+      "credit": "NASA iss002e5904",
+      "license": "Pubblico dominio"
+    },
+    "riflesso": {
+      "file": "foto/riflesso.jpg",
+      "credit": "NASA iss068e022442",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "schiena",
+      "focus": [
+        0.42,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Vai nello spazio e torni più *alto*. Sul serio."
+    },
+    {
+      "photo": "terra",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Gli astronauti possono crescere fino al tre per *cento*."
+    },
+    {
+      "photo": "tuta",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "layout": "split",
+      "voice": "Per chi è alto un metro e ottanta, sono circa cinque *centimetri*."
+    },
+    {
+      "photo": "iss",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Il motivo? Sulla Terra la *gravità* ci schiaccia tutto il giorno."
+    },
+    {
+      "photo": "tutaVuota",
+      "look": "cutout",
+      "voice": "La colonna è una pila di vertebre con dischi morbidi in *mezzo*."
+    },
+    {
+      "photo": "pallone",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "layout": "blob",
+      "voice": "In orbita quel peso non si sente più: tutto *galleggia*."
+    },
+    {
+      "photo": "braccio",
+      "focus": [
+        0.6,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Così la colonna si *allunga* e perde un po' delle sue curve."
+    },
+    {
+      "photo": "casco",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Ma c'è un prezzo: più di metà degli astronauti ha mal di *schiena*."
+    },
+    {
+      "photo": "stazione",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "In pochi mesi i muscoli vicino alla colonna perdono quasi un *quinto*."
+    },
+    {
+      "photo": "neve",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "layout": "full",
+      "voice": "Poi si torna giù, e la *gravità* rimette tutto a posto."
+    },
+    {
+      "photo": "terra",
+      "focus": [
+        0.3,
+        0.6
+      ],
+      "layout": "split",
+      "voice": "E succede anche a te: la sera sei circa un *centimetro* più basso."
+    },
+    {
+      "photo": "oblo",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "layout": "blob",
+      "voice": "Di notte, sdraiato, la colonna si *riposa* e si allunga di nuovo."
+    },
+    {
+      "photo": "riflesso",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Mandalo all'amico che vuole sembrare più *alto*."
+    }
+  ]
+}

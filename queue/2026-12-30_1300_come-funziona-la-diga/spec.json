@@ -1,0 +1,157 @@
+{
+  "id": "2026-12-30_1300_come-funziona-la-diga",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "style": "cinema",
+  "publish_after": "2026-12-30T13:00:00+01:00",
+  "title": "Come fa l'acqua ad accendere la luce?",
+  "highlight": "luce",
+  "caption": "Come fa un fiume a diventare la corrente che arriva nelle case? Te lo spieghiamo con la diga più famosa del mondo 💧⚡\n\nLa diga Hoover, tra Nevada e Arizona, è alta 221 metri e ferma il fiume Colorado dal 1936: dietro si forma il lago Mead. L'acqua tenuta in alto ha energia, come una palla in cima a una discesa.\n\nQuattro torri di presa alte circa 103 metri pescano l'acqua dal lago e la mandano in condotte forzate larghe 9 metri. Scendendo per circa 160 metri di dislivello l'acqua prende velocità e colpisce le pale di 17 turbine. Ogni turbina fa girare un generatore: un grande magnete che ruota dentro bobine di rame e così produce corrente elettrica. Poi i trasformatori alzano la tensione e le linee la portano lontano.\n\nIn tutto circa 2.080 megawatt: in media circa 4 miliardi di kWh l'anno, abbastanza per 1,3 milioni di persone in Nevada, Arizona e California.\n\nFonte: U.S. Bureau of Reclamation, «Hoover Dam – Hydropower FAQ» e scheda del progetto; PBS «Building Big: Hoover Dam»; Library of Congress. Foto: Library of Congress, Carol M. Highsmith Archive e Bureau of Reclamation (nessuna restrizione nota).\n\n#freesbee #spiegatofacile #diga #energia #comefunziona #elettricità #acqua #curiosità",
+  "photos": {
+    "diga": {
+      "file": "foto/diga.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "centrale": {
+      "file": "foto/centrale.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "torre": {
+      "file": "foto/torre.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "torri": {
+      "file": "foto/torri.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "condotta": {
+      "file": "foto/condotta.jpg",
+      "credit": "Library of Congress (1934)",
+      "license": "Nessuna restrizione nota"
+    },
+    "saldatura": {
+      "file": "foto/saldatura.jpg",
+      "credit": "Library of Congress (1934), saldatura delle condotte forzate",
+      "license": "Nessuna restrizione nota"
+    },
+    "turbina": {
+      "file": "foto/turbina.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "cavi": {
+      "file": "foto/cavi.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "slides": [
+    {
+      "photo": "diga",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "photo": "centrale",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "number": "221 m",
+      "title": "Un muro sul fiume",
+      "highlight": "muro",
+      "text": "La diga Hoover, tra Nevada e Arizona, ferma il fiume Colorado dal 1936. Dietro si forma un lago enorme, il lago Mead."
+    },
+    {
+      "photo": "diga",
+      "focus": [
+        0.5,
+        0.15
+      ],
+      "text_pos": "low",
+      "title": "L'acqua in alto è energia",
+      "highlight": "energia",
+      "text": "Più l'acqua sta in alto, più forza ha quando scende. Come una palla in cima a una discesa: basta lasciarla andare."
+    },
+    {
+      "photo": "torre",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "103 m",
+      "title": "Entra dalle torri",
+      "highlight": "torri",
+      "text": "Quattro torri di presa pescano l'acqua dal lago, in profondità, e la mandano giù dentro la montagna."
+    },
+    {
+      "photo": "saldatura",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "9 m",
+      "title": "Giù nei tubi giganti",
+      "highlight": "tubi",
+      "text": "Le condotte forzate sono larghe 9 metri. L'acqua scende di circa 160 metri e prende sempre più velocità."
+    },
+    {
+      "photo": "turbina",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "Fa girare la turbina",
+      "highlight": "turbina",
+      "text": "L'acqua colpisce le pale curve di questa ruota d'acciaio e la fa girare forte, come il vento con una girandola."
+    },
+    {
+      "photo": "centrale",
+      "focus": [
+        0.65,
+        0.6
+      ],
+      "title": "Un magnete che gira",
+      "highlight": "magnete",
+      "text": "Nella centrale ai piedi della diga, la turbina fa ruotare un grande magnete dentro bobine di rame: così nasce la corrente."
+    },
+    {
+      "photo": "torri",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "number": "17",
+      "title": "Turbine al lavoro",
+      "highlight": "Turbine",
+      "text": "Insieme arrivano a circa 2.080 megawatt: in media 4 miliardi di kWh l'anno, abbastanza per 1,3 milioni di persone."
+    },
+    {
+      "photo": "cavi",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "title": "Dai cavi alle case",
+      "highlight": "case",
+      "text": "I trasformatori alzano la tensione e le linee portano l'energia lontano, fino a Nevada, Arizona e California."
+    },
+    {
+      "photo": "condotta",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "kind": "end",
+      "title": "Mandalo a chi lascia sempre la luce accesa",
+      "highlight": "luce",
+      "text": "Così sa quanta acqua deve cadere per lui"
+    }
+  ]
+}

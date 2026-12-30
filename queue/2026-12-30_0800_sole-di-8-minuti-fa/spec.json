@@ -1,0 +1,150 @@
+{
+  "id": "2026-12-30_0800_sole-di-8-minuti-fa",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-30T08:00:00+01:00",
+  "title": "Questo Sole è di 8 minuti fa",
+  "highlight": "8 minuti",
+  "caption": "Ogni volta che guardi il cielo stai guardando il passato ☀️🌙✨\n\nLa luce è velocissima, circa 300.000 km al secondo, ma non istantanea. Il Sole è a circa 150 milioni di km: la sua luce ci mette più di 8 minuti (circa 8,3) per arrivare fino a noi. Quindi il Sole che vedi è com'era 8 minuti fa.\n\nLa Luna la vediamo com'era poco più di un secondo fa. Le stelle più vicine, come Alfa Centauri, com'erano più di 4 anni fa. E la galassia di Andromeda, che da un cielo buio si vede anche a occhio nudo, dista circa 2,5 milioni di anni luce: quella luce è partita quando la nostra specie non esisteva ancora.\n\nFonte: NASA Space Place, «What Is a Light-Year?»; American Museum of Natural History, «Telescope or Time Machine?». Foto: NASA (pubblico dominio).\n\n#freesbee #losapevi #spazio #sole #stelle #astronomia #scienza #curiosità",
+  "photos": {
+    "sole": {
+      "file": "foto/sole.jpg",
+      "credit": "NASA/SDO PIA26681",
+      "license": "Pubblico dominio"
+    },
+    "superficie": {
+      "file": "foto/superficie.jpg",
+      "credit": "NASA/SDO PIA11237",
+      "license": "Pubblico dominio"
+    },
+    "alba": {
+      "file": "foto/alba.jpg",
+      "credit": "NASA iss073e0982823",
+      "license": "Pubblico dominio"
+    },
+    "atmosfera": {
+      "file": "foto/atmosfera.jpg",
+      "credit": "NASA iss067e141216",
+      "license": "Pubblico dominio"
+    },
+    "luna": {
+      "file": "foto/luna.jpg",
+      "credit": "NASA iss040e092688",
+      "license": "Pubblico dominio"
+    },
+    "centauri": {
+      "file": "foto/centauri.jpg",
+      "credit": "ESA/Hubble & NASA (Alfa Centauri A e B)",
+      "license": "Pubblico dominio"
+    },
+    "stelle": {
+      "file": "foto/stelle.jpg",
+      "credit": "NASA KSC-20191031-PH-GEB01_0003",
+      "license": "Pubblico dominio"
+    },
+    "andromeda": {
+      "file": "foto/andromeda.jpg",
+      "credit": "NASA/JPL-Caltech GALEX PIA04921",
+      "license": "Pubblico dominio"
+    },
+    "lunaArancio": {
+      "file": "foto/lunaArancio.jpg",
+      "credit": "NASA KSC-20240819-PH-JBS01_0022",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "alba",
+      "focus": [
+        0.28,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Il Sole che vedi adesso non è il Sole di *adesso*."
+    },
+    {
+      "photo": "superficie",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "voice": "La sua luce corre a trecentomila chilometri al *secondo*."
+    },
+    {
+      "photo": "sole",
+      "layout": "blob",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Ma il Sole è lontano circa centocinquanta milioni di *chilometri*."
+    },
+    {
+      "photo": "atmosfera",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Così ogni raggio ci mette più di *otto* minuti ad arrivare qui."
+    },
+    {
+      "photo": "luna",
+      "layout": "full",
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "words": "low",
+      "voice": "La Luna, invece, la vediamo com'era poco più di un *secondo* fa."
+    },
+    {
+      "photo": "centauri",
+      "layout": "blob",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Le stelle più vicine, come Alfa Centauri? Più di quattro *anni* fa."
+    },
+    {
+      "photo": "andromeda",
+      "layout": "split",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Andromeda, da un cielo buio, si vede anche a occhio *nudo*."
+    },
+    {
+      "photo": "andromeda",
+      "layout": "full",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Quella luce è partita due milioni e mezzo di anni *fa*."
+    },
+    {
+      "photo": "stelle",
+      "layout": "blob",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "voice": "Quando la nostra *specie* non esisteva ancora."
+    },
+    {
+      "photo": "lunaArancio",
+      "layout": "full",
+      "focus": [
+        0.555,
+        0.42
+      ],
+      "words": "low",
+      "voice": "Mandalo a chi dice di vivere nel *presente*."
+    }
+  ]
+}

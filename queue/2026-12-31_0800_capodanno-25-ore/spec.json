@@ -1,0 +1,188 @@
+{
+  "id": "2026-12-31_0800_capodanno-25-ore",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-31T08:00:00+01:00",
+  "title": "Il Capodanno dura 25 ore",
+  "highlight": "25 ore",
+  "caption": "Il Capodanno non arriva per tutti insieme: per passare tutto il mondo abitato ci mette 25 ore 🎆🌍\n\nLa Terra gira e la mezzanotte si sposta da un fuso orario all'altro. I primi a festeggiare sono Kiritimati e le altre isole Line di Kiribati, in pieno Pacifico (fuso UTC+14): lì il 2027 arriva oggi alle 11 del mattino, ora italiana.\n\nIl confine tra un giorno e l'altro è la linea del cambio di data, che segue più o meno il meridiano 180 ma fa zig zag. Kiribati, divisa a metà, aveva quasi un giorno di differenza tra le sue isole: dal 1995 la linea gira intorno al Paese. Samoa ha fatto di più: nel 2011 è passata da giovedì 29 dicembre direttamente a sabato 31, per allinearsi ad Australia e Nuova Zelanda.\n\nGli ultimi abitati a festeggiare sono le Samoa Americane e Niue: lì la mezzanotte scocca a mezzogiorno del 1° gennaio, ora italiana.\n\nFonte: National Geographic, «Where does the new year start first?»; Wikipedia, «Time in Kiribati» e «Time in Samoa»; EarthSky. Foto: NASA (pubblico dominio); Library of Congress, Carol M. Highsmith Archive (nessuna restrizione nota).\n\n#freesbee #losapevi #capodanno #fusiorari #curiosità #geografia #buonanno",
+  "photos": {
+    "fuochi": {
+      "file": "foto/fuochi.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "alba": {
+      "file": "foto/alba.jpg",
+      "credit": "NASA iss071e439624",
+      "license": "Pubblico dominio"
+    },
+    "globo": {
+      "file": "foto/globo.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "kiribati": {
+      "file": "foto/kiribati.jpg",
+      "credit": "NASA iss053e180184",
+      "license": "Pubblico dominio"
+    },
+    "orologio": {
+      "file": "foto/orologio.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "oceano": {
+      "file": "foto/oceano.jpg",
+      "credit": "NASA iss072e838362",
+      "license": "Pubblico dominio"
+    },
+    "atollo": {
+      "file": "foto/atollo.jpg",
+      "credit": "NASA iss018e018129",
+      "license": "Pubblico dominio"
+    },
+    "atollo2": {
+      "file": "foto/atollo2.jpg",
+      "credit": "NASA iss068e000304",
+      "license": "Pubblico dominio"
+    },
+    "isola": {
+      "file": "foto/isola.jpg",
+      "credit": "NASA iss024e011914",
+      "license": "Pubblico dominio"
+    },
+    "torre": {
+      "file": "foto/torre.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "samoa": {
+      "file": "foto/samoa.jpg",
+      "credit": "NASA/JPL PIA11965",
+      "license": "Pubblico dominio"
+    },
+    "ponte": {
+      "file": "foto/ponte.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "festa": {
+      "file": "foto/festa.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "fuochi",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "words": "low",
+      "voice": "Stanotte il Capodanno non arriva a tutti *insieme*."
+    },
+    {
+      "photo": "alba",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "La Terra gira, e la mezzanotte viaggia da un paese all'*altro*."
+    },
+    {
+      "photo": "globo",
+      "look": "cutout",
+      "voice": "Per questo il mondo è diviso in *fusi* orari."
+    },
+    {
+      "photo": "kiribati",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "I primi a festeggiare sono le isole di *Kiribati*, in mezzo al Pacifico."
+    },
+    {
+      "photo": "orologio",
+      "look": "cutout",
+      "voice": "Lì scatta la mezzanotte quando da noi sono le *undici* del mattino."
+    },
+    {
+      "photo": "oceano",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Il confine è la linea del cambio di *data*, in mezzo all'oceano."
+    },
+    {
+      "photo": "atollo",
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "layout": "blob",
+      "voice": "Kiribati era tagliata in due: tra le sue isole c'era quasi un *giorno* di differenza."
+    },
+    {
+      "photo": "atollo2",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Nel millenovecentonovantacinque ha *spostato* la linea, e il problema è sparito."
+    },
+    {
+      "photo": "isola",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Samoa, nel duemilaundici, ha fatto di più: ha saltato un *giorno*."
+    },
+    {
+      "photo": "torre",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "layout": "blob",
+      "voice": "Da giovedì ventinove dicembre si passò dritti a sabato *trentuno*."
+    },
+    {
+      "photo": "samoa",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "words": "low",
+      "voice": "Gli ultimi sono le Samoa Americane: festeggiano a *mezzogiorno*, ora italiana."
+    },
+    {
+      "photo": "ponte",
+      "focus": [
+        0.6,
+        0.45
+      ],
+      "layout": "split",
+      "voice": "In tutto, venticinque ore di *Capodanni*."
+    },
+    {
+      "photo": "festa",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "layout": "full",
+      "voice": "Mandalo a chi arriva sempre *tardi* al brindisi."
+    }
+  ]
+}

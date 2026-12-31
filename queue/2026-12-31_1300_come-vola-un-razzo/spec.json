@@ -1,0 +1,154 @@
+{
+  "id": "2026-12-31_1300_come-vola-un-razzo",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "style": "cinema",
+  "publish_after": "2026-12-31T13:00:00+01:00",
+  "title": "Come vola un razzo senza aria?",
+  "highlight": "senza aria",
+  "caption": "Nello spazio non c'è aria su cui spingere. E allora come fa un razzo ad andare avanti? 🚀\n\nIl segreto è la terza legge di Newton: a ogni azione corrisponde una reazione uguale e contraria. Il razzo butta fuori gas velocissimo da dietro e il gas, per reazione, spinge il razzo in avanti. Come un palloncino gonfio che lasci andare: l'aria esce da una parte e lui schizza dall'altra.\n\nPer bruciare serve ossigeno, che nello spazio non c'è: per questo il razzo se lo porta da casa, liquido, insieme al carburante. Le pompe li mandano nella camera di combustione, bruciano e il gas caldissimo esce accelerando dall'ugello a campana.\n\nIl Saturn V delle missioni Apollo era alto 111 metri (come un palazzo di 36 piani), pesava 2,8 milioni di kg a pieno carico e al decollo spingeva con 34,5 milioni di newton. Aveva tre stadi: ognuno bruciava finché era vuoto e poi si staccava, così il resto del razzo era più leggero.\n\nFonte: NASA Glenn Research Center, «Liquid Rocket Engine»; NASA, «What Is a Rocket?» e «What Was the Saturn V?»; Live Science. Foto: NASA (pubblico dominio).\n\n#freesbee #spiegatofacile #razzi #spazio #nasa #fisica #comefunziona #scienza",
+  "photos": {
+    "lancio": {
+      "file": "foto/lancio.jpg",
+      "credit": "NASA 6901000 (Apollo 11, 1969)",
+      "license": "Pubblico dominio"
+    },
+    "volo": {
+      "file": "foto/volo.jpg",
+      "credit": "NASA 6900556",
+      "license": "Pubblico dominio"
+    },
+    "fuoco": {
+      "file": "foto/fuoco.jpg",
+      "credit": "NASA SSC-2015-00064",
+      "license": "Pubblico dominio"
+    },
+    "test": {
+      "file": "foto/test.jpg",
+      "credit": "NASA SSC-20261021-s00941H",
+      "license": "Pubblico dominio"
+    },
+    "serbatoio": {
+      "file": "foto/serbatoio.jpg",
+      "credit": "NASA MAF_20250326_CS3_LoxPCellto6Cell02",
+      "license": "Pubblico dominio"
+    },
+    "banco": {
+      "file": "foto/banco.jpg",
+      "credit": "NASA 6866986",
+      "license": "Pubblico dominio"
+    },
+    "stadi": {
+      "file": "foto/stadi.jpg",
+      "credit": "NASA 6870792",
+      "license": "Pubblico dominio"
+    },
+    "terzo": {
+      "file": "foto/terzo.jpg",
+      "credit": "NASA AS08-16-2584",
+      "license": "Pubblico dominio"
+    }
+  },
+  "slides": [
+    {
+      "photo": "lancio",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "photo": "volo",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "title": "Non spinge sull'aria",
+      "highlight": "aria",
+      "text": "Molti pensano che il razzo si appoggi all'aria. Ma nello spazio non c'è niente su cui spingere, eppure vola."
+    },
+    {
+      "photo": "fuoco",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "title": "Azione e reazione",
+      "highlight": "reazione",
+      "text": "È la terza legge di Newton: il razzo spara gas verso il basso e il gas, per reazione, spinge il razzo verso l'alto."
+    },
+    {
+      "photo": "test",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "title": "Come un palloncino",
+      "highlight": "palloncino",
+      "text": "Lascia andare un palloncino gonfio: l'aria esce da dietro e lui schizza avanti. Il razzo fa lo stesso."
+    },
+    {
+      "photo": "serbatoio",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "L'ossigeno se lo porta",
+      "highlight": "ossigeno",
+      "text": "Per bruciare serve ossigeno, e nello spazio non c'è. Il razzo lo porta con sé, liquido, in serbatoi enormi."
+    },
+    {
+      "photo": "banco",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "title": "Tutto brucia in una camera",
+      "highlight": "camera",
+      "text": "Pompe potentissime spingono carburante e ossigeno nella camera di combustione: bruciano e diventano gas caldissimo."
+    },
+    {
+      "photo": "lancio",
+      "focus": [
+        0.5,
+        0.92
+      ],
+      "title": "La campana che accelera",
+      "highlight": "campana",
+      "text": "Il gas esce dall'ugello a campana e accelera. Più gas butta fuori, e più veloce, più forte è la spinta."
+    },
+    {
+      "photo": "stadi",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "111 m",
+      "title": "Il gigante delle Apollo",
+      "highlight": "Apollo",
+      "text": "Il Saturn V era alto come un palazzo di 36 piani e pesava 2,8 milioni di kg a pieno carico."
+    },
+    {
+      "photo": "terzo",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "3 stadi",
+      "title": "Si butta via a pezzi",
+      "highlight": "pezzi",
+      "text": "Ogni stadio bruciava finché era vuoto e poi si staccava. Meno peso da portare, più velocità."
+    },
+    {
+      "photo": "volo",
+      "focus": [
+        0.35,
+        0.3
+      ],
+      "kind": "end",
+      "title": "Mandalo a chi pensa che i razzi spingano sull'aria",
+      "highlight": "aria",
+      "text": "Così la prossima volta lo spiega lui"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "2026-12-31_1900_ora-esatta-telefono",
+  "rubrica": "Tech e internet #3",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2026-12-31T19:00:00+01:00",
+  "title": "Chi dice l'ora al tuo telefono?",
+  "highlight": "ora",
+  "caption": "Stanotte farai il conto alla rovescia guardando il telefono. Ma chi gli ha detto l'ora esatta? ⏱️📱\n\nDentro il telefono c'è un piccolo orologio al quarzo, che da solo sbaglia di qualche secondo al mese. Per questo si rimette in pari spesso con una catena che parte dagli orologi atomici: contano le oscillazioni degli atomi di cesio, e dal 1967 un secondo è per definizione 9.192.631.770 di queste oscillazioni.\n\nI dati di orologi atomici di tutto il mondo vengono messi in media e formano il Tempo Coordinato Universale (UTC). Anche i satelliti GPS hanno a bordo orologi atomici: le antenne dei cellulari ricevono l'ora dai satelliti e la passano ai telefoni. I computer invece la chiedono su internet a server dedicati: quelli dell'istituto americano NIST ricevono più di un milione di richieste al secondo.\n\nBonus: l'obelisco della foto, in Mississippi, è in realtà un'antenna dei cellulari travestita.\n\nFonte: NIST, «How Does Atomic Time Get to Your Phone?», «Keeping U.S. Time», «How Do You Measure a Second?». Foto: NASA (pubblico dominio); Library of Congress, Carol M. Highsmith Archive (nessuna restrizione nota).\n\n#freesbee #techeinternet #tecnologia #smartphone #orologioatomico #gps #capodanno #curiosità",
+  "photos": {
+    "notte": {
+      "file": "foto/notte.jpg",
+      "credit": "NASA iss065e214537",
+      "license": "Pubblico dominio"
+    },
+    "torre": {
+      "file": "foto/torre.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "orologio": {
+      "file": "foto/orologio.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "atomico": {
+      "file": "foto/atomico.jpg",
+      "credit": "NASA/JPL-Caltech PIA24573",
+      "license": "Pubblico dominio"
+    },
+    "aces": {
+      "file": "foto/aces.jpg",
+      "credit": "NASA jsc2025e015680",
+      "license": "Pubblico dominio"
+    },
+    "server": {
+      "file": "foto/server.jpg",
+      "credit": "NASA ARC-2008-ACD08-0272-004",
+      "license": "Pubblico dominio"
+    },
+    "server2": {
+      "file": "foto/server2.jpg",
+      "credit": "NASA ARC-2008-ACD08-0272-002",
+      "license": "Pubblico dominio"
+    },
+    "alba": {
+      "file": "foto/alba.jpg",
+      "credit": "NASA iss072e838362",
+      "license": "Pubblico dominio"
+    },
+    "satellite": {
+      "file": "foto/satellite.jpg",
+      "credit": "NASA iss050e031340",
+      "license": "Pubblico dominio"
+    },
+    "antenna": {
+      "file": "foto/antenna.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "citta": {
+      "file": "foto/citta.jpg",
+      "credit": "NASA iss040e091208",
+      "license": "Pubblico dominio"
+    },
+    "fuochi": {
+      "file": "foto/fuochi.jpg",
+      "credit": "NASA KSC-2012-6114",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "notte",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "words": "low",
+      "voice": "Stanotte conterai i secondi sul *telefono*. Ma chi gli dice l'ora?"
+    },
+    {
+      "photo": "torre",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "layout": "split",
+      "voice": "Dentro ha un piccolo orologio al *quarzo*, che però sbaglia un po'."
+    },
+    {
+      "photo": "orologio",
+      "look": "cutout",
+      "voice": "Qualche secondo al mese. Così ogni tanto chiede l'ora *giusta*."
+    },
+    {
+      "photo": "atomico",
+      "look": "cutout",
+      "voice": "In cima alla catena ci sono gli orologi *atomici*."
+    },
+    {
+      "photo": "aces",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Contano le oscillazioni degli atomi di *cesio*, sempre identiche."
+    },
+    {
+      "photo": "server",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "Poco più di nove miliardi di oscillazioni fanno un *secondo*."
+    },
+    {
+      "photo": "alba",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Dal millenovecentosessantasette è questa la *definizione* ufficiale."
+    },
+    {
+      "photo": "citta",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Gli orologi atomici di tutto il mondo vengono messi in *media*: nasce l'ora UTC."
+    },
+    {
+      "photo": "satellite",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "Anche i satelliti GPS hanno a bordo orologi *atomici*."
+    },
+    {
+      "photo": "antenna",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "layout": "full",
+      "words": "low",
+      "voice": "Le *antenne* dei cellulari prendono l'ora dai satelliti. Questa è travestita da obelisco."
+    },
+    {
+      "photo": "notte",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "layout": "split",
+      "voice": "E la passano al tuo telefono, che corregge il suo *orologio*."
+    },
+    {
+      "photo": "server2",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Il computer invece la chiede su *internet*, a server speciali."
+    },
+    {
+      "photo": "server",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Quelli del NIST americano ricevono oltre un *milione* di richieste al secondo."
+    },
+    {
+      "photo": "fuochi",
+      "focus": [
+        0.55,
+        0.4
+      ],
+      "layout": "full",
+      "voice": "Mandalo a chi fa il conto alla rovescia con l'orologio del *forno*."
+    }
+  ]
+}

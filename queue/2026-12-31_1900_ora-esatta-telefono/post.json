@@ -1,0 +1,9 @@
+{
+  "type": "reel",
+  "caption": "Stanotte farai il conto alla rovescia guardando il telefono. Ma chi gli ha detto l'ora esatta? ⏱️📱\n\nDentro il telefono c'è un piccolo orologio al quarzo, che da solo sbaglia di qualche secondo al mese. Per questo si rimette in pari spesso con una catena che parte dagli orologi atomici: contano le oscillazioni degli atomi di cesio, e dal 1967 un secondo è per definizione 9.192.631.770 di queste oscillazioni.\n\nI dati di orologi atomici di tutto il mondo vengono messi in media e formano il Tempo Coordinato Universale (UTC). Anche i satelliti GPS hanno a bordo orologi atomici: le antenne dei cellulari ricevono l'ora dai satelliti e la passano ai telefoni. I computer invece la chiedono su internet a server dedicati: quelli dell'istituto americano NIST ricevono più di un milione di richieste al secondo.\n\nBonus: l'obelisco della foto, in Mississippi, è in realtà un'antenna dei cellulari travestita.\n\nFonte: NIST, «How Does Atomic Time Get to Your Phone?», «Keeping U.S. Time», «How Do You Measure a Second?». Foto: NASA (pubblico dominio); Library of Congress, Carol M. Highsmith Archive (nessuna restrizione nota).\n\n#freesbee #techeinternet #tecnologia #smartphone #orologioatomico #gps #capodanno #curiosità",
+  "media": [
+    "video.mp4"
+  ],
+  "cover": "cover.jpg",
+  "publish_after": "2026-12-31T19:00:00+01:00"
+}

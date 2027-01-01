@@ -1,0 +1,179 @@
+{
+  "id": "2027-01-01_1900_il-vetro-cola",
+  "rubrica": "Vero o falso? #4",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2027-01-01T19:00:00+01:00",
+  "title": "Il vetro è un liquido che cola?",
+  "highlight": "cola",
+  "caption": "«Il vetro è un liquido lentissimo: guarda le vetrate antiche, sono più spesse in basso!» Vero o falso? 🔍\n\nFalso. Le vetrate medievali si facevano soffiando una bolla di vetro, schiacciandola e facendola girare fino a farne un disco, più spesso al centro. Le lastre tagliate da quel disco erano irregolari, e chi montava le finestre metteva di solito la parte più spessa in basso, perché sembrava più stabile.\n\nNel 2017 due ricercatori della Penn State (Gulbiten e Mauro) hanno calcolato quanto può scorrere il vetro del Duecento dell'abbazia di Westminster a temperatura ambiente: al massimo circa un nanometro in un miliardo di anni. Un nanometro è un milionesimo di millimetro. A temperatura ambiente, meccanicamente, il vetro si comporta da solido.\n\nFonte: American Ceramic Society, «Glass viscosity calculations definitively debunk the myth of observable flow in medieval windows» (2017); Penn State News; Università di Cambridge, DoITPoMS. Foto: Library of Congress (fotocromie Detroit Publishing Co., Carol M. Highsmith Archive, Matson Collection; nessuna restrizione nota).\n\n#freesbee #veroofalso #vetro #miti #scienza #curiosità #fisica #storia",
+  "photos": {
+    "vetrata": {
+      "file": "foto/vetrata.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "baltimora": {
+      "file": "foto/baltimora.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    },
+    "saintechapelle": {
+      "file": "foto/saintechapelle.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "notredame": {
+      "file": "foto/notredame.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "westminster": {
+      "file": "foto/westminster.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "hebron": {
+      "file": "foto/hebron.jpg",
+      "credit": "Library of Congress, Matson Photograph Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "incisione": {
+      "file": "foto/incisione.jpg",
+      "credit": "Library of Congress (Universal Magazine, 1747)",
+      "license": "Nessuna restrizione nota"
+    },
+    "spirito": {
+      "file": "foto/spirito.jpg",
+      "credit": "Library of Congress, Carol M. Highsmith Archive",
+      "license": "Nessuna restrizione nota"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "vetrata",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "voice": "Dicono che il vetro sia un *liquido* lentissimo. Vero o falso?"
+    },
+    {
+      "photo": "saintechapelle",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "layout": "split",
+      "voice": "La prova? Le vetrate antiche sono più *spesse* in basso."
+    },
+    {
+      "photo": "baltimora",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "layout": "blob",
+      "voice": "Come se in secoli il vetro fosse *colato* giù."
+    },
+    {
+      "photo": "notredame",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "È *falso*. Il segreto sta in come si faceva il vetro."
+    },
+    {
+      "photo": "hebron",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Nel Medioevo si soffiava una *bolla* di vetro fuso."
+    },
+    {
+      "photo": "incisione",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "La si schiacciava e la si faceva girare fino a farne un *disco*."
+    },
+    {
+      "photo": "hebron",
+      "focus": [
+        0.75,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Il disco veniva più *spesso* al centro e più sottile ai bordi."
+    },
+    {
+      "photo": "saintechapelle",
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "layout": "split",
+      "voice": "Così ogni lastra tagliata era *storta* fin dall'inizio."
+    },
+    {
+      "photo": "vetrata",
+      "focus": [
+        0.5,
+        0.85
+      ],
+      "layout": "blob",
+      "voice": "E chi la montava metteva la parte spessa in *basso*: sembrava più stabile."
+    },
+    {
+      "photo": "westminster",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Nel duemiladiciassette uno studio sul vetro di *Westminster* ha fatto i conti."
+    },
+    {
+      "photo": "spirito",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "layout": "split",
+      "voice": "In un miliardo di anni scorrerebbe al massimo di un *nanometro*."
+    },
+    {
+      "photo": "baltimora",
+      "focus": [
+        0.5,
+        0.25
+      ],
+      "layout": "full",
+      "voice": "Cioè un milionesimo di *millimetro*. Invisibile."
+    },
+    {
+      "photo": "notredame",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "Verdetto: a temperatura ambiente il vetro si comporta da *solido*."
+    },
+    {
+      "photo": "vetrata",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "layout": "full",
+      "voice": "Mandalo a chi ti ha detto che il vetro *cola*."
+    }
+  ]
+}

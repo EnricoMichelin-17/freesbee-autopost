@@ -1,0 +1,139 @@
+{
+  "id": "2027-01-01_0800_capodanno-a-marzo",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2027-01-01T08:00:00+01:00",
+  "title": "A Firenze Capodanno era a marzo",
+  "highlight": "marzo",
+  "caption": "Buon anno! Ma sai che per secoli, a Firenze, oggi sarebbe stato un giorno qualsiasi? 🎆\n\nGli antichi Romani cominciavano l'anno a marzo. Dal 153 a.C. i consoli entravano in carica il primo gennaio, il mese di Giano, il dio degli inizi con due facce, e con la riforma di Giulio Cesare (46 a.C.) il primo gennaio diventò l'inizio dell'anno.\n\nNel Medioevo però molte città sceglievano feste cristiane. Firenze e Pisa iniziavano l'anno il 25 marzo, giorno dell'Annunciazione, ma Pisa contava già un anno in più. Venezia cominciava il primo marzo, fino alla fine della Repubblica. In Toscana il primo gennaio diventò obbligatorio solo con il decreto del 1749: l'anno nuovo del 1750 fu il primo festeggiato a gennaio. E ancora oggi il 25 marzo Firenze celebra il suo Capodanno.\n\nFonte: History.com, «Why the New Year Once Started in March»; National Geographic; voci «Florentine calendar» e «Pisan calendar». Foto: Library of Congress, fotocromie Detroit Publishing Co. (nessuna restrizione nota); NASA (pubblico dominio).\n\n#freesbee #losapevi #capodanno #firenze #storia #curiosità #buonanno #italia",
+  "photos": {
+    "duomo": {
+      "file": "foto/duomo.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "cupole": {
+      "file": "foto/cupole.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "foro": {
+      "file": "foto/foro.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "palatino": {
+      "file": "foto/palatino.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "loggia": {
+      "file": "foto/loggia.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "battistero": {
+      "file": "foto/battistero.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "pisa": {
+      "file": "foto/pisa.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "venezia": {
+      "file": "foto/venezia.jpg",
+      "credit": "Library of Congress, Photochrom Print Collection",
+      "license": "Nessuna restrizione nota"
+    },
+    "fuochi": {
+      "file": "foto/fuochi.jpg",
+      "credit": "NASA NHQ202204040109",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "duomo",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "voice": "Buon anno! Ma a Firenze, per secoli, il Capodanno era a *marzo*."
+    },
+    {
+      "photo": "foro",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Anche l'anno degli antichi *Romani* partiva a marzo."
+    },
+    {
+      "photo": "palatino",
+      "focus": [
+        0.4,
+        0.45
+      ],
+      "layout": "blob",
+      "voice": "Poi i consoli entrano in carica a gennaio, il mese di *Giano*."
+    },
+    {
+      "photo": "foro",
+      "focus": [
+        0.2,
+        0.4
+      ],
+      "layout": "full",
+      "voice": "E con Giulio *Cesare* l'anno parte il primo gennaio."
+    },
+    {
+      "photo": "battistero",
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "layout": "split",
+      "voice": "Nel Medioevo Firenze sceglie il venticinque marzo: l'*Annunciazione*."
+    },
+    {
+      "photo": "pisa",
+      "focus": [
+        0.35,
+        0.5
+      ],
+      "layout": "blob",
+      "voice": "Pisa, stesso giorno, ma un anno *avanti*."
+    },
+    {
+      "photo": "venezia",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "E Venezia? Il primo *marzo*."
+    },
+    {
+      "photo": "loggia",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "layout": "split",
+      "voice": "In Toscana gennaio arriva per *decreto*, nel millesettecentocinquanta."
+    },
+    {
+      "photo": "fuochi",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "layout": "full",
+      "voice": "Mandalo a un *fiorentino*: a marzo lì si fa ancora festa."
+    }
+  ]
+}

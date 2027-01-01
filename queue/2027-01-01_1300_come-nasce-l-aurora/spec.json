@@ -1,0 +1,158 @@
+{
+  "id": "2027-01-01_1300_come-nasce-l-aurora",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "style": "cinema",
+  "publish_after": "2027-01-01T13:00:00+01:00",
+  "title": "Chi accende l'aurora boreale?",
+  "highlight": "aurora",
+  "caption": "Verde, rossa, viola: l'aurora sembra magia, ma è fisica. E tutto comincia a 150 milioni di km da qui 🌌\n\nIl Sole soffia di continuo un vento di particelle cariche, il vento solare, e nelle tempeste lancia nubi enormi: le più veloci arrivano in appena 15 ore. Il campo magnetico terrestre fa da scudo, accumula energia e poi la scarica: le particelle scendono lungo le linee del campo verso i poli, in due anelli chiamati ovali aurorali.\n\nLì sbattono contro ossigeno e azoto. Gli atomi si caricano di energia e la restituiscono come luce, un po' come il gas di un'insegna al neon. Il verde viene dall'ossigeno tra circa 100 e 200 km d'altezza, il rosso dall'ossigeno più in alto, blu e viola dall'azoto. Al Sud c'è l'aurora australe; nelle tempeste più forti l'aurora si vede anche alle nostre latitudini, quasi tutta rossa.\n\nFonte: NASA Science, «Auroras»; National Park Service, «The Colors of the Aurora»; UCAR Center for Science Education. Foto: NASA (pubblico dominio).\n\n#freesbee #spiegatofacile #aurora #auroraboreale #spazio #nasa #scienza #comefunziona",
+  "photos": {
+    "colori": {
+      "file": "foto/exp30.jpg",
+      "credit": "NASA iss030e119777",
+      "license": "Pubblico dominio"
+    },
+    "cme": {
+      "file": "foto/cme.jpg",
+      "credit": "NASA/SDO PIA21836",
+      "license": "Pubblico dominio"
+    },
+    "brillamento": {
+      "file": "foto/brillamento.jpg",
+      "credit": "NASA/SDO GSFC_20171208_Archive_e000934",
+      "license": "Pubblico dominio"
+    },
+    "alaska": {
+      "file": "foto/alaska.jpg",
+      "credit": "NASA iss072e820937",
+      "license": "Pubblico dominio"
+    },
+    "verde": {
+      "file": "foto/verde.jpg",
+      "credit": "NASA iss072e188141",
+      "license": "Pubblico dominio"
+    },
+    "bordo": {
+      "file": "foto/bordo.jpg",
+      "credit": "NASA iss058e005282",
+      "license": "Pubblico dominio"
+    },
+    "rossa": {
+      "file": "foto/rossa.jpg",
+      "credit": "NASA S39-23-036",
+      "license": "Pubblico dominio"
+    },
+    "australe": {
+      "file": "foto/australe.jpg",
+      "credit": "NASA iss072e083078",
+      "license": "Pubblico dominio"
+    },
+    "timelapse": {
+      "file": "foto/timelapse.jpg",
+      "credit": "NASA iss040e040103",
+      "license": "Pubblico dominio"
+    }
+  },
+  "slides": [
+    {
+      "photo": "colori",
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "photo": "cme",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "title": "Tutto parte dal Sole",
+      "highlight": "Sole",
+      "text": "Il Sole soffia di continuo un vento di particelle cariche: il vento solare. Nelle tempeste lancia nubi enormi."
+    },
+    {
+      "photo": "brillamento",
+      "focus": [
+        0.3,
+        0.6
+      ],
+      "number": "15 ore",
+      "title": "Un viaggio lampo",
+      "highlight": "lampo",
+      "text": "Dopo un'eruzione, le nubi di particelle più veloci possono arrivare alla Terra in appena 15 ore."
+    },
+    {
+      "photo": "alaska",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "title": "Lo scudo magnetico",
+      "highlight": "scudo",
+      "text": "Il campo magnetico della Terra ci protegge. Ma accumula energia e poi la scarica verso il basso."
+    },
+    {
+      "photo": "timelapse",
+      "focus": [
+        0.35,
+        0.3
+      ],
+      "title": "Due anelli sui poli",
+      "highlight": "poli",
+      "text": "Le particelle scendono lungo le linee del campo verso i poli, in due anelli: gli ovali aurorali."
+    },
+    {
+      "photo": "bordo",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "Urti nell'aria",
+      "highlight": "Urti",
+      "text": "Lassù sbattono contro ossigeno e azoto. Gli atomi si caricano di energia e la restituiscono come luce, come un'insegna al neon."
+    },
+    {
+      "photo": "verde",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "title": "Il verde è ossigeno",
+      "highlight": "ossigeno",
+      "text": "Il verde, il colore più comune, lo accende l'ossigeno tra circa 100 e 200 km d'altezza."
+    },
+    {
+      "photo": "rossa",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "title": "Più in alto, rosso",
+      "highlight": "rosso",
+      "text": "Sopra i 200 km l'ossigeno brilla di rosso. Blu e viola invece vengono dall'azoto."
+    },
+    {
+      "photo": "australe",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "C'è anche al Sud",
+      "highlight": "Sud",
+      "text": "Al polo Sud è l'aurora australe. Nelle tempeste più forti si vede anche alle nostre latitudini, quasi tutta rossa."
+    },
+    {
+      "photo": "colori",
+      "focus": [
+        0.3,
+        0.5
+      ],
+      "kind": "end",
+      "title": "Mandalo a chi sogna di vedere l'aurora",
+      "highlight": "aurora",
+      "text": "Così saprà cosa sta guardando"
+    }
+  ]
+}

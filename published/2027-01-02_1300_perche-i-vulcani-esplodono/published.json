@@ -1,5 +1,7 @@
 {
   "media_id": "18125340340766034",
   "permalink": "https://www.instagram.com/p/DhsVoDPAIbB/",
-  "published_at": "2027-01-02T12:05:31.248069+00:00"
+  "published_at": "2027-01-02T12:05:31.248069+00:00",
+  "facebook_id": "1405795612628196_122116982163568283",
+  "tiktok_error": "init foto TikTok: {'code': 'url_ownership_unverified', 'message': 'Please review our URL ownership verification rules at https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide/#pull_from_url', 'log_id': '20270102120826E813C03A70BC7870FC05'}"
 }

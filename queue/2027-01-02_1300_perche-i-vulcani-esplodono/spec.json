@@ -1,0 +1,154 @@
+{
+  "id": "2027-01-02_1300_perche-i-vulcani-esplodono",
+  "rubrica": "Spiegato facile",
+  "type": "carousel",
+  "style": "cinema",
+  "publish_after": "2027-01-02T13:00:00+01:00",
+  "title": "Lava o esplosione?",
+  "highlight": "esplosione",
+  "caption": "Alcuni vulcani fanno scorrere fiumi di lava, altri saltano in aria. Il motivo? Lo stesso di una lattina agitata 🌋\n\nIl magma è roccia fusa: è più leggero della roccia intorno e sale. Dentro ha gas sciolti, soprattutto vapore acqueo e anidride carbonica. Salendo la pressione cala e il gas forma bolle, come quando apri una bibita.\n\nA decidere è quanto è «appiccicoso» il magma, e dipende dalla silice. Quello del Kīlauea (Hawaii) ha circa il 52% di silice: è fluido, le bolle scappano e la lava scorre. Quello del Mount St. Helens nel 1980 ne aveva circa il 64%, con molta più acqua: le bolle restano intrappolate e il gas fa a pezzi il magma in cenere. Più il magma sale in fretta, più l'eruzione è violenta.\n\nFonte: USGS, «Volcano Watch: why are Mount St. Helens eruptions generally more explosive than those of Kīlauea?»; National Park Service, «Volcanic Eruptions»; USGS Volcano Glossary; The Open University. Foto: NASA, Stazione spaziale e satelliti (pubblico dominio); Library of Congress, eruzione del Vesuvio del 26 aprile 1872 (nessuna restrizione nota).\n\n#freesbee #spiegatofacile #vulcani #etna #vesuvio #scienza #natura #curiosità",
+  "photos": {
+    "sarychev": {
+      "file": "foto/sarychev.jpg",
+      "credit": "NASA ISS020-E-9048",
+      "license": "Pubblico dominio"
+    },
+    "etna": {
+      "file": "foto/etna.jpg",
+      "credit": "NASA Earth Observatory",
+      "license": "Pubblico dominio"
+    },
+    "kamchatka": {
+      "file": "foto/kamchatka.jpg",
+      "credit": "NASA ISS038-E-5515",
+      "license": "Pubblico dominio"
+    },
+    "kliuchevskoi": {
+      "file": "foto/kliuchevskoi.jpg",
+      "credit": "NASA STS039-151-179",
+      "license": "Pubblico dominio"
+    },
+    "colate": {
+      "file": "foto/colate.jpg",
+      "credit": "NASA ISS045-E-112699",
+      "license": "Pubblico dominio"
+    },
+    "hawaii": {
+      "file": "foto/hawaii.jpg",
+      "credit": "NASA/JPL-Caltech PIA22451",
+      "license": "Pubblico dominio"
+    },
+    "vesuvio": {
+      "file": "foto/vesuvio.jpg",
+      "credit": "Library of Congress",
+      "license": "Nessuna restrizione nota"
+    },
+    "sthelens": {
+      "file": "foto/sthelens.jpg",
+      "credit": "NASA/JPL-Caltech PIA15004",
+      "license": "Pubblico dominio"
+    }
+  },
+  "slides": [
+    {
+      "photo": "sarychev",
+      "focus": [
+        0.52,
+        0.55
+      ]
+    },
+    {
+      "photo": "etna",
+      "focus": [
+        0.7,
+        0.45
+      ],
+      "title": "Roccia che sale",
+      "highlight": "sale",
+      "text": "Sotto i vulcani c'è magma, roccia fusa. È più leggero della roccia intorno, quindi spinge verso l'alto."
+    },
+    {
+      "photo": "kamchatka",
+      "focus": [
+        0.45,
+        0.55
+      ],
+      "title": "Pieno di gas",
+      "highlight": "gas",
+      "text": "Nel magma sono sciolti gas, soprattutto vapore acqueo e anidride carbonica. Come le bollicine in una bibita chiusa."
+    },
+    {
+      "photo": "kliuchevskoi",
+      "focus": [
+        0.5,
+        0.75
+      ],
+      "title": "Si apre la lattina",
+      "highlight": "lattina",
+      "text": "Più il magma sale, più la pressione cala. Il gas esce dal liquido e forma bolle che si gonfiano."
+    },
+    {
+      "photo": "vesuvio",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "title": "Tutto dipende dalla colla",
+      "highlight": "colla",
+      "text": "La silice forma lunghe catene, come spaghetti: più ce n'è, più il magma è denso e appiccicoso."
+    },
+    {
+      "photo": "hawaii",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "number": "52%",
+      "title": "Hawaii: lava fluida",
+      "highlight": "fluida",
+      "text": "Il magma del Kīlauea ha circa il 52% di silice. Le bolle scappano facili e la lava scorre."
+    },
+    {
+      "photo": "colate",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "title": "Fiumi, non boati",
+      "highlight": "Fiumi",
+      "text": "Così nascono colate e fontane di lava. I fronti di una colata possono avanzare fino a 10 km all'ora."
+    },
+    {
+      "photo": "sthelens",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "number": "64%",
+      "title": "Magma appiccicoso",
+      "highlight": "appiccicoso",
+      "text": "Nel 1980 il magma del Mount St. Helens aveva circa il 64% di silice e molta più acqua: le bolle restano intrappolate."
+    },
+    {
+      "photo": "sarychev",
+      "focus": [
+        0.52,
+        0.62
+      ],
+      "title": "Poi il botto",
+      "highlight": "botto",
+      "text": "Il gas sotto pressione fa a pezzi il magma in milioni di frammenti: la cenere. E se sale in fretta è come una lattina agitata."
+    },
+    {
+      "photo": "vesuvio",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "kind": "end",
+      "title": "Mandalo a chi agita sempre la lattina",
+      "highlight": "lattina",
+      "text": "Così capisce perché poi esplode"
+    }
+  ]
+}

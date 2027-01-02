@@ -1,0 +1,173 @@
+{
+  "id": "2027-01-02_1900_skylab-multa",
+  "rubrica": "Storie assurde ma vere",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2027-01-02T19:00:00+01:00",
+  "title": "La NASA multata per rifiuti",
+  "highlight": "multata",
+  "caption": "Storie assurde ma vere #4: l'Australia fece una multa per rifiuti… alla NASA 🛰️🧾\n\nSkylab, la prima stazione spaziale americana (77 tonnellate), fu lanciata il 14 maggio 1973 con un Saturn V. Tre equipaggi ci vissero, l'ultimo per 84 giorni. Poi il Sole molto attivo abbassò la sua orbita, e lo Space Shuttle che avrebbe potuto spingerla più in alto arrivò solo nel 1981.\n\nL'11 luglio 1979 Skylab rientrò nell'atmosfera. La NASA puntava all'oceano Indiano, ma un piccolo errore di calcolo (circa il 4%) fece cadere i pezzi nell'Australia Occidentale, tra Esperance e Rawlinna. Nessuno si fece male. La contea di Esperance, per scherzo, multò la NASA per 400 dollari: abbandono di rifiuti. La multa fu pagata solo nel 2009 da Scott Barley, un conduttore radiofonico californiano, con una colletta tra gli ascoltatori. Oggi i pezzi sono esposti nel museo di Esperance.\n\nFonte: Space.com, «40 Years Ago, NASA's Skylab Space Station Fell to Earth»; Guinness World Records, «First fine for littering from space»; Mental Floss; Atlas Obscura. Foto: NASA (pubblico dominio); la palla di fuoco è il rientro della capsula Stardust (2006), usata come immagine simile.\n\n#freesbee #storieassurde #skylab #nasa #australia #spazio #storia #curiosità",
+  "photos": {
+    "orbita": {
+      "file": "foto/orbita.jpg",
+      "credit": "NASA SL4-143-4706",
+      "license": "Pubblico dominio"
+    },
+    "orbita2": {
+      "file": "foto/orbita2.jpg",
+      "credit": "NASA SL4-143-4707",
+      "license": "Pubblico dominio"
+    },
+    "lancio": {
+      "file": "foto/lancio.jpg",
+      "credit": "NASA 7040208",
+      "license": "Pubblico dominio"
+    },
+    "danni": {
+      "file": "foto/danni.jpg",
+      "credit": "NASA SL2-04-248",
+      "license": "Pubblico dominio"
+    },
+    "sole": {
+      "file": "foto/sole.jpg",
+      "credit": "NASA/SDO",
+      "license": "Pubblico dominio"
+    },
+    "shuttle": {
+      "file": "foto/shuttle.jpg",
+      "credit": "NASA S81-30463",
+      "license": "Pubblico dominio"
+    },
+    "fuoco": {
+      "file": "foto/fuoco.jpg",
+      "credit": "NASA PIA03668 (rientro di Stardust)",
+      "license": "Pubblico dominio"
+    },
+    "oceano": {
+      "file": "foto/oceano.jpg",
+      "credit": "NASA ISS072-E-769023",
+      "license": "Pubblico dominio"
+    },
+    "deserto": {
+      "file": "foto/deserto.jpg",
+      "credit": "NASA ISS073-E-0078403",
+      "license": "Pubblico dominio"
+    },
+    "lago": {
+      "file": "foto/lago.jpg",
+      "credit": "NASA ISS071-E-615200",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "orbita",
+      "focus": [
+        0.45,
+        0.55
+      ],
+      "words": "low",
+      "voice": "Nel settantanove, una cittadina australiana fece la *multa* alla NASA."
+    },
+    {
+      "photo": "lancio",
+      "focus": [
+        0.6,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Tutto comincia nel settantatré, con il lancio di *Skylab*."
+    },
+    {
+      "photo": "danni",
+      "look": "cutout",
+      "voice": "La prima stazione spaziale americana: settantasette *tonnellate*."
+    },
+    {
+      "photo": "orbita2",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "layout": "blob",
+      "voice": "Tre equipaggi ci vivono, l'ultimo per ottantaquattro *giorni*."
+    },
+    {
+      "photo": "sole",
+      "focus": [
+        0.3,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Ma il Sole è molto attivo, e l'orbita si *abbassa*."
+    },
+    {
+      "photo": "shuttle",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "layout": "split",
+      "voice": "Lo Shuttle per spingerla su? Arriverà solo nell'*ottantuno*."
+    },
+    {
+      "photo": "fuoco",
+      "focus": [
+        0.6,
+        0.45
+      ],
+      "layout": "full",
+      "voice": "Undici luglio settantanove: Skylab rientra come una palla di *fuoco*."
+    },
+    {
+      "photo": "oceano",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "layout": "blob",
+      "voice": "La NASA punta all'oceano *Indiano*. Ma sbaglia i calcoli di poco."
+    },
+    {
+      "photo": "deserto",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "I pezzi piovono sull'*Australia*, vicino a Esperance."
+    },
+    {
+      "photo": "lago",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Per fortuna nessuno si fa *male*."
+    },
+    {
+      "photo": "deserto",
+      "focus": [
+        0.3,
+        0.6
+      ],
+      "layout": "blob",
+      "voice": "E la contea multa la NASA: quattrocento *dollari*, per rifiuti."
+    },
+    {
+      "photo": "orbita2",
+      "focus": [
+        0.5,
+        0.7
+      ],
+      "layout": "full",
+      "voice": "Pagata trent'anni dopo, da un conduttore radio con una *colletta*."
+    },
+    {
+      "photo": "danni",
+      "look": "cutout",
+      "voice": "Mandalo a chi lascia sempre le *cartacce* in giro."
+    }
+  ]
+}

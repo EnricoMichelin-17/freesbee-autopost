@@ -1,0 +1,142 @@
+{
+  "id": "2027-01-02_0800_saturno-galleggia",
+  "rubrica": "Lo sapevi?",
+  "type": "reel",
+  "style": "cinema",
+  "publish_after": "2027-01-02T08:00:00+01:00",
+  "title": "Saturno starebbe a galla nell'acqua",
+  "highlight": "galla",
+  "caption": "Saturno è 9 volte più largo della Terra… eppure in una vasca abbastanza grande starebbe a galla 🪐\n\nÈ fatto quasi solo di idrogeno ed elio, i due elementi più leggeri che esistono. Conta la densità, cioè quanta materia c'è in ogni pezzetto: un centimetro cubo d'acqua pesa circa 1 grammo, uno di Saturno in media circa 0,69. È l'unico pianeta del Sistema solare meno denso dell'acqua.\n\nIn pratica però non funzionerebbe: una vasca così non esiste, e il pianeta si disferebbe, con i gas a galla e il nucleo di roccia e metallo che andrebbe a fondo. Bonus: gli anelli principali sono larghi centinaia di migliaia di km ma spessi in genere circa 10 metri.\n\nFonte: NASA Science, «Saturn: Facts»; BBC Sky at Night Magazine; IFLScience. Foto: NASA/JPL-Caltech/Space Science Institute, missione Cassini; NASA Blue Marble e ISS (pubblico dominio).\n\n#freesbee #losapevi #saturno #spazio #pianeti #scienza #astronomia #curiosità",
+  "photos": {
+    "copertina": {
+      "file": "foto/PIA17474.jpg",
+      "credit": "NASA/JPL-Caltech/SSI PIA17474",
+      "license": "Pubblico dominio"
+    },
+    "terra": {
+      "file": "foto/terra.jpg",
+      "credit": "NASA Blue Marble 2012",
+      "license": "Pubblico dominio"
+    },
+    "equinozio": {
+      "file": "foto/PIA11141.jpg",
+      "credit": "NASA/JPL/SSI PIA11141",
+      "license": "Pubblico dominio"
+    },
+    "esagono": {
+      "file": "foto/PIA21345.jpg",
+      "credit": "NASA/JPL-Caltech/SSI PIA21345",
+      "license": "Pubblico dominio"
+    },
+    "titano": {
+      "file": "foto/PIA14922.jpg",
+      "credit": "NASA/JPL-Caltech/SSI PIA14922",
+      "license": "Pubblico dominio"
+    },
+    "ritratto": {
+      "file": "foto/ritratto.jpg",
+      "credit": "NASA/JPL/SSI PIA06193",
+      "license": "Pubblico dominio"
+    },
+    "oceano": {
+      "file": "foto/oceano.jpg",
+      "credit": "NASA iss072e145182",
+      "license": "Pubblico dominio"
+    },
+    "ombra": {
+      "file": "foto/PIA08388.jpg",
+      "credit": "NASA/JPL/SSI PIA08388",
+      "license": "Pubblico dominio"
+    },
+    "anelli": {
+      "file": "foto/PIA22418.jpg",
+      "credit": "NASA/JPL-Caltech/SSI PIA22418",
+      "license": "Pubblico dominio"
+    },
+    "sorriso": {
+      "file": "foto/PIA17172.jpg",
+      "credit": "NASA/JPL-Caltech/SSI PIA17172",
+      "license": "Pubblico dominio"
+    }
+  },
+  "scenes": [
+    {
+      "photo": "copertina",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "words": "low",
+      "voice": "Saturno è un gigante. Eppure, nell'acqua, starebbe a *galla*."
+    },
+    {
+      "photo": "terra",
+      "look": "cutout",
+      "voice": "Largo nove volte la Terra, pesa come novantacinque *Terre*."
+    },
+    {
+      "photo": "esagono",
+      "focus": [
+        0.62,
+        0.32
+      ],
+      "layout": "blob",
+      "voice": "Ma è quasi solo idrogeno ed elio, i gas più *leggeri*."
+    },
+    {
+      "photo": "titano",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Il segreto è la *densità*: quanta materia c'è in ogni pezzo."
+    },
+    {
+      "photo": "equinozio",
+      "look": "cutout",
+      "voice": "Un centimetro cubo d'acqua pesa un grammo. Di Saturno, circa *sette* decimi."
+    },
+    {
+      "photo": "oceano",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "Meno denso dell'acqua? Allora galleggia, come il *legno*."
+    },
+    {
+      "photo": "ritratto",
+      "look": "cutout",
+      "voice": "È l'unico pianeta del Sistema solare così *leggero*."
+    },
+    {
+      "photo": "ombra",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "split",
+      "voice": "Ma la vasca non esiste, e il nucleo andrebbe a *fondo*."
+    },
+    {
+      "photo": "anelli",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "layout": "full",
+      "voice": "E gli anelli? Enormi, ma spessi circa *dieci* metri."
+    },
+    {
+      "photo": "sorriso",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "words": "low",
+      "voice": "Mandalo a chi pensa che grande voglia dire *pesante*."
+    }
+  ]
+}
